@@ -17,12 +17,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # administration:write lets configure-pages create the Pages site on first deploy.
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-      administration: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
