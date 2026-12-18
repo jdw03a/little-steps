@@ -1,0 +1,277 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.letter-sounds",
+  "title": "Letter sounds",
+  "grade": "K",
+  "subject": "Reading",
+  "summary": "The sound a letter stands for. S says sss, not ess. We start with s, a, t, i, p, n.",
+  "covers": [
+    "skill:R.K.RF3.sound-g1",
+    "skill:R.K.RF3.sound-g2",
+    "skill:R.K.RF3.sound-g3",
+    "skill:R.K.RF3.sound-g4",
+    "skill:R.K.RF3.consonant-sounds",
+    "skill:R.K.RF3.short-vowels",
+    "skill:R.K.RF3.long-vowels"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "A letter can stand for a sound.",
+      "narration": {
+        "text": "The letter name and the letter sound are different. S is named ess. Its sound is sss, as in sun.",
+        "clip_id": "aud.concept.letter-sounds.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 2000,
+          "op": "show",
+          "id": "h",
+          "kind": "text",
+          "text": "sss",
+          "x": 70,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "satpin",
+      "duration_ms": 16000,
+      "caption": "Sss, short a, t, short i, p, nnn.",
+      "narration": {
+        "text": "Learn these sounds first. Sss, as in sun. Short a, as in apple. The first sound in tiger. Short i, as in iguana. The first sound in pig. Nnn, as in nest.",
+        "clip_id": "aud.concept.letter-sounds.satpin"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "a",
+            "t"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 8000,
+          "op": "tiles",
+          "letters": [
+            "i",
+            "p",
+            "n"
+          ],
+          "joined": false
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "duration_ms": 18000,
+      "caption": "Short a is the sound in apple.",
+      "narration": {
+        "text": "Short vowels are the sounds in apple, iguana, egg, octopus, and up. Short a is a, as in apple. Not the name ay.",
+        "clip_id": "aud.concept.letter-sounds.short"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "apple",
+          "x": 50,
+          "y": 42,
+          "scale": 1.3
+        },
+        {
+          "at_ms": 2000,
+          "op": "tiles",
+          "letters": [
+            "a"
+          ],
+          "joined": false
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "duration_ms": 18000,
+      "caption": "More letters, more sounds.",
+      "narration": {
+        "text": "Later letters have sounds too. Mmm as in map. The first sound in fish. Long a, as in cake, says its name.",
+        "clip_id": "aud.concept.letter-sounds.more"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "m"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "h",
+          "kind": "text",
+          "text": "mmm",
+          "x": 70,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "careful",
+      "duration_ms": 18000,
+      "caption": "Do not add uh if you can help it.",
+      "narration": {
+        "text": "For s we say sss, not ess and not suh. Stretch the sound, then stop.",
+        "clip_id": "aud.concept.letter-sounds.careful"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "sss",
+          "x": 35,
+          "y": 48,
+          "scale": 1.6
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "not ess",
+          "x": 72,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Which letter says sss?",
+      "narration": {
+        "text": "Your turn. Which letter says sss, as in sun?",
+        "clip_id": "aud.concept.letter-sounds.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "h",
+          "kind": "text",
+          "text": "sss",
+          "x": 50,
+          "y": 40,
+          "scale": 1.4
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which letter says sss, as in sun?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "s"
+          },
+          {
+            "id": "1",
+            "label": "a"
+          },
+          {
+            "id": "2",
+            "label": "t"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. S says sss, as in sun.",
+        "gently": "S says sss, as in sun. Not the name ess."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Which word starts with short a?",
+      "narration": {
+        "text": "Which word starts with short a, as in apple?",
+        "clip_id": "aud.concept.letter-sounds.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "a"
+          ],
+          "joined": false
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which starts with short a, as in apple?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "apple"
+          },
+          {
+            "id": "1",
+            "label": "igloo"
+          },
+          {
+            "id": "2",
+            "label": "sun"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. Apple starts with short a.",
+        "gently": "Apple starts with short a, as in apple."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Name, then sound.",
+      "narration": {
+        "text": "Say the letter name if you need it. Then say the sound the reading way. Sss. Short a. The first sound in tiger.",
+        "clip_id": "aud.concept.letter-sounds.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "a",
+            "t"
+          ],
+          "joined": true
+        }
+      ]
+    }
+  ]
+}

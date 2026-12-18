@@ -1,0 +1,483 @@
+{
+  "_note": "Letter groups follow the approved order (group 1: s a t i p n). Group order, keyword pictures and the look-alike and sound-confusable pairs are design choices. x is taught as /ks/ and q as /kw/, so x's keyword has the sound at the end.",
+  "groups": {
+    "1": "s a t i p n",
+    "2": "c k e h r m d",
+    "3": "g o u l f b",
+    "4": "j z w v y x q"
+  },
+  "letters": [
+    {
+      "letter": "s",
+      "upper": "S",
+      "group": 1,
+      "vowel": false,
+      "name_audio": "aud.letter.s",
+      "sound_audio": "aud.phon.s",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "sun",
+        "emoji": "☀️",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": [
+        "z"
+      ]
+    },
+    {
+      "letter": "a",
+      "upper": "A",
+      "group": 1,
+      "vowel": true,
+      "name_audio": "aud.letter.a",
+      "sound_audio": "aud.phon.a_short",
+      "long_sound_audio": "aud.phon.a_long",
+      "keyword": {
+        "word": "apple",
+        "emoji": "🍎",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": []
+    },
+    {
+      "letter": "t",
+      "upper": "T",
+      "group": 1,
+      "vowel": false,
+      "name_audio": "aud.letter.t",
+      "sound_audio": "aud.phon.t",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "tiger",
+        "emoji": "🐯",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": [
+        "d"
+      ]
+    },
+    {
+      "letter": "i",
+      "upper": "I",
+      "group": 1,
+      "vowel": true,
+      "name_audio": "aud.letter.i",
+      "sound_audio": "aud.phon.i_short",
+      "long_sound_audio": "aud.phon.i_long",
+      "keyword": {
+        "word": "iguana",
+        "emoji": "🦎",
+        "position": "start"
+      },
+      "look_alike": [
+        "l"
+      ],
+      "sound_confusable": []
+    },
+    {
+      "letter": "p",
+      "upper": "P",
+      "group": 1,
+      "vowel": false,
+      "name_audio": "aud.letter.p",
+      "sound_audio": "aud.phon.p",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "pig",
+        "emoji": "🐷",
+        "position": "start"
+      },
+      "look_alike": [
+        "q",
+        "b"
+      ],
+      "sound_confusable": [
+        "b"
+      ]
+    },
+    {
+      "letter": "n",
+      "upper": "N",
+      "group": 1,
+      "vowel": false,
+      "name_audio": "aud.letter.n",
+      "sound_audio": "aud.phon.n",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "nut",
+        "emoji": "🥜",
+        "position": "start"
+      },
+      "look_alike": [
+        "m",
+        "u",
+        "h"
+      ],
+      "sound_confusable": [
+        "m"
+      ]
+    },
+    {
+      "letter": "c",
+      "upper": "C",
+      "group": 2,
+      "vowel": false,
+      "name_audio": "aud.letter.c",
+      "sound_audio": "aud.phon.c",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "cat",
+        "emoji": "🐱",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": []
+    },
+    {
+      "letter": "k",
+      "upper": "K",
+      "group": 2,
+      "vowel": false,
+      "name_audio": "aud.letter.k",
+      "sound_audio": "aud.phon.k",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "kite",
+        "emoji": "🪁",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": [
+        "g"
+      ]
+    },
+    {
+      "letter": "e",
+      "upper": "E",
+      "group": 2,
+      "vowel": true,
+      "name_audio": "aud.letter.e",
+      "sound_audio": "aud.phon.e_short",
+      "long_sound_audio": "aud.phon.e_long",
+      "keyword": {
+        "word": "egg",
+        "emoji": "🥚",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": []
+    },
+    {
+      "letter": "h",
+      "upper": "H",
+      "group": 2,
+      "vowel": false,
+      "name_audio": "aud.letter.h",
+      "sound_audio": "aud.phon.h",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "hat",
+        "emoji": "🎩",
+        "position": "start"
+      },
+      "look_alike": [
+        "n"
+      ],
+      "sound_confusable": []
+    },
+    {
+      "letter": "r",
+      "upper": "R",
+      "group": 2,
+      "vowel": false,
+      "name_audio": "aud.letter.r",
+      "sound_audio": "aud.phon.r",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "rabbit",
+        "emoji": "🐰",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": []
+    },
+    {
+      "letter": "m",
+      "upper": "M",
+      "group": 2,
+      "vowel": false,
+      "name_audio": "aud.letter.m",
+      "sound_audio": "aud.phon.m",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "moon",
+        "emoji": "🌙",
+        "position": "start"
+      },
+      "look_alike": [
+        "n",
+        "w"
+      ],
+      "sound_confusable": [
+        "n"
+      ]
+    },
+    {
+      "letter": "d",
+      "upper": "D",
+      "group": 2,
+      "vowel": false,
+      "name_audio": "aud.letter.d",
+      "sound_audio": "aud.phon.d",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "dog",
+        "emoji": "🐶",
+        "position": "start"
+      },
+      "look_alike": [
+        "b",
+        "q"
+      ],
+      "sound_confusable": [
+        "t"
+      ]
+    },
+    {
+      "letter": "g",
+      "upper": "G",
+      "group": 3,
+      "vowel": false,
+      "name_audio": "aud.letter.g",
+      "sound_audio": "aud.phon.g",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "goat",
+        "emoji": "🐐",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": [
+        "k"
+      ]
+    },
+    {
+      "letter": "o",
+      "upper": "O",
+      "group": 3,
+      "vowel": true,
+      "name_audio": "aud.letter.o",
+      "sound_audio": "aud.phon.o_short",
+      "long_sound_audio": "aud.phon.o_long",
+      "keyword": {
+        "word": "octopus",
+        "emoji": "🐙",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": []
+    },
+    {
+      "letter": "u",
+      "upper": "U",
+      "group": 3,
+      "vowel": true,
+      "name_audio": "aud.letter.u",
+      "sound_audio": "aud.phon.u_short",
+      "long_sound_audio": "aud.phon.u_long",
+      "keyword": {
+        "word": "umbrella",
+        "emoji": "☂️",
+        "position": "start"
+      },
+      "look_alike": [
+        "n"
+      ],
+      "sound_confusable": []
+    },
+    {
+      "letter": "l",
+      "upper": "L",
+      "group": 3,
+      "vowel": false,
+      "name_audio": "aud.letter.l",
+      "sound_audio": "aud.phon.l",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "lion",
+        "emoji": "🦁",
+        "position": "start"
+      },
+      "look_alike": [
+        "i"
+      ],
+      "sound_confusable": []
+    },
+    {
+      "letter": "f",
+      "upper": "F",
+      "group": 3,
+      "vowel": false,
+      "name_audio": "aud.letter.f",
+      "sound_audio": "aud.phon.f",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "fish",
+        "emoji": "🐟",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": [
+        "v"
+      ]
+    },
+    {
+      "letter": "b",
+      "upper": "B",
+      "group": 3,
+      "vowel": false,
+      "name_audio": "aud.letter.b",
+      "sound_audio": "aud.phon.b",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "bear",
+        "emoji": "🐻",
+        "position": "start"
+      },
+      "look_alike": [
+        "d",
+        "p"
+      ],
+      "sound_confusable": [
+        "p"
+      ]
+    },
+    {
+      "letter": "j",
+      "upper": "J",
+      "group": 4,
+      "vowel": false,
+      "name_audio": "aud.letter.j",
+      "sound_audio": "aud.phon.j",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "juice",
+        "emoji": "🧃",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": []
+    },
+    {
+      "letter": "z",
+      "upper": "Z",
+      "group": 4,
+      "vowel": false,
+      "name_audio": "aud.letter.z",
+      "sound_audio": "aud.phon.z",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "zebra",
+        "emoji": "🦓",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": [
+        "s"
+      ]
+    },
+    {
+      "letter": "w",
+      "upper": "W",
+      "group": 4,
+      "vowel": false,
+      "name_audio": "aud.letter.w",
+      "sound_audio": "aud.phon.w",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "watch",
+        "emoji": "⌚",
+        "position": "start"
+      },
+      "look_alike": [
+        "m",
+        "v"
+      ],
+      "sound_confusable": []
+    },
+    {
+      "letter": "v",
+      "upper": "V",
+      "group": 4,
+      "vowel": false,
+      "name_audio": "aud.letter.v",
+      "sound_audio": "aud.phon.v",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "van",
+        "emoji": "🚐",
+        "position": "start"
+      },
+      "look_alike": [
+        "w"
+      ],
+      "sound_confusable": [
+        "f"
+      ]
+    },
+    {
+      "letter": "y",
+      "upper": "Y",
+      "group": 4,
+      "vowel": false,
+      "name_audio": "aud.letter.y",
+      "sound_audio": "aud.phon.y",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "yo-yo",
+        "emoji": "🪀",
+        "position": "start"
+      },
+      "look_alike": [],
+      "sound_confusable": []
+    },
+    {
+      "letter": "x",
+      "upper": "X",
+      "group": 4,
+      "vowel": false,
+      "name_audio": "aud.letter.x",
+      "sound_audio": "aud.phon.x",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "fox",
+        "emoji": "🦊",
+        "position": "end"
+      },
+      "look_alike": [],
+      "sound_confusable": []
+    },
+    {
+      "letter": "q",
+      "upper": "Q",
+      "group": 4,
+      "vowel": false,
+      "name_audio": "aud.letter.q",
+      "sound_audio": "aud.phon.q",
+      "long_sound_audio": null,
+      "keyword": {
+        "word": "queen",
+        "emoji": "👑",
+        "position": "start"
+      },
+      "look_alike": [
+        "p",
+        "d"
+      ],
+      "sound_confusable": []
+    }
+  ]
+}

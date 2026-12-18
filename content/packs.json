@@ -1,0 +1,49 @@
+{
+  "_note": "How grades 1 to 5 are added as data. The app reads this list; no code change per grade unless a new answer type or renderer is needed.",
+  "schema_version": 1,
+  "packs": [
+    {
+      "id": "k",
+      "grade": "K",
+      "skills": "skills.k.json",
+      "item_plan": "k_item_plan.json",
+      "banks": [
+        "banks/dolch-sight-words.json",
+        "banks/letters.json",
+        "banks/cvc-words.json",
+        "banks/rhyme-families.json",
+        "banks/stories.json",
+        "banks/countables.json",
+        "banks/spoken-words.json",
+        "banks/vocabulary.json",
+        "banks/phrases.json",
+        "banks/passages.json"
+      ],
+      "templates": [
+        "templates/k-*.json"
+      ],
+      "audio": "audio-manifest.k.json",
+      "art": "art-manifest.k.json",
+      "depends_on": []
+    },
+    {
+      "id": "g1",
+      "grade": "1",
+      "skills": "skills.g1.json",
+      "banks": [
+        "(per grade)"
+      ],
+      "templates": [
+        "templates/g1-*.json"
+      ],
+      "depends_on": [
+        "k"
+      ],
+      "status": "future",
+      "note": "Skill ids follow the same scheme (M.1.OA.xxx, R.1.RF3.xxx). Cross-grade prerequisites point at K ids."
+    }
+  ],
+  "engine_requirements": {
+    "note": "A template using only existing answer types, renderers and distractor strategies needs only data. A new renderer or grader is code once, then reusable."
+  }
+}

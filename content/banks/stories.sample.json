@@ -1,0 +1,211 @@
+{
+  "_note": "SAMPLE of the structured text bank. Texts are original, written for this app (no third-party text). Questions are generated from the structured fields, and every question stores the sentence that holds the answer for the evidence hint.",
+  "texts": [
+    {
+      "id": "story-kite",
+      "kind": "story",
+      "title": "Mia's Red Kite",
+      "audio": "aud.story.kite",
+      "sentences": [
+        {
+          "id": "s1",
+          "text": "Mia has a red kite."
+        },
+        {
+          "id": "s2",
+          "text": "She runs up the hill."
+        },
+        {
+          "id": "s3",
+          "text": "The wind blows. The kite flies up!"
+        },
+        {
+          "id": "s4",
+          "text": "A bird sits on the kite."
+        },
+        {
+          "id": "s5",
+          "text": "Mia laughs."
+        }
+      ],
+      "characters": [
+        {
+          "id": "mia",
+          "name": "Mia",
+          "art": {
+            "emoji": "👧"
+          },
+          "evidence": "s1"
+        },
+        {
+          "id": "bird",
+          "name": "the bird",
+          "art": {
+            "emoji": "🐦"
+          },
+          "evidence": "s4"
+        }
+      ],
+      "setting": {
+        "id": "hill",
+        "name": "a hill",
+        "art": {
+          "emoji": "⛰️"
+        },
+        "evidence": "s2"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "Mia runs up the hill",
+          "art": {
+            "emoji": "🏃"
+          },
+          "evidence": "s2"
+        },
+        {
+          "id": "e2",
+          "text": "The kite flies up",
+          "art": {
+            "emoji": "🪁"
+          },
+          "evidence": "s3"
+        },
+        {
+          "id": "e3",
+          "text": "A bird sits on the kite",
+          "art": {
+            "emoji": "🐦"
+          },
+          "evidence": "s4"
+        }
+      ],
+      "unknown_words": [
+        {
+          "word": "hill",
+          "art": {
+            "emoji": "⛰️"
+          },
+          "evidence": "s2"
+        }
+      ],
+      "generated_questions": [
+        {
+          "type": "who",
+          "prompt": "Who has the kite?",
+          "answer": "mia",
+          "skills": [
+            "R.K.RL.answer-details",
+            "R.K.RL.identify-characters"
+          ]
+        },
+        {
+          "type": "where",
+          "prompt": "Where does Mia run?",
+          "answer": "hill",
+          "skills": [
+            "R.K.RL.identify-setting"
+          ]
+        },
+        {
+          "type": "order",
+          "prompt": "What happened first, next, last?",
+          "answer": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "skills": [
+            "R.K.RL.retell-familiar",
+            "R.K.RL.identify-events"
+          ]
+        },
+        {
+          "type": "word",
+          "prompt": "Which picture shows a hill?",
+          "answer": "hill",
+          "skills": [
+            "R.K.RL.unknown-words-story"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "info-bees",
+      "kind": "informational",
+      "title": "Honey Bees",
+      "audio": "aud.info.bees",
+      "topic": {
+        "id": "bees",
+        "name": "honey bees",
+        "art": {
+          "emoji": "🐝"
+        }
+      },
+      "sentences": [
+        {
+          "id": "s1",
+          "text": "Honey bees are insects."
+        },
+        {
+          "id": "s2",
+          "text": "A bee has six legs."
+        },
+        {
+          "id": "s3",
+          "text": "Bees make honey."
+        },
+        {
+          "id": "s4",
+          "text": "Bees live in a hive."
+        }
+      ],
+      "facts": [
+        {
+          "id": "f1",
+          "text": "six legs",
+          "evidence": "s2"
+        },
+        {
+          "id": "f2",
+          "text": "make honey",
+          "evidence": "s3"
+        },
+        {
+          "id": "f3",
+          "text": "live in a hive",
+          "evidence": "s4"
+        }
+      ],
+      "generated_questions": [
+        {
+          "type": "main-topic",
+          "prompt": "What is this book about?",
+          "answer": "bees",
+          "skills": [
+            "R.K.RI.main-topic"
+          ]
+        },
+        {
+          "type": "detail",
+          "prompt": "How many legs does a bee have?",
+          "answer": "6",
+          "evidence": "s2",
+          "skills": [
+            "R.K.RI.answer-details-info"
+          ]
+        },
+        {
+          "type": "detail",
+          "prompt": "Where do bees live?",
+          "answer": "hive",
+          "evidence": "s4",
+          "skills": [
+            "R.K.RI.answer-details-info",
+            "R.K.RI.retell-details-info"
+          ]
+        }
+      ]
+    }
+  ]
+}

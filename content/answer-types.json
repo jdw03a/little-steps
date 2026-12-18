@@ -1,0 +1,157 @@
+{
+  "_note": "Answer-type registry. Adding a new way to answer means adding one entry here plus one renderer and one grader. Item templates only name the type.",
+  "schema_version": 1,
+  "logged_response_shape": {
+    "item_id": "string",
+    "template_id": "string",
+    "skill_id": "string",
+    "seed": "integer",
+    "answer_type": "string",
+    "response": "(see each type)",
+    "correct": "boolean",
+    "tries": "1|2",
+    "hints_used": "0|1|2",
+    "response_ms": "integer",
+    "ts": "ISO-8601 local time",
+    "session_id": "string"
+  },
+  "types": [
+    {
+      "id": "tap-choice",
+      "status": "active",
+      "description": "Tap one of 2 to 4 choices (numerals, pictures, letter tiles, word cards, yes/no).",
+      "response": {
+        "choice_id": "string"
+      },
+      "grader": "equals-correct-choice",
+      "renderer": "choice-grid",
+      "keyboard": "Arrow keys move, Enter picks; each choice is spoken on focus."
+    },
+    {
+      "id": "tap-multi",
+      "status": "active",
+      "description": "Tap all choices that fit, then press Done.",
+      "response": {
+        "choice_ids": "string[]"
+      },
+      "grader": "set-equals",
+      "renderer": "choice-grid-multi",
+      "keyboard": "Space toggles, Enter confirms."
+    },
+    {
+      "id": "tap-each",
+      "status": "active",
+      "description": "Tap each object, letter or word in turn (counting, following print, clapping syllables). Each tap can trigger audio.",
+      "response": {
+        "tap_order": "string[]"
+      },
+      "grader": "all-tapped-once-in-order-or-any",
+      "renderer": "tap-targets",
+      "keyboard": "Tab through targets, Enter taps."
+    },
+    {
+      "id": "match-pairs",
+      "status": "active",
+      "description": "Pair items across two groups by tapping one then the other (or dragging a line).",
+      "response": {
+        "pairs": "[string,string][]"
+      },
+      "grader": "pairs-equal",
+      "renderer": "pair-board",
+      "keyboard": "Pick one, then pick its partner."
+    },
+    {
+      "id": "drag-to-slot",
+      "status": "active",
+      "description": "Drag items to named slots or bins. Click-to-pick-up and click-to-place also works.",
+      "response": {
+        "placements": "{item_id:slot_id}"
+      },
+      "grader": "placements-valid",
+      "renderer": "slot-board",
+      "keyboard": "Enter picks up, arrows move between slots, Enter places."
+    },
+    {
+      "id": "drag-order",
+      "status": "active",
+      "description": "Drag cards into a sequence.",
+      "response": {
+        "order": "string[]"
+      },
+      "grader": "order-equals",
+      "renderer": "sequence-board",
+      "keyboard": "Pick up and place with Enter and arrows."
+    },
+    {
+      "id": "drag-count",
+      "status": "active",
+      "description": "Move N objects into a container (plate, frame, two boxes) then press Done. Accepts any valid arrangement when the template allows several answers.",
+      "response": {
+        "counts": "{container_id:number}"
+      },
+      "grader": "counts-valid",
+      "renderer": "container-counter",
+      "keyboard": "Plus and minus buttons per container as an alternative."
+    },
+    {
+      "id": "trace",
+      "status": "active",
+      "description": "Trace a path with finger or mouse. Graded on distance to the guide path and stroke direction, with a forgiving tolerance. No handwriting recognition.",
+      "response": {
+        "strokes": "[x,y,t][][]"
+      },
+      "grader": "stroke-distance",
+      "renderer": "trace-canvas",
+      "keyboard": "Not practical by keyboard; parent can mark done in the dashboard."
+    },
+    {
+      "id": "build-sentence",
+      "status": "active",
+      "description": "Hear a sentence, then tap shuffled word tiles into order. The sentence is not printed until after the answer.",
+      "response": { "order": "tile ids in the order the child built" },
+      "grader": "order-equals",
+      "renderer": "sentence-builder"
+    },
+    {
+      "id": "number-pad",
+      "status": "active",
+      "description": "Type a number on a big keypad (or the keyboard). Used for harder kindergarten math after the tap version of the same skill.",
+      "response": {
+        "value": "string of digits"
+      },
+      "grader": "numeric-equals",
+      "renderer": "number-pad",
+      "keyboard": "Digits type, Backspace deletes, Enter checks.",
+      "max_digits": 2
+    },
+    {
+      "id": "speech",
+      "status": "planned",
+      "description": "Child says a word, number or sound. Planned for a later phase (pronunciation practice).",
+      "response": {
+        "audio_ref": "local blob (never uploaded)",
+        "transcript_or_score": "string|number"
+      },
+      "grader": "speech-match (to be chosen)",
+      "renderer": "mic-prompt",
+      "requires_capability": "microphone",
+      "fallback": "tap-choice version of the same item, or parent-mark",
+      "constraints": [
+        "Must not send child audio off the device unless the parent decides otherwise; not yet evaluated which options meet that.",
+        "Isolated sounds (phonemes) are harder to recognize than whole words; plan word-level first.",
+        "Items use future_answer on the template so no template has to be rewritten."
+      ]
+    },
+    {
+      "id": "parent-mark",
+      "status": "planned",
+      "description": "Parent presses Right or Not yet for an item the child answered aloud. Interim stand-in for speech.",
+      "response": {
+        "mark": "right|not-yet"
+      },
+      "grader": "parent-decision",
+      "renderer": "parent-bar",
+      "requires_capability": "parent-pin"
+    }
+  ]
+}

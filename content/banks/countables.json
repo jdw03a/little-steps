@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "id": "apple",
+      "emoji": "\ud83c\udf4e",
+      "singular": "apple",
+      "plural": "apples"
+    },
+    {
+      "id": "star",
+      "emoji": "\u2b50",
+      "singular": "star",
+      "plural": "stars"
+    },
+    {
+      "id": "fish",
+      "emoji": "\ud83d\udc1f",
+      "singular": "fish",
+      "plural": "fish"
+    },
+    {
+      "id": "ball",
+      "emoji": "\u26bd",
+      "singular": "ball",
+      "plural": "balls"
+    },
+    {
+      "id": "bird",
+      "emoji": "\ud83d\udc26",
+      "singular": "bird",
+      "plural": "birds"
+    },
+    {
+      "id": "flower",
+      "emoji": "\ud83c\udf38",
+      "singular": "flower",
+      "plural": "flowers"
+    },
+    {
+      "id": "car",
+      "emoji": "\ud83d\ude97",
+      "singular": "car",
+      "plural": "cars"
+    },
+    {
+      "id": "cookie",
+      "emoji": "\ud83c\udf6a",
+      "singular": "cookie",
+      "plural": "cookies"
+    },
+    {
+      "id": "duck",
+      "emoji": "\ud83e\udd86",
+      "singular": "duck",
+      "plural": "ducks"
+    },
+    {
+      "id": "bug",
+      "emoji": "\ud83d\udc1e",
+      "singular": "bug",
+      "plural": "bugs"
+    },
+    {
+      "id": "balloon",
+      "emoji": "\ud83c\udf88",
+      "singular": "balloon",
+      "plural": "balloons"
+    },
+    {
+      "id": "shell",
+      "emoji": "\ud83d\udc1a",
+      "singular": "shell",
+      "plural": "shells"
+    },
+    {
+      "id": "leaf",
+      "emoji": "\ud83c\udf43",
+      "singular": "leaf",
+      "plural": "leaves"
+    },
+    {
+      "id": "heart",
+      "emoji": "\u2764\ufe0f",
+      "singular": "heart",
+      "plural": "hearts"
+    }
+  ]
+}

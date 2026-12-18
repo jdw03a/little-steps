@@ -1,0 +1,225 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.within-ten",
+  "title": "Adding within 10",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "Put groups together or take some away, when the numbers stay within ten.",
+  "covers": [
+    "skill:M.K.OA.add-10",
+    "skill:M.K.OA.word-10"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "We can add and take away within ten.",
+      "narration": {
+        "text": "Within ten, we still put groups together or take some away. The total stays up to ten.",
+        "clip_id": "aud.concept.within-ten.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "within 10",
+          "x": 50,
+          "y": 46,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "duration_ms": 16000,
+      "caption": "6 and 3 make 9.",
+      "narration": {
+        "text": "Six apples and three more. Six, seven, eight, nine. There are nine.",
+        "clip_id": "aud.concept.within-ten.add"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "equation",
+          "parts": [
+            "6",
+            "+",
+            "3",
+            "=",
+            "9"
+          ],
+          "shown": 5
+        },
+        {
+          "at_ms": 4000,
+          "op": "number-line",
+          "min": 0,
+          "max": 10,
+          "marker": 9
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "duration_ms": 18000,
+      "caption": "4 kids join 2 kids. That is 6.",
+      "narration": {
+        "text": "Four children are playing. Two more join. Four plus two is six.",
+        "clip_id": "aud.concept.within-ten.story"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "s",
+          "kind": "text",
+          "text": "4 + 2 = 6",
+          "x": 50,
+          "y": 48,
+          "scale": 1.4
+        }
+      ]
+    },
+    {
+      "id": "away",
+      "duration_ms": 18000,
+      "caption": "9 take away 4 leaves 5.",
+      "narration": {
+        "text": "A story can take away too. Nine grapes, eat four. Five are left.",
+        "clip_id": "aud.concept.within-ten.away"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "equation",
+          "parts": [
+            "9",
+            "\u2212",
+            "4",
+            "=",
+            "5"
+          ],
+          "shown": 5
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "duration_ms": 18000,
+      "caption": "The answer is still one number.",
+      "narration": {
+        "text": "Adding finds how many in all. Taking away finds how many are left. Both stay within ten here.",
+        "clip_id": "aud.concept.within-ten.check"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "in all",
+          "x": 30,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "left",
+          "x": 70,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "7 + 2 = ?",
+      "narration": {
+        "text": "Your turn. Seven plus two. Type how many in all.",
+        "clip_id": "aud.concept.within-ten.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "equation",
+          "parts": [
+            "7",
+            "+",
+            "2",
+            "=",
+            "?"
+          ],
+          "shown": 4
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "7 + 2 = ?",
+        "numeric_answer": 9,
+        "max_digits": 1,
+        "praise": "Yes. Seven plus two is nine.",
+        "gently": "Seven plus two is nine."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "8 \u2212 3 = ?",
+      "narration": {
+        "text": "Eight take away three. Type how many are left.",
+        "clip_id": "aud.concept.within-ten.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "equation",
+          "parts": [
+            "8",
+            "\u2212",
+            "3",
+            "=",
+            "?"
+          ],
+          "shown": 4
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "8 \u2212 3 = ?",
+        "numeric_answer": 5,
+        "max_digits": 1,
+        "praise": "Yes. Eight take away three leaves five.",
+        "gently": "Eight take away three leaves five."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "In all, or left, within ten.",
+      "narration": {
+        "text": "Ask yourself: in all, or left? The numbers in this lesson stay within ten.",
+        "clip_id": "aud.concept.within-ten.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Within 10",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

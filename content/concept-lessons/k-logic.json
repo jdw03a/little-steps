@@ -1,0 +1,243 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.logic",
+  "title": "Patterns and puzzles",
+  "grade": "K",
+  "subject": "Logic",
+  "summary": "Find what comes next, what does not belong, and which piece fits.",
+  "covers": [
+    "skill:L.K.PAT.ab",
+    "skill:L.K.PAT.abb",
+    "skill:L.K.PAT.abc",
+    "skill:L.K.PAT.growing",
+    "skill:L.K.PAT.missing",
+    "skill:L.K.SRT.rule",
+    "skill:L.K.SRT.odd",
+    "skill:L.K.SRT.same",
+    "skill:L.K.ORD.height",
+    "skill:L.K.ORD.first",
+    "skill:L.K.SPA.fit",
+    "skill:L.K.SPA.turn",
+    "skill:L.K.SPA.shadow",
+    "skill:L.K.SPA.grid2",
+    "skill:L.K.SPA.grid3",
+    "skill:L.K.SPA.arrows",
+    "skill:L.K.ORD.ifthen"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "Let's learn about patterns and puzzles.",
+      "narration": {
+        "text": "Today we learn patterns and puzzles. Watch, then try.",
+        "clip_id": "aud.concept.logic.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Patterns and puzzles",
+          "x": 50,
+          "y": 46,
+          "scale": 1.1
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "duration_ms": 16000,
+      "caption": "Look for what repeats.",
+      "narration": {
+        "text": "Star, apple, star, apple. Look for the part that repeats.",
+        "clip_id": "aud.concept.logic.look"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "\u2b50",
+            "\ud83c\udf4e",
+            "\u2b50",
+            "\ud83c\udf4e"
+          ],
+          "joined": false
+        }
+      ]
+    },
+    {
+      "id": "ex1",
+      "duration_ms": 18000,
+      "caption": "What comes next.",
+      "narration": {
+        "text": "Star, apple, star, apple, star. The next one is an apple.",
+        "clip_id": "aud.concept.logic.ex1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "\u2b50",
+            "\ud83c\udf4e",
+            "\u2b50",
+            "\ud83c\udf4e",
+            "\u2b50"
+          ],
+          "joined": false
+        }
+      ]
+    },
+    {
+      "id": "ex2",
+      "duration_ms": 18000,
+      "caption": "Which one does not belong.",
+      "narration": {
+        "text": "Three stars and one cat. The cat does not belong.",
+        "clip_id": "aud.concept.logic.ex2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "\u2b50",
+            "\u2b50",
+            "\ud83d\udc31",
+            "\u2b50"
+          ],
+          "joined": false
+        }
+      ]
+    },
+    {
+      "id": "ex3",
+      "duration_ms": 18000,
+      "caption": "First, next, last.",
+      "narration": {
+        "text": "First we wake up. Next we eat. Last we play.",
+        "clip_id": "aud.concept.logic.ex3"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "order",
+          "kind": "text",
+          "text": "wake up, eat, play",
+          "x": 50,
+          "y": 46,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Your turn.",
+      "narration": {
+        "text": "Which comes next: star, apple, star, apple?",
+        "clip_id": "aud.concept.logic.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "\u2b50",
+            "\ud83c\udf4e",
+            "\u2b50",
+            "\ud83c\udf4e",
+            "?"
+          ],
+          "joined": false
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "What comes next?",
+        "choices": [
+          {
+            "id": "star",
+            "label": "\u2b50"
+          },
+          {
+            "id": "cat",
+            "label": "\ud83d\udc31"
+          }
+        ],
+        "correct_ids": [
+          "star"
+        ],
+        "praise": "Yes. Star comes next.",
+        "gently": "The pattern is star, apple. Star comes next."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "One more try.",
+      "narration": {
+        "text": "Which one does not belong?",
+        "clip_id": "aud.concept.logic.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "\ud83c\udf4e",
+            "\ud83c\udf4e",
+            "\ud83d\udce6",
+            "\ud83c\udf4e"
+          ],
+          "joined": false
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which one does not belong?",
+        "choices": [
+          {
+            "id": "apple",
+            "label": "\ud83c\udf4e"
+          },
+          {
+            "id": "box",
+            "label": "\ud83d\udce6"
+          }
+        ],
+        "correct_ids": [
+          "box"
+        ],
+        "praise": "Yes. The box does not belong.",
+        "gently": "The apples match. The box does not belong."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "You can use this in the games.",
+      "narration": {
+        "text": "You found a pattern, you found what did not belong, and you tried. Wonderful.",
+        "clip_id": "aud.concept.logic.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "s",
+          "kind": "emoji",
+          "emoji": "\u2b50",
+          "x": 50,
+          "y": 46
+        }
+      ]
+    }
+  ]
+}

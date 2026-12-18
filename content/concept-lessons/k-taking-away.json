@@ -1,0 +1,347 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.taking-away",
+  "title": "Taking away",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "Subtract means some leave. The minus sign shows taking away.",
+  "covers": [
+    "skill:M.K.OA.separate-act-out",
+    "skill:M.K.OA.subtract-5-objects",
+    "skill:M.K.OA.word-sub-5",
+    "skill:M.K.OA.fluent-sub-5",
+    "skill:M.K.OA.subtract-10",
+    "skill:M.K.OA.equation-symbols"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "Taking away means some leave.",
+      "narration": {
+        "text": "Taking away means we start with a group, and some leave. We count what is left.",
+        "clip_id": "aud.concept.taking-away.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 25,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 40,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 55,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "d",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 70,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "duration_ms": 16000,
+      "caption": "4 take away 1 leaves 3.",
+      "narration": {
+        "text": "Four apples. One rolls away. Three are left.",
+        "clip_id": "aud.concept.taking-away.leave"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 25,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 40,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 55,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "d",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 70,
+          "y": 48
+        },
+        {
+          "at_ms": 6000,
+          "op": "move",
+          "id": "d",
+          "x": 92,
+          "y": 48
+        },
+        {
+          "at_ms": 8000,
+          "op": "fade",
+          "id": "d",
+          "opacity": 0.25
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "duration_ms": 18000,
+      "caption": "5 birds, 2 fly away, 3 stay.",
+      "narration": {
+        "text": "Five birds are on a branch. Two fly away. Three stay.",
+        "clip_id": "aud.concept.taking-away.story"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "s",
+          "kind": "text",
+          "text": "5 - 2 = 3",
+          "x": 50,
+          "y": 48,
+          "scale": 1.4
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "duration_ms": 18000,
+      "caption": "The minus sign means take away.",
+      "narration": {
+        "text": "The line we call minus means take away. Equals still means the same number.",
+        "clip_id": "aud.concept.taking-away.sign"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "equation",
+          "parts": [
+            "4",
+            "\u2212",
+            "1",
+            "=",
+            "3"
+          ],
+          "shown": 1
+        },
+        {
+          "at_ms": 4000,
+          "op": "equation",
+          "parts": [
+            "4",
+            "\u2212",
+            "1",
+            "=",
+            "3"
+          ],
+          "shown": 2
+        },
+        {
+          "at_ms": 8000,
+          "op": "equation",
+          "parts": [
+            "4",
+            "\u2212",
+            "1",
+            "=",
+            "3"
+          ],
+          "shown": 5
+        }
+      ]
+    },
+    {
+      "id": "ten",
+      "duration_ms": 18000,
+      "caption": "8 take away 3 leaves 5.",
+      "narration": {
+        "text": "We can take away within ten. Eight take away three leaves five.",
+        "clip_id": "aud.concept.taking-away.ten"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "equation",
+          "parts": [
+            "8",
+            "\u2212",
+            "3",
+            "=",
+            "5"
+          ],
+          "shown": 5
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "5 take away 2. How many left?",
+      "narration": {
+        "text": "Your turn. Five apples, take away two. How many are left?",
+        "clip_id": "aud.concept.taking-away.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 22,
+          "y": 36
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 36,
+          "y": 36
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 50,
+          "y": 36
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "d",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 64,
+          "y": 36
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "e",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 78,
+          "y": 36
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "5 \u2212 2 = ?",
+        "numeric_answer": 3,
+        "max_digits": 1,
+        "praise": "Yes. Five take away two leaves three.",
+        "gently": "Five take away two leaves three."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Which sign means take away?",
+      "narration": {
+        "text": "Which sign means take away?",
+        "clip_id": "aud.concept.taking-away.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "q",
+          "kind": "text",
+          "text": "+    \u2212    =",
+          "x": 50,
+          "y": 48,
+          "scale": 1.6
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which sign means take away?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "+"
+          },
+          {
+            "id": "1",
+            "label": "\u2212"
+          },
+          {
+            "id": "2",
+            "label": "="
+          }
+        ],
+        "correct_ids": [
+          "1"
+        ],
+        "praise": "Yes. The minus sign means take away.",
+        "gently": "The minus sign means take away. Plus means put together."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Minus means some leave.",
+      "narration": {
+        "text": "Minus means take away. Count what is left.",
+        "clip_id": "aud.concept.taking-away.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Left means still here",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

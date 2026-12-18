@@ -1,0 +1,87 @@
+{
+  "_note": "What the engine builds from a template and a seed, then renders. Logged with the child's response; the seed lets any item be rebuilt exactly.",
+  "item_id": "M.K.CC.how-many-10/how-many#seed=482913",
+  "template_id": "M.K.CC.how-many-10/how-many",
+  "skill_id": "M.K.CC.how-many-10",
+  "seed": 482913,
+  "tier": 2,
+  "params": {
+    "n": 7,
+    "object": "apple",
+    "layout": "array"
+  },
+  "prompt": {
+    "audio": [
+      "aud.phrase.how_many",
+      "aud.noun_plural.apple"
+    ]
+  },
+  "stimulus": {
+    "renderer": "object-group",
+    "props": {
+      "count": 7,
+      "object": {
+        "emoji": "🍎"
+      },
+      "layout": "array",
+      "positions": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  },
+  "answer": {
+    "type": "tap-choice",
+    "choices": [
+      {
+        "id": "c1",
+        "numeral": 6
+      },
+      {
+        "id": "c2",
+        "numeral": 7
+      },
+      {
+        "id": "c3",
+        "numeral": 8
+      }
+    ],
+    "correct_id": "c2"
+  },
+  "hints": [
+    {
+      "level": 1,
+      "action": "count-along-animation"
+    },
+    {
+      "level": 2,
+      "action": "show-answer-with-audio"
+    }
+  ]
+}

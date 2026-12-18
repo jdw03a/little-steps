@@ -1,0 +1,55 @@
+{
+  "_note": "Placement check design. All numbers are design choices to tune.",
+  "schema_version": 1,
+  "goal": "Find a good starting point in about 8 minutes per subject, in two short sittings, without the child feeling tested.",
+  "framing": "Presented as a game (\"Let us find the games for you\"); no scores shown to the child; always ends on a cheerful note; stop button for the parent.",
+  "algorithm": {
+    "steps": [
+      "Candidate probes are the anchor skills below.",
+      "Pick the unresolved anchor whose result would settle the most skills: choose the one that maximizes the smaller of (its unresolved ancestors + 1) and (its unresolved descendants + 1).",
+      "Give up to 3 items from the normal item pool at the skill's middle tier. Stop after 2 if both are right or both wrong.",
+      "Pass = at least 2 right on first try with no hint. A pass marks the skill and all its prerequisites \"placed\" (provisionally mastered). A fail marks the skill and everything that needs it \"not yet\".",
+      "Stop a subject when all anchors are resolved, or after 2 fails in a row, or when the parent stops it.",
+      "Placed skills join spaced review at day 1 and day 3 as verification; a miss demotes the skill to practicing."
+    ]
+  },
+  "budget": {
+    "probes_per_subject": "about 12 anchors",
+    "items_per_probe": "2 or 3",
+    "target_minutes_per_subject": 8
+  },
+  "anchors": {
+    "math": [
+      "M.K.CC.count-20",
+      "M.K.CC.how-many-10",
+      "M.K.CC.numeral-id-10",
+      "M.K.CC.count-out-10",
+      "M.K.CC.compare-groups-count",
+      "M.K.CC.match-qty-10",
+      "M.K.OA.add-5-objects",
+      "M.K.OA.decompose-5",
+      "M.K.NBT.teens-build",
+      "M.K.MD.compare-length",
+      "M.K.G.name-2d-basic",
+      "M.K.G.position-words"
+    ],
+    "reading": [
+      "R.K.RF1.print-direction",
+      "R.K.RF1.letter-names-1",
+      "R.K.RF1.letter-names-3",
+      "R.K.RF2.rhyme-recognize",
+      "R.K.RF2.initial-sound",
+      "R.K.RF3.sound-g1",
+      "R.K.RF3.sight-set-1",
+      "R.K.RF3.blend-vc",
+      "R.K.RL.answer-details",
+      "R.K.RI.book-parts",
+      "R.K.L.sort-concepts",
+      "R.K.RF2.syllable-count"
+    ]
+  },
+  "safeguards": [
+    "Placement never unlocks more than 2 new skills per subject per day at first (mastery rules still apply).",
+    "Parent can re-run the check or move a skill by hand from the dashboard."
+  ]
+}

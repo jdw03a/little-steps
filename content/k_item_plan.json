@@ -1,0 +1,1364 @@
+{
+  "_note": "Planning estimates, not measurements. pool_estimate = rough number of distinct items a child could see. All entries are design choices.",
+  "families": [
+    {
+      "id": "count-sequence",
+      "name": "Counting sequence (say the numbers)",
+      "subject": "Math",
+      "skills": [
+        "M.K.CC.count-10",
+        "M.K.CC.count-20",
+        "M.K.CC.count-100-ones",
+        "M.K.CC.count-100-tens",
+        "M.K.CC.count-on-10",
+        "M.K.CC.count-on-20",
+        "M.K.CC.count-on-100",
+        "M.K.CC.skip-2",
+        "M.K.CC.skip-5"
+      ],
+      "mode": "generated",
+      "authoring": "auto",
+      "answer_types": [
+        "tap-choice",
+        "drag-order",
+        "tap-each",
+        "number-pad"
+      ],
+      "templates": [
+        {
+          "id": "next-number",
+          "description": "Audio says the numbers up to a point, tap the next numeral (3 choices)",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "missing-number",
+          "description": "Number strip or 100 chart with one gap, tap the missing numeral",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "order-cards",
+          "description": "Drag 3 to 5 shuffled numeral cards into counting order",
+          "answer": "drag-order"
+        },
+        {
+          "id": "count-along",
+          "description": "Guided: tap each numeral as the app counts, child taps in time (not scored for speed)",
+          "answer": "tap-each"
+        }
+      ],
+      "distractors": "near-numbers (n+1 and n+2 slips); for tens: the +1 answer (30 then 31); for teens at higher levels: look-alike-numerals (13 and 31)",
+      "hint": "Hint 1: replay the counting audio and light each numeral as it is said. Hint 2: show the answer and say it.",
+      "easier": "Smaller range, 2 choices instead of 3, strip stays visible while answering.",
+      "visuals": "Number strip, 100 chart (generated SVG grid), numeral cards",
+      "pool_estimate": 540,
+      "hand_written": "None. Ranges and starts are parameters.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 60
+    },
+    {
+      "id": "object-counting",
+      "name": "Counting objects and \"how many\"",
+      "subject": "Math",
+      "skills": [
+        "M.K.CC.one-to-one-5",
+        "M.K.CC.subitize-5",
+        "M.K.CC.how-many-10",
+        "M.K.CC.arrangement-same",
+        "M.K.CC.how-many-20-line",
+        "M.K.CC.one-more",
+        "M.K.CC.count-out-10",
+        "M.K.CC.count-out-20"
+      ],
+      "mode": "generated",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-each",
+        "tap-choice",
+        "drag-count"
+      ],
+      "templates": [
+        {
+          "id": "count-then-total",
+          "description": "Tap each object (each tap says the next number), then tap the total",
+          "answer": "tap-each + tap-choice"
+        },
+        {
+          "id": "how-many",
+          "description": "Audio \"how many?\", object group shown, tap a numeral",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "same-or-different",
+          "description": "Same group shown in two layouts (or one object different): tap same or different",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "one-more",
+          "description": "Two groups differing by 1, tap the one with one more; or add one object and tap the new total",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "count-out",
+          "description": "Audio \"put 7 apples on the plate\", drag objects to the plate; Done button",
+          "answer": "drag-count"
+        },
+        {
+          "id": "flash-dots",
+          "description": "Dot pattern shows briefly (about 1.5 s, no countdown), tap the matching dot group",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "near-numbers (n-1, n+1, n+2); for tap-each the likely double-count total; layouts that cluster objects at higher levels",
+      "hint": "Hint 1: numbers appear on objects as the app counts them aloud. Hint 2: ghost slots on the plate (count-out) or the correct total spoken.",
+      "easier": "Max 5 objects, objects in a line, 2 choices; count-out shows N ghost slots.",
+      "visuals": "Object-group renderer with 4 layouts (line, array, circle, scatter) and seeded non-overlap placement; plate, box, dot patterns",
+      "pool_estimate": 1760,
+      "hand_written": "A list of 12 to 15 countable pictures (shared art list).",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 220
+    },
+    {
+      "id": "numeral-skills",
+      "name": "Numerals: recognize, match to groups, compare",
+      "subject": "Math",
+      "skills": [
+        "M.K.CC.numeral-id-10",
+        "M.K.CC.numeral-id-20",
+        "M.K.CC.match-qty-10",
+        "M.K.CC.match-qty-20",
+        "M.K.CC.zero",
+        "M.K.CC.compare-numerals-10"
+      ],
+      "mode": "generated",
+      "authoring": "auto",
+      "answer_types": [
+        "tap-choice",
+        "drag-to-slot",
+        "drag-order"
+      ],
+      "templates": [
+        {
+          "id": "find-numeral",
+          "description": "Audio \"find 6\", tap among 3 or 4 numerals",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "group-to-numeral",
+          "description": "Group shown, tap its numeral",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "numeral-to-group",
+          "description": "Numeral shown, tap the group that matches (2 or 3 groups)",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "order-numerals",
+          "description": "Drag numeral cards in order",
+          "answer": "drag-order"
+        },
+        {
+          "id": "zero-basket",
+          "description": "Baskets with 0 to 5 items, tap or drag to the empty one",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "bigger-smaller",
+          "description": "Two numerals, tap the bigger (or smaller, or say equal)",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "look-alike-numerals (6 and 9, 2 and 5, 12 and 21, 13 and 31); near-numbers",
+      "hint": "Hint 1: a group of that many objects appears next to the numeral while the number is counted aloud. Hint 2: correct numeral highlighted.",
+      "easier": "2 choices that do not look alike; numbers 1 to 5 only.",
+      "visuals": "Clear numeral glyphs (open font or custom SVG digits), object groups",
+      "pool_estimate": 600,
+      "hand_written": "None.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 100
+    },
+    {
+      "id": "numeral-writing",
+      "name": "Writing numerals (finger or mouse tracing)",
+      "subject": "Math",
+      "skills": [
+        "M.K.CC.write-10",
+        "M.K.CC.write-20"
+      ],
+      "mode": "generated",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "trace"
+      ],
+      "templates": [
+        {
+          "id": "trace-guided",
+          "description": "Trace a numeral along a guide with a stroke-order animation",
+          "answer": "trace"
+        },
+        {
+          "id": "trace-fading",
+          "description": "Same, but the guide fades after the first stroke",
+          "answer": "trace"
+        },
+        {
+          "id": "trace-from-audio",
+          "description": "Audio says the numeral, guide is shown only as dots at stroke starts",
+          "answer": "trace"
+        }
+      ],
+      "distractors": "Not applicable (no choices). Grading is stroke-distance to the guide path with a forgiving tolerance and correct stroke direction.",
+      "hint": "Hint 1: animated pen shows the stroke order. Hint 2: guide stays fully visible.",
+      "easier": "Wider tolerance, thicker guide, one numeral at a time in a fixed order.",
+      "visuals": "Stroke paths for 21 numerals (0 to 20), written once as SVG path data; trace canvas",
+      "pool_estimate": 63,
+      "hand_written": "21 numeral stroke definitions (one-time).",
+      "min_pool_per_skill": 20,
+      "pool_per_skill_estimate": 32
+    },
+    {
+      "id": "compare-groups",
+      "name": "Comparing groups",
+      "subject": "Math",
+      "skills": [
+        "M.K.CC.compare-groups-match",
+        "M.K.CC.compare-groups-count"
+      ],
+      "mode": "generated",
+      "authoring": "auto",
+      "answer_types": [
+        "match-pairs",
+        "tap-choice"
+      ],
+      "templates": [
+        {
+          "id": "pair-up",
+          "description": "Draw or tap lines pairing objects across two groups, then tap the group with more",
+          "answer": "match-pairs + tap-choice"
+        },
+        {
+          "id": "which-more",
+          "description": "Two groups, tap the one with more (or fewer)",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "same-count",
+          "description": "Two groups, tap more, fewer or same",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "size-bias trap at higher levels (the group with larger or more spread-out objects has fewer); counts differing by only 1; 20% equal-count items",
+      "hint": "Hint 1: pair lines draw themselves and the leftover objects flash. Hint 2: both counts spoken.",
+      "easier": "Counts 1 to 5, differing by 3 or more, same-size objects, pairs pre-drawn.",
+      "visuals": "Two-group renderer with controlled object size and spacing",
+      "pool_estimate": 400,
+      "hand_written": "None.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 200
+    },
+    {
+      "id": "add-subtract-stories",
+      "name": "Joining, separating, add/subtract within 5 and 10",
+      "subject": "Math",
+      "skills": [
+        "M.K.OA.join-act-out",
+        "M.K.OA.separate-act-out",
+        "M.K.OA.add-5-objects",
+        "M.K.OA.subtract-5-objects",
+        "M.K.OA.add-10",
+        "M.K.OA.subtract-10",
+        "M.K.OA.word-add-5",
+        "M.K.OA.word-sub-5",
+        "M.K.OA.word-10"
+      ],
+      "mode": "generated",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-choice",
+        "drag-count",
+        "drag-to-slot"
+      ],
+      "templates": [
+        {
+          "id": "act-it-out",
+          "description": "Audio story, drag objects together (or out); tap the new total",
+          "answer": "drag-count + tap-choice"
+        },
+        {
+          "id": "picture-total",
+          "description": "Two groups joining (or some crossed out); tap the total or what is left",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "story-problem",
+          "description": "Spoken story from sentence frames with a picture scene; answer with numerals",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "cross-out",
+          "description": "Tap objects to cross them out, then tap what is left",
+          "answer": "tap-each + tap-choice"
+        },
+        {
+          "id": "no-picture",
+          "description": "Equation read aloud, no picture, 3 or 4 numeral choices (higher levels)",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "operation-confusion (an addend, or the answer of the other operation); near-numbers around the result",
+      "hint": "Hint 1: objects appear and the join or leave is animated while counting aloud. Hint 2: the answer is shown on a number line or counted aloud.",
+      "easier": "Totals up to 5, picture always shown, 2 choices.",
+      "visuals": "Scene renderer (objects join, fly away, roll off), crossing-out marks, simple number line",
+      "pool_estimate": 900,
+      "hand_written": "About 12 join verbs and 12 separate verbs, 12 sentence frames, 20 first names. Names are simple (not the child's nickname).",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 100
+    },
+    {
+      "id": "equation-symbols",
+      "name": "Reading + - = in picture stories",
+      "subject": "Math",
+      "skills": [
+        "M.K.OA.equation-symbols"
+      ],
+      "mode": "generated",
+      "authoring": "auto",
+      "answer_types": [
+        "tap-choice"
+      ],
+      "templates": [
+        {
+          "id": "story-to-equation",
+          "description": "Picture story shown, tap the matching equation tile among 3",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "equation-to-story",
+          "description": "Equation shown, tap the matching picture story",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "operation-confusion (swap + and -); right operands with wrong total",
+      "hint": "Hint 1: each symbol is spoken when tapped (plus, minus, equals). Hint 2: the matching story animates.",
+      "easier": "Only addition, totals up to 5.",
+      "visuals": "Equation tiles (digit and symbol tiles)",
+      "pool_estimate": 70,
+      "hand_written": "None.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 70
+    },
+    {
+      "id": "number-facts",
+      "name": "Quick facts within 5",
+      "subject": "Math",
+      "skills": [
+        "M.K.OA.fluent-add-5",
+        "M.K.OA.fluent-sub-5"
+      ],
+      "mode": "generated",
+      "authoring": "auto",
+      "answer_types": [
+        "tap-choice"
+      ],
+      "templates": [
+        {
+          "id": "fact-no-picture",
+          "description": "Audio and tiles \"2 + 1\", 3 or 4 numeral choices, no picture",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "fact-mixed",
+          "description": "Same facts as a short rapid round of 6 items",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "operation-confusion; near-numbers",
+      "hint": "Hint 1: a small picture of the groups appears. Hint 2: the answer is shown.",
+      "easier": "Picture shown by default; facts with 0 and 1 first.",
+      "visuals": "Equation tiles",
+      "pool_estimate": 84,
+      "hand_written": "None. The set of facts is finite (about 21 per operation); variety comes from formats and choices.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 42
+    },
+    {
+      "id": "decompose-make-ten",
+      "name": "Taking numbers apart, partners of 10",
+      "subject": "Math",
+      "skills": [
+        "M.K.OA.decompose-5",
+        "M.K.OA.decompose-10",
+        "M.K.OA.make-10"
+      ],
+      "mode": "generated",
+      "authoring": "auto",
+      "answer_types": [
+        "drag-count",
+        "tap-choice"
+      ],
+      "templates": [
+        {
+          "id": "split-boxes",
+          "description": "Audio \"make 5 with two parts\", drag counters into two boxes (any valid split accepted)",
+          "answer": "drag-count"
+        },
+        {
+          "id": "missing-part",
+          "description": "\"3 and ? makes 5\", tap the missing number",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "pick-equation",
+          "description": "Counters split in two colors, tap the matching equation",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "ten-frame-partner",
+          "description": "Ten frame partly filled, tap how many more to make 10",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "near-numbers around the missing part; the whole instead of the part; sum with a different total",
+      "hint": "Hint 1: counters shown in two colors and counted aloud. Hint 2: ten frame outline or the answer shown.",
+      "easier": "Wholes up to 5, counters pre-split.",
+      "visuals": "Two-color counters, ten frame, equation tiles",
+      "pool_estimate": 250,
+      "hand_written": "None.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 83
+    },
+    {
+      "id": "teens-ten-and-ones",
+      "name": "Teen numbers as ten and ones",
+      "subject": "Math",
+      "skills": [
+        "M.K.NBT.ten-frame",
+        "M.K.NBT.teens-build",
+        "M.K.NBT.teens-numeral",
+        "M.K.NBT.teens-equation"
+      ],
+      "mode": "generated",
+      "authoring": "auto",
+      "answer_types": [
+        "drag-count",
+        "tap-choice"
+      ],
+      "templates": [
+        {
+          "id": "fill-ten-frame",
+          "description": "Drag counters to fill a ten frame",
+          "answer": "drag-count"
+        },
+        {
+          "id": "build-teen",
+          "description": "Audio \"show 14\", fill one ten frame and add ones on a second",
+          "answer": "drag-count"
+        },
+        {
+          "id": "frames-to-numeral",
+          "description": "Two frames shown, tap the numeral",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "ten-plus-ones",
+          "description": "Tap the missing number in 10 + ? = 17, or the matching equation",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "look-alike-numerals/reversals (14 and 41); 10 + n off by one; the single digit alone (4 for 14)",
+      "hint": "Hint 1: full ten frame highlights as \"ten\" and the ones are counted. Hint 2: correct frames shown.",
+      "easier": "First frame is pre-filled with ten, 2 choices.",
+      "visuals": "Ten frames and counters, numeral tiles",
+      "pool_estimate": 150,
+      "hand_written": "None.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 38
+    },
+    {
+      "id": "measure-attributes",
+      "name": "Measurable attributes and direct comparison",
+      "subject": "Math",
+      "skills": [
+        "M.K.MD.attribute-names",
+        "M.K.MD.attribute-several",
+        "M.K.MD.compare-length",
+        "M.K.MD.compare-weight",
+        "M.K.MD.describe-difference"
+      ],
+      "mode": "hybrid",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-choice",
+        "tap-multi",
+        "drag-to-slot"
+      ],
+      "templates": [
+        {
+          "id": "which-long",
+          "description": "Audio \"which is long?\", tap among 3 objects",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "all-words",
+          "description": "Object shown, tap all attribute words that fit (several attributes)",
+          "answer": "tap-multi"
+        },
+        {
+          "id": "longer-shorter",
+          "description": "Two bars or ropes aligned at one end, tap the longer, taller or shorter",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "heavier-lighter",
+          "description": "Balance picture (generated tilt) or two real objects, tap the heavier or lighter",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "say-difference",
+          "description": "Pick the sentence that fits the pair (\"The rope is longer\")",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "for comparisons: near-equal pairs only at higher levels (ratio at least 1.3 at first); for words: attribute words that do not apply to the object",
+      "hint": "Hint 1: objects line up so the ends touch (length) or the scale tips. Hint 2: the answer is spoken.",
+      "easier": "Big differences only (ratio 2 or more), 2 choices.",
+      "visuals": "Generated bars and ropes (SVG), balance scale, a bank of about 20 objects with their attributes",
+      "pool_estimate": 300,
+      "hand_written": "About 20 objects with attributes and about 20 heavy/light pairs (hand-listed so the answer is unambiguous).",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 60
+    },
+    {
+      "id": "sort-count-order",
+      "name": "Sorting, counting categories, ordering by count",
+      "subject": "Math",
+      "skills": [
+        "M.K.MD.sort-categories",
+        "M.K.MD.count-categories",
+        "M.K.MD.order-by-count"
+      ],
+      "mode": "generated",
+      "authoring": "auto",
+      "answer_types": [
+        "drag-to-slot",
+        "tap-choice",
+        "drag-order"
+      ],
+      "templates": [
+        {
+          "id": "sort-by-rule",
+          "description": "Audio \"put the red ones here\", drag mixed objects into 2 or 3 bins by color, shape or size",
+          "answer": "drag-to-slot"
+        },
+        {
+          "id": "count-each",
+          "description": "After sorting, tap the count for each bin (10 or fewer)",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "most-fewest",
+          "description": "Tap the category with the most (or fewest)",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "order-categories",
+          "description": "Drag category cards from fewest to most",
+          "answer": "drag-order"
+        }
+      ],
+      "distractors": "near-numbers; for sorting, an item with two matching attributes only when the rule says which to use",
+      "hint": "Hint 1: items of the target category glow. Hint 2: the first misplaced item is moved for the child.",
+      "easier": "One attribute, 2 bins, 6 or fewer items.",
+      "visuals": "Colored shapes and objects with attribute tags",
+      "pool_estimate": 400,
+      "hand_written": "None.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 133
+    },
+    {
+      "id": "position-words",
+      "name": "Position words",
+      "subject": "Math",
+      "skills": [
+        "M.K.G.position-words"
+      ],
+      "mode": "generated",
+      "authoring": "auto",
+      "answer_types": [
+        "tap-choice",
+        "drag-to-slot"
+      ],
+      "templates": [
+        {
+          "id": "tap-the-one",
+          "description": "Audio \"tap the cat behind the box\", 3 pictures of the same two objects in different positions",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "place-it",
+          "description": "Audio \"put the ball above the table\", drag the ball to a spot",
+          "answer": "drag-to-slot"
+        }
+      ],
+      "distractors": "opposite-position-word (above vs below, in front of vs behind); same objects, other positions",
+      "hint": "Hint 1: the reference object (the box, table) pulses. Hint 2: the correct picture or spot is shown.",
+      "easier": "Above and below only, 2 pictures.",
+      "visuals": "Two-object scene composer with layering (in front of and behind need overlap)",
+      "pool_estimate": 180,
+      "hand_written": "None.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 180
+    },
+    {
+      "id": "shape-recognition",
+      "name": "Naming shapes, flat or solid, shapes around us",
+      "subject": "Math",
+      "skills": [
+        "M.K.G.name-2d-basic",
+        "M.K.G.name-2d-more",
+        "M.K.G.shapes-any-orientation",
+        "M.K.G.name-3d-basic",
+        "M.K.G.name-3d-more",
+        "M.K.G.flat-or-solid",
+        "M.K.G.shapes-in-world"
+      ],
+      "mode": "hybrid",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-choice",
+        "tap-multi",
+        "drag-to-slot"
+      ],
+      "templates": [
+        {
+          "id": "find-the-shape",
+          "description": "Audio \"find the triangle\", tap among 3 or 4 shapes (generated, varied size and rotation)",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "tap-all",
+          "description": "Tap all the triangles in a mixed field (some tipped)",
+          "answer": "tap-multi"
+        },
+        {
+          "id": "shape-to-name",
+          "description": "Drag a shape to its name card",
+          "answer": "drag-to-slot"
+        },
+        {
+          "id": "flat-solid-sort",
+          "description": "Sort pictures into \"flat\" and \"solid\" bins",
+          "answer": "drag-to-slot"
+        },
+        {
+          "id": "find-in-scene",
+          "description": "Tap the object in a scene that is a cylinder, sphere, and so on",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "shape-look-alike (square vs rectangle, triangle vs other 3-corner look-alikes); non-example shapes (shapes the child has not met) mixed in carefully; rotated squares included so \"diamond\" is not a trap",
+      "hint": "Hint 1: shape outline pulses and its name is said. Hint 2: correct shape highlighted.",
+      "easier": "Upright, regular shapes, 2 choices.",
+      "visuals": "Generated 2D shapes (SVG polygons with size, rotation, stretch); 3D from a small hand-picked picture set; about 8 simple scene pictures with tap hotspots",
+      "pool_estimate": 420,
+      "hand_written": "About 12 solid-shape pictures and about 8 scene pictures with hotspots.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 60
+    },
+    {
+      "id": "shape-properties",
+      "name": "Sides and corners, comparing, building, drawing, composing",
+      "subject": "Math",
+      "skills": [
+        "M.K.G.sides-corners",
+        "M.K.G.compare-shapes",
+        "M.K.G.build-shapes",
+        "M.K.G.draw-shapes",
+        "M.K.G.compose-shapes"
+      ],
+      "mode": "hybrid",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-each",
+        "tap-choice",
+        "drag-to-slot",
+        "trace"
+      ],
+      "templates": [
+        {
+          "id": "count-sides",
+          "description": "Tap each side as it is counted, then tap the number",
+          "answer": "tap-each + tap-choice"
+        },
+        {
+          "id": "which-has-4",
+          "description": "Audio \"which one has 4 sides?\", tap among shapes",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "same-different",
+          "description": "Pick the sentence that tells how two shapes differ",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "build-with-sticks",
+          "description": "Drag sticks to snap points to build a shape",
+          "answer": "drag-to-slot"
+        },
+        {
+          "id": "trace-shape",
+          "description": "Trace a shape along a guide",
+          "answer": "trace"
+        },
+        {
+          "id": "make-bigger-shape",
+          "description": "Drag pieces to fill a silhouette (such as two triangles making a rectangle)",
+          "answer": "drag-to-slot"
+        }
+      ],
+      "distractors": "shape-look-alike; counts of sides off by one",
+      "hint": "Hint 1: sides flash in order while counted aloud; snap points glow. Hint 2: first piece placed for the child.",
+      "easier": "Triangles and squares only, snap guides always on.",
+      "visuals": "Stick and snap-point builder, trace canvas, shape pieces with geometry",
+      "pool_estimate": 300,
+      "hand_written": "About 20 silhouette puzzles (piece geometry defined once).",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 60
+    },
+    {
+      "id": "print-concepts",
+      "name": "Print concepts",
+      "subject": "Reading",
+      "skills": [
+        "R.K.RF1.print-direction",
+        "R.K.RF1.speech-to-print",
+        "R.K.RF1.word-spaces"
+      ],
+      "mode": "hybrid",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-choice",
+        "tap-each"
+      ],
+      "templates": [
+        {
+          "id": "where-to-start",
+          "description": "A page of text, tap where reading starts",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "follow-along",
+          "description": "Audio reads the sentence word by word, child taps each word in order",
+          "answer": "tap-each"
+        },
+        {
+          "id": "tap-the-word",
+          "description": "Audio says a word, tap it in the sentence",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "count-words",
+          "description": "Sentence shown, tap how many words it has",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "neighboring words; for word spaces: spaces between letters versus between words",
+      "hint": "Hint 1: a finger sweeps left to right under the text. Hint 2: the target word highlights.",
+      "easier": "One short sentence, 3 words, large type.",
+      "visuals": "Text renderer with per-word hit areas; sentences from frames over the known-word lists",
+      "pool_estimate": 150,
+      "hand_written": "About 12 sentence frames and the word lists (shared).",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 50
+    },
+    {
+      "id": "letter-names",
+      "name": "Letter names (upper and lowercase)",
+      "subject": "Reading",
+      "skills": [
+        "R.K.RF1.letter-names-1",
+        "R.K.RF1.letter-names-2",
+        "R.K.RF1.letter-names-3",
+        "R.K.RF1.letter-names-4",
+        "R.K.RF1.letters-all"
+      ],
+      "mode": "generated",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-choice",
+        "match-pairs"
+      ],
+      "templates": [
+        {
+          "id": "find-letter",
+          "description": "Audio \"find the letter M\", tap among 3 or 4 letter tiles",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "which-letter-is-this",
+          "description": "Letter shown, tap its name from audio-labeled buttons",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "match-case",
+          "description": "Match uppercase tiles to lowercase tiles",
+          "answer": "match-pairs"
+        },
+        {
+          "id": "mixed-case-find",
+          "description": "Mixed upper/lowercase field, tap the one named",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "look-alike-letters (b/d, p/q, b/p, m/n, u/n, i/l) drawn only from letters already introduced plus the target group; never more than one confusable per item at the first level",
+      "hint": "Hint 1: the letter name is said and the letter is shown with its keyword picture. Hint 2: correct tile highlights.",
+      "easier": "2 choices, letters that do not look alike.",
+      "visuals": "A single-story-a-and-g school style font (open license to be confirmed), keyword pictures",
+      "pool_estimate": 500,
+      "hand_written": "The letter list (26 rows, already drafted) and the groups.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 100
+    },
+    {
+      "id": "phonological-awareness",
+      "name": "Rhyme, syllables, onset-rime, phonemes",
+      "subject": "Reading",
+      "skills": [
+        "R.K.RF2.rhyme-recognize",
+        "R.K.RF2.rhyme-produce",
+        "R.K.RF2.syllable-count",
+        "R.K.RF2.syllable-blend-segment",
+        "R.K.RF2.onset-rime-blend",
+        "R.K.RF2.onset-rime-segment",
+        "R.K.RF2.initial-sound",
+        "R.K.RF2.final-sound",
+        "R.K.RF2.medial-vowel",
+        "R.K.RF2.phoneme-blend",
+        "R.K.RF2.phoneme-segment",
+        "R.K.RF2.sound-add-substitute"
+      ],
+      "mode": "bank",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-choice",
+        "drag-count",
+        "drag-to-slot"
+      ],
+      "templates": [
+        {
+          "id": "do-they-rhyme",
+          "description": "Audio two words, tap yes or no",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "pick-the-rhyme",
+          "description": "Audio word, tap the picture that rhymes (3 choices)",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "clap-syllables",
+          "description": "Audio word, tap one box per clap, then confirm",
+          "answer": "tap-each"
+        },
+        {
+          "id": "blend-it",
+          "description": "Audio \"/c/ ... /at/\" or \"/s/ /u/ /n/\" from phoneme clips, tap the picture",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "first-last-middle-sound",
+          "description": "Audio word, tap the picture with the same first, last or middle sound",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "push-a-counter",
+          "description": "Drag one counter for each sound heard",
+          "answer": "drag-count"
+        },
+        {
+          "id": "change-a-sound",
+          "description": "Audio \"change /c/ in cat to /b/\", tap the picture (pairs found automatically in the word bank)",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "rhyme: non-rhyming words that share the first sound (hat and hen) so the child cannot use first-sound shortcuts; initial/final sound: only pictures whose spelling matches their sound; blend: minimal pairs (sun, sit)",
+      "hint": "Hint 1: replay slowly, stretching continuous sounds; show the picture. Hint 2: the answer is spoken sound by sound.",
+      "easier": "2 choices that differ in the sound asked about; words with continuous sounds first.",
+      "visuals": "Picture word cards, counters; sound clips played in sequence with adjustable gaps",
+      "pool_estimate": 700,
+      "hand_written": "Word list with phoneme sequences (about 100 words) and rhyme families (about 20). Everything else is generated.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 58
+    },
+    {
+      "id": "letter-sounds",
+      "name": "Letter sounds and vowels",
+      "subject": "Reading",
+      "skills": [
+        "R.K.RF3.sound-g1",
+        "R.K.RF3.sound-g2",
+        "R.K.RF3.sound-g3",
+        "R.K.RF3.sound-g4",
+        "R.K.RF3.consonant-sounds",
+        "R.K.RF3.short-vowels",
+        "R.K.RF3.long-vowels"
+      ],
+      "mode": "bank",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-choice",
+        "match-pairs"
+      ],
+      "templates": [
+        {
+          "id": "which-letter-says",
+          "description": "Audio of the sound only (no word), tap the letter among 3",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "picture-to-letter",
+          "description": "Picture shown, tap the letter it starts with",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "middle-vowel",
+          "description": "Picture of a short word, tap its middle vowel",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "long-or-short",
+          "description": "Audio word with a vowel sound, tap long or short, then its vowel letter",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "sound-confusables (b and p, d and t, m and n, f and v) only among letters already introduced; look-alike-letters for visually similar pairs",
+      "hint": "Hint 1: keyword picture and the sound replayed. Hint 2: correct letter highlights.",
+      "easier": "2 choices that differ clearly in sound and look.",
+      "visuals": "Letter tiles, keyword pictures",
+      "pool_estimate": 400,
+      "hand_written": "Letter-sound list (drafted) and long-vowel word list (about 20 words).",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 57
+    },
+    {
+      "id": "decoding",
+      "name": "Blending letter sounds into words",
+      "subject": "Reading",
+      "skills": [
+        "R.K.RF3.blend-vc",
+        "R.K.RF3.read-cvc-a",
+        "R.K.RF3.cvc-mixed",
+        "R.K.RF3.minimal-pairs"
+      ],
+      "mode": "generated",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-choice",
+        "drag-to-slot"
+      ],
+      "templates": [
+        {
+          "id": "word-to-picture",
+          "description": "Word shown, tap the matching picture among 3 (distractors differ by one sound)",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "build-the-word",
+          "description": "Picture shown, drag letter tiles into slots; each tile says its sound",
+          "answer": "drag-to-slot"
+        },
+        {
+          "id": "which-word",
+          "description": "Audio \"tap the word cap\", tap among cat, cap, cup",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "slide-and-blend",
+          "description": "Tap each letter to hear its sound, then tap the picture",
+          "answer": "tap-each + tap-choice"
+        }
+      ],
+      "distractors": "minimal-pair-word (cap/cat/cup), words with the same letters in different order only when both are real words",
+      "hint": "Hint 1: letters light up one by one with their sounds, then blend. Hint 2: the word is said and shown with the picture.",
+      "easier": "Two-letter words (at, in), 2 choices.",
+      "visuals": "Letter tiles with slots, picture cards",
+      "pool_estimate": 500,
+      "hand_written": "A list of about 120 simple words with picture, phonemes and the letter group that unlocks them (sample drafted).",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 125
+    },
+    {
+      "id": "sight-words",
+      "name": "Sight words (Dolch pre-primer and primer)",
+      "subject": "Reading",
+      "skills": [
+        "R.K.RF3.sight-set-1",
+        "R.K.RF3.sight-set-2",
+        "R.K.RF3.sight-set-3"
+      ],
+      "mode": "bank",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-choice",
+        "match-pairs"
+      ],
+      "templates": [
+        {
+          "id": "find-the-word",
+          "description": "Audio \"find the word the\", tap among 3 word cards",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "match-spoken",
+          "description": "Match 3 spoken words to written cards",
+          "answer": "match-pairs"
+        },
+        {
+          "id": "missing-word",
+          "description": "Short picture sentence with a gap, tap the missing word among 3 (cloze)",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "visually-similar-words from the same set or earlier sets (was/saw, no/on, he/we); words never come from sets not yet introduced",
+      "hint": "Hint 1: the word is said, shown large, with letters highlighted left to right. Hint 2: correct card highlights.",
+      "easier": "2 choices that look different.",
+      "visuals": "Large word cards; cloze sentences with a picture",
+      "pool_estimate": 276,
+      "hand_written": "92 Dolch words (drafted) and about 92 cloze sentences with pictures (to write).",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 92
+    },
+    {
+      "id": "emergent-reading",
+      "name": "Reading sentences and tiny books",
+      "subject": "Reading",
+      "skills": [
+        "R.K.RF4.read-simple-sentence",
+        "R.K.RF4.emergent-reader-1",
+        "R.K.RF4.emergent-reader-2",
+        "R.K.RF4.reread-and-answer"
+      ],
+      "mode": "bank",
+      "authoring": "hand",
+      "answer_types": [
+        "tap-choice",
+        "tap-each"
+      ],
+      "templates": [
+        {
+          "id": "sentence-to-picture",
+          "description": "Sentence shown, tap the matching picture",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "read-along-page",
+          "description": "Read-along with highlighted words, then a picture question per page",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "which-page",
+          "description": "Sentence shown, tap the page it belongs to",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "what-happened",
+          "description": "Reread a short page, tap the picture that answers what happened",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "pictures from the same book; sentences that differ by one word",
+      "hint": "Hint 1: words highlight one by one with audio. Hint 2: the sentence is read aloud in full.",
+      "easier": "Sentences of 3 words, one picture per page.",
+      "visuals": "Book page renderer: text plus picture; word-level highlight",
+      "pool_estimate": 120,
+      "hand_written": "About 40 decodable sentences and about 10 tiny books (6 to 8 pages). A checker tool tests every word against the words the child knows.",
+      "min_pool_per_skill": 20,
+      "pool_per_skill_estimate": 30
+    },
+    {
+      "id": "literature-comprehension",
+      "name": "Stories (RL.K)",
+      "subject": "Reading",
+      "skills": [
+        "R.K.RL.answer-details",
+        "R.K.RL.retell-familiar",
+        "R.K.RL.identify-characters",
+        "R.K.RL.identify-setting",
+        "R.K.RL.identify-events",
+        "R.K.RL.unknown-words-story",
+        "R.K.RL.text-types",
+        "R.K.RL.author-illustrator-story",
+        "R.K.RL.illustrations-story",
+        "R.K.RL.compare-characters",
+        "R.K.RL.read-along-lit"
+      ],
+      "mode": "bank",
+      "authoring": "hand",
+      "answer_types": [
+        "tap-choice",
+        "drag-order",
+        "drag-to-slot"
+      ],
+      "templates": [
+        {
+          "id": "who-what-where",
+          "description": "Audio story, then a question with picture answers",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "put-in-order",
+          "description": "Drag 3 story pictures into the order they happened",
+          "answer": "drag-order"
+        },
+        {
+          "id": "character-setting",
+          "description": "Tap the character or the place the story happens",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "word-meaning",
+          "description": "Tap the picture that shows what an unknown word means",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "story-or-poem",
+          "description": "Audio sample, tap story or poem",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "who-made-it",
+          "description": "Mock title page, tap who wrote it and who drew it",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "same-different",
+          "description": "Two familiar stories, tap what is the same about the characters",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "read-along",
+          "description": "Read-along with pauses where the child taps the missing word or picture",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "pictures from other stories (plausible); characters or places from the same story; for sequence, a swapped middle event",
+      "hint": "Hint 1: the sentence that holds the answer is replayed (every question stores its evidence sentence). Hint 2: correct picture highlights.",
+      "easier": "2 choices, shorter story.",
+      "visuals": "Scenes and characters built from emoji-style art or simple SVG; mock book covers (generated)",
+      "pool_estimate": 288,
+      "hand_written": "About 12 original short stories (40 to 80 words) written as structured data: characters, setting, events, so most questions are generated. About 10 poems.",
+      "min_pool_per_skill": 15,
+      "pool_per_skill_estimate": 26
+    },
+    {
+      "id": "informational-comprehension",
+      "name": "Informational books (RI.K)",
+      "subject": "Reading",
+      "skills": [
+        "R.K.RI.book-parts",
+        "R.K.RI.author-illustrator-info",
+        "R.K.RI.answer-details-info",
+        "R.K.RI.main-topic",
+        "R.K.RI.retell-details-info",
+        "R.K.RI.connect-ideas",
+        "R.K.RI.unknown-words-info",
+        "R.K.RI.picture-text-info",
+        "R.K.RI.author-reasons",
+        "R.K.RI.compare-two-texts",
+        "R.K.RI.read-along-info"
+      ],
+      "mode": "bank",
+      "authoring": "hand",
+      "answer_types": [
+        "tap-choice",
+        "drag-to-slot",
+        "drag-order",
+        "match-pairs"
+      ],
+      "templates": [
+        {
+          "id": "book-parts",
+          "description": "Generated mock book (front, back, title page), tap the part named",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "who-made-it",
+          "description": "Mock title page, tap author and illustrator",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "detail-question",
+          "description": "Audio fact text, question with picture answers",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "main-topic",
+          "description": "Tap the picture that shows what the book is about",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "connect-two",
+          "description": "Drag a line between two connected pictures (cause and result, part and whole)",
+          "answer": "match-pairs"
+        },
+        {
+          "id": "picture-and-text",
+          "description": "Tap the picture that shows what the text says",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "reason-for-point",
+          "description": "Match each reason to the point it supports",
+          "answer": "match-pairs"
+        },
+        {
+          "id": "two-books",
+          "description": "Two short texts on one topic, tap what is the same or different",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "pictures on the same topic but not in the text; for main topic, a single detail rather than the topic",
+      "hint": "Hint 1: the evidence sentence is replayed. Hint 2: correct picture highlights.",
+      "easier": "2 choices, 3-sentence text.",
+      "visuals": "Generated mock books; simple topic pictures",
+      "pool_estimate": 264,
+      "hand_written": "About 12 original informational texts (40 to 80 words) with structured facts and one topic picture each. Book-part items (about 40) are fully generated from a title list.",
+      "min_pool_per_skill": 15,
+      "pool_per_skill_estimate": 24
+    },
+    {
+      "id": "vocabulary",
+      "name": "Vocabulary (meanings, word parts, categories, opposites)",
+      "subject": "Reading",
+      "skills": [
+        "R.K.L.multiple-meaning",
+        "R.K.L.affix-clues",
+        "R.K.L.sort-concepts",
+        "R.K.L.opposites",
+        "R.K.L.real-life-connections",
+        "R.K.L.verb-shades",
+        "R.K.L.use-new-words"
+      ],
+      "mode": "bank",
+      "authoring": "auto+lists",
+      "answer_types": [
+        "tap-choice",
+        "drag-to-slot",
+        "match-pairs"
+      ],
+      "templates": [
+        {
+          "id": "two-meanings",
+          "description": "Audio sentence with a two-meaning word, tap the matching picture",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "word-part-clue",
+          "description": "Audio \"which one is more than one cat?\", tap; or the picture for \"unhappy\"",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "category-sort",
+          "description": "Drag pictures into labeled category bins",
+          "answer": "drag-to-slot"
+        },
+        {
+          "id": "opposite-match",
+          "description": "Match opposite pictures",
+          "answer": "match-pairs"
+        },
+        {
+          "id": "real-life",
+          "description": "Audio \"what in the kitchen is round?\", tap objects in a scene",
+          "answer": "tap-multi"
+        },
+        {
+          "id": "act-it-out",
+          "description": "Audio \"which one is tiptoe?\", tap among 3 short animations",
+          "answer": "tap-choice"
+        },
+        {
+          "id": "use-the-word",
+          "description": "Pick the sentence that uses the new word well",
+          "answer": "tap-choice"
+        }
+      ],
+      "distractors": "same-category items that do not fit the rule; near-synonym (not opposite) for opposites; wrong-sense picture for two-meaning words",
+      "hint": "Hint 1: the word and its definition are said, with a picture. Hint 2: the correct picture highlights.",
+      "easier": "2 choices, very different pictures.",
+      "visuals": "Emoji-style pictures; a few short simple animations (CSS motion only)",
+      "pool_estimate": 450,
+      "hand_written": "About 12 two-meaning words, about 40 word-part pairs, about 15 opposite pairs, about 10 categories, about 8 verb sets, about 20 new words. Mostly lists.",
+      "min_pool_per_skill": 40,
+      "pool_per_skill_estimate": 64
+    },
+    {
+      "id": "number-sense",
+      "name": "Number sense",
+      "subject": "Math",
+      "skills": [
+        "M.K.NS.bonds-10",
+        "M.K.NS.bonds-5",
+        "M.K.NS.closer-10",
+        "M.K.NS.doubles",
+        "M.K.NS.flash-10",
+        "M.K.NS.flash-5",
+        "M.K.NS.one-less",
+        "M.K.NS.one-more"
+      ],
+      "mode": "generated",
+      "authoring": "auto",
+      "answer_types": [
+        "tap-choice",
+        "number-pad"
+      ],
+      "templates": [],
+      "distractors": "near numbers",
+      "hint": "Replay, then show the picture.",
+      "easier": "smaller numbers",
+      "visuals": "dots, ten frames, equations",
+      "pool_estimate": 80,
+      "hand_written": "Generated.",
+      "min_pool_per_skill": 8,
+      "pool_per_skill_estimate": 10
+    },
+    {
+      "id": "logic-puzzles",
+      "name": "Logic and puzzles",
+      "subject": "Logic",
+      "skills": [
+        "L.K.PAT.ab",
+        "L.K.PAT.abb",
+        "L.K.PAT.abc",
+        "L.K.PAT.growing",
+        "L.K.PAT.missing",
+        "L.K.SRT.rule",
+        "L.K.SRT.odd",
+        "L.K.SRT.same",
+        "L.K.ORD.height",
+        "L.K.ORD.first",
+        "L.K.SPA.fit",
+        "L.K.SPA.turn",
+        "L.K.SPA.shadow",
+        "L.K.SPA.grid2",
+        "L.K.SPA.grid3",
+        "L.K.SPA.arrows",
+        "L.K.ORD.ifthen"
+      ],
+      "mode": "generated",
+      "authoring": "auto",
+      "answer_types": [
+        "tap-choice"
+      ],
+      "templates": [],
+      "distractors": "near pictures",
+      "hint": "Replay the pattern.",
+      "easier": "shorter patterns",
+      "visuals": "emoji patterns and shapes",
+      "pool_estimate": 80,
+      "hand_written": "Generated.",
+      "min_pool_per_skill": 4,
+      "pool_per_skill_estimate": 8
+    }
+  ]
+}

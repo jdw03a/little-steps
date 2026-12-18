@@ -1,0 +1,3358 @@
+{
+  "_note": "Drop an mp3 at file and set status to ready. Ready clips replace speech synthesis. Phoneme clips should be the pure sound; until then the app speaks fallback_text and shows a sound-helper label.",
+  "schema_version": 1,
+  "format": {
+    "default": "mp3 mono"
+  },
+  "clips": [
+    {
+      "id": "aud.phon.s",
+      "kind": "phoneme",
+      "phoneme": "/s/",
+      "text": "sss, as in sun",
+      "fallback_text": "sss, as in sun",
+      "file": "audio/phon/s.mp3",
+      "continuous": true,
+      "letter": "s",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.s",
+      "kind": "letter-name",
+      "text": "S",
+      "file": "audio/letter/s.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.a_short",
+      "kind": "phoneme",
+      "phoneme": "/a/",
+      "text": "short a, as in apple",
+      "fallback_text": "short a, as in apple",
+      "file": "audio/phon/a.mp3",
+      "continuous": true,
+      "letter": "a",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.a",
+      "kind": "letter-name",
+      "text": "A",
+      "file": "audio/letter/a.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.a_long",
+      "kind": "phoneme",
+      "phoneme": "long /a/",
+      "text": "long a, as in cake",
+      "fallback_text": "long a, as in cake",
+      "file": "audio/phon/a_long.mp3",
+      "continuous": true,
+      "letter": "a",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.phon.t",
+      "kind": "phoneme",
+      "phoneme": "/t/",
+      "text": "the first sound in tiger",
+      "fallback_text": "the first sound in tiger",
+      "file": "audio/phon/t.mp3",
+      "continuous": false,
+      "letter": "t",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.t",
+      "kind": "letter-name",
+      "text": "T",
+      "file": "audio/letter/t.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.i_short",
+      "kind": "phoneme",
+      "phoneme": "/i/",
+      "text": "short i, as in iguana",
+      "fallback_text": "short i, as in iguana",
+      "file": "audio/phon/i.mp3",
+      "continuous": true,
+      "letter": "i",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.i",
+      "kind": "letter-name",
+      "text": "I",
+      "file": "audio/letter/i.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.i_long",
+      "kind": "phoneme",
+      "phoneme": "long /i/",
+      "text": "long i, as in bike",
+      "fallback_text": "long i, as in bike",
+      "file": "audio/phon/i_long.mp3",
+      "continuous": true,
+      "letter": "i",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.phon.p",
+      "kind": "phoneme",
+      "phoneme": "/p/",
+      "text": "the first sound in pig",
+      "fallback_text": "the first sound in pig",
+      "file": "audio/phon/p.mp3",
+      "continuous": false,
+      "letter": "p",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.p",
+      "kind": "letter-name",
+      "text": "P",
+      "file": "audio/letter/p.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.n",
+      "kind": "phoneme",
+      "phoneme": "/n/",
+      "text": "nnn, as in nut",
+      "fallback_text": "nnn, as in nut",
+      "file": "audio/phon/n.mp3",
+      "continuous": true,
+      "letter": "n",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.n",
+      "kind": "letter-name",
+      "text": "N",
+      "file": "audio/letter/n.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.c",
+      "kind": "phoneme",
+      "phoneme": "/c/",
+      "text": "the first sound in cat",
+      "fallback_text": "the first sound in cat",
+      "file": "audio/phon/c.mp3",
+      "continuous": false,
+      "letter": "c",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.c",
+      "kind": "letter-name",
+      "text": "C",
+      "file": "audio/letter/c.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.k",
+      "kind": "phoneme",
+      "phoneme": "/k/",
+      "text": "the first sound in kite",
+      "fallback_text": "the first sound in kite",
+      "file": "audio/phon/k.mp3",
+      "continuous": false,
+      "letter": "k",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.k",
+      "kind": "letter-name",
+      "text": "K",
+      "file": "audio/letter/k.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.e_short",
+      "kind": "phoneme",
+      "phoneme": "/e/",
+      "text": "short e, as in egg",
+      "fallback_text": "short e, as in egg",
+      "file": "audio/phon/e.mp3",
+      "continuous": true,
+      "letter": "e",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.e",
+      "kind": "letter-name",
+      "text": "E",
+      "file": "audio/letter/e.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.e_long",
+      "kind": "phoneme",
+      "phoneme": "long /e/",
+      "text": "long e, as in feet",
+      "fallback_text": "long e, as in feet",
+      "file": "audio/phon/e_long.mp3",
+      "continuous": true,
+      "letter": "e",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.phon.h",
+      "kind": "phoneme",
+      "phoneme": "/h/",
+      "text": "the first sound in hat",
+      "fallback_text": "the first sound in hat",
+      "file": "audio/phon/h.mp3",
+      "continuous": false,
+      "letter": "h",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.h",
+      "kind": "letter-name",
+      "text": "H",
+      "file": "audio/letter/h.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.r",
+      "kind": "phoneme",
+      "phoneme": "/r/",
+      "text": "rrr, as in rabbit",
+      "fallback_text": "rrr, as in rabbit",
+      "file": "audio/phon/r.mp3",
+      "continuous": true,
+      "letter": "r",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.r",
+      "kind": "letter-name",
+      "text": "R",
+      "file": "audio/letter/r.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.m",
+      "kind": "phoneme",
+      "phoneme": "/m/",
+      "text": "mmm, as in moon",
+      "fallback_text": "mmm, as in moon",
+      "file": "audio/phon/m.mp3",
+      "continuous": true,
+      "letter": "m",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.m",
+      "kind": "letter-name",
+      "text": "M",
+      "file": "audio/letter/m.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.d",
+      "kind": "phoneme",
+      "phoneme": "/d/",
+      "text": "the first sound in dog",
+      "fallback_text": "the first sound in dog",
+      "file": "audio/phon/d.mp3",
+      "continuous": false,
+      "letter": "d",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.d",
+      "kind": "letter-name",
+      "text": "D",
+      "file": "audio/letter/d.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.g",
+      "kind": "phoneme",
+      "phoneme": "/g/",
+      "text": "the first sound in goat",
+      "fallback_text": "the first sound in goat",
+      "file": "audio/phon/g.mp3",
+      "continuous": false,
+      "letter": "g",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.g",
+      "kind": "letter-name",
+      "text": "G",
+      "file": "audio/letter/g.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.o_short",
+      "kind": "phoneme",
+      "phoneme": "/o/",
+      "text": "short o, as in octopus",
+      "fallback_text": "short o, as in octopus",
+      "file": "audio/phon/o.mp3",
+      "continuous": true,
+      "letter": "o",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.o",
+      "kind": "letter-name",
+      "text": "O",
+      "file": "audio/letter/o.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.o_long",
+      "kind": "phoneme",
+      "phoneme": "long /o/",
+      "text": "long o, as in boat",
+      "fallback_text": "long o, as in boat",
+      "file": "audio/phon/o_long.mp3",
+      "continuous": true,
+      "letter": "o",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.phon.u_short",
+      "kind": "phoneme",
+      "phoneme": "/u/",
+      "text": "short u, as in umbrella",
+      "fallback_text": "short u, as in umbrella",
+      "file": "audio/phon/u.mp3",
+      "continuous": true,
+      "letter": "u",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.u",
+      "kind": "letter-name",
+      "text": "U",
+      "file": "audio/letter/u.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.u_long",
+      "kind": "phoneme",
+      "phoneme": "long /u/",
+      "text": "long u, as in mule",
+      "fallback_text": "long u, as in mule",
+      "file": "audio/phon/u_long.mp3",
+      "continuous": true,
+      "letter": "u",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.phon.l",
+      "kind": "phoneme",
+      "phoneme": "/l/",
+      "text": "lll, as in lion",
+      "fallback_text": "lll, as in lion",
+      "file": "audio/phon/l.mp3",
+      "continuous": true,
+      "letter": "l",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.l",
+      "kind": "letter-name",
+      "text": "L",
+      "file": "audio/letter/l.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.f",
+      "kind": "phoneme",
+      "phoneme": "/f/",
+      "text": "fff, as in fish",
+      "fallback_text": "fff, as in fish",
+      "file": "audio/phon/f.mp3",
+      "continuous": true,
+      "letter": "f",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.f",
+      "kind": "letter-name",
+      "text": "F",
+      "file": "audio/letter/f.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.b",
+      "kind": "phoneme",
+      "phoneme": "/b/",
+      "text": "the first sound in bear",
+      "fallback_text": "the first sound in bear",
+      "file": "audio/phon/b.mp3",
+      "continuous": false,
+      "letter": "b",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.b",
+      "kind": "letter-name",
+      "text": "B",
+      "file": "audio/letter/b.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.j",
+      "kind": "phoneme",
+      "phoneme": "/j/",
+      "text": "the first sound in juice",
+      "fallback_text": "the first sound in juice",
+      "file": "audio/phon/j.mp3",
+      "continuous": false,
+      "letter": "j",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.j",
+      "kind": "letter-name",
+      "text": "J",
+      "file": "audio/letter/j.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.z",
+      "kind": "phoneme",
+      "phoneme": "/z/",
+      "text": "zzz, as in zebra",
+      "fallback_text": "zzz, as in zebra",
+      "file": "audio/phon/z.mp3",
+      "continuous": true,
+      "letter": "z",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.z",
+      "kind": "letter-name",
+      "text": "Z",
+      "file": "audio/letter/z.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.w",
+      "kind": "phoneme",
+      "phoneme": "/w/",
+      "text": "the first sound in watch",
+      "fallback_text": "the first sound in watch",
+      "file": "audio/phon/w.mp3",
+      "continuous": false,
+      "letter": "w",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.w",
+      "kind": "letter-name",
+      "text": "W",
+      "file": "audio/letter/w.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.v",
+      "kind": "phoneme",
+      "phoneme": "/v/",
+      "text": "vvv, as in van",
+      "fallback_text": "vvv, as in van",
+      "file": "audio/phon/v.mp3",
+      "continuous": true,
+      "letter": "v",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.v",
+      "kind": "letter-name",
+      "text": "V",
+      "file": "audio/letter/v.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.y",
+      "kind": "phoneme",
+      "phoneme": "/y/",
+      "text": "the first sound in yo-yo",
+      "fallback_text": "the first sound in yo-yo",
+      "file": "audio/phon/y.mp3",
+      "continuous": false,
+      "letter": "y",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.y",
+      "kind": "letter-name",
+      "text": "Y",
+      "file": "audio/letter/y.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.x",
+      "kind": "phoneme",
+      "phoneme": "/x/",
+      "text": "the last sound in fox",
+      "fallback_text": "the last sound in fox",
+      "file": "audio/phon/x.mp3",
+      "continuous": false,
+      "letter": "x",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.x",
+      "kind": "letter-name",
+      "text": "X",
+      "file": "audio/letter/x.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.q",
+      "kind": "phoneme",
+      "phoneme": "/q/",
+      "text": "kw, as in queen",
+      "fallback_text": "kw, as in queen",
+      "file": "audio/phon/q.mp3",
+      "continuous": false,
+      "letter": "q",
+      "status": "needs-recording",
+      "priority": "record-first"
+    },
+    {
+      "id": "aud.letter.q",
+      "kind": "letter-name",
+      "text": "Q",
+      "file": "audio/letter/q.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.0",
+      "kind": "number",
+      "text": "zero",
+      "file": "audio/num/0.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.1",
+      "kind": "number",
+      "text": "one",
+      "file": "audio/num/1.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.2",
+      "kind": "number",
+      "text": "two",
+      "file": "audio/num/2.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.3",
+      "kind": "number",
+      "text": "three",
+      "file": "audio/num/3.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.4",
+      "kind": "number",
+      "text": "four",
+      "file": "audio/num/4.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.5",
+      "kind": "number",
+      "text": "five",
+      "file": "audio/num/5.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.6",
+      "kind": "number",
+      "text": "six",
+      "file": "audio/num/6.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.7",
+      "kind": "number",
+      "text": "seven",
+      "file": "audio/num/7.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.8",
+      "kind": "number",
+      "text": "eight",
+      "file": "audio/num/8.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.9",
+      "kind": "number",
+      "text": "nine",
+      "file": "audio/num/9.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.10",
+      "kind": "number",
+      "text": "ten",
+      "file": "audio/num/10.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.11",
+      "kind": "number",
+      "text": "eleven",
+      "file": "audio/num/11.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.12",
+      "kind": "number",
+      "text": "twelve",
+      "file": "audio/num/12.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.13",
+      "kind": "number",
+      "text": "thirteen",
+      "file": "audio/num/13.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.14",
+      "kind": "number",
+      "text": "fourteen",
+      "file": "audio/num/14.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.15",
+      "kind": "number",
+      "text": "fifteen",
+      "file": "audio/num/15.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.16",
+      "kind": "number",
+      "text": "sixteen",
+      "file": "audio/num/16.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.17",
+      "kind": "number",
+      "text": "seventeen",
+      "file": "audio/num/17.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.18",
+      "kind": "number",
+      "text": "eighteen",
+      "file": "audio/num/18.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.19",
+      "kind": "number",
+      "text": "nineteen",
+      "file": "audio/num/19.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.20",
+      "kind": "number",
+      "text": "twenty",
+      "file": "audio/num/20.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.30",
+      "kind": "number",
+      "text": "thirty",
+      "file": "audio/num/30.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.40",
+      "kind": "number",
+      "text": "forty",
+      "file": "audio/num/40.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.50",
+      "kind": "number",
+      "text": "fifty",
+      "file": "audio/num/50.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.60",
+      "kind": "number",
+      "text": "sixty",
+      "file": "audio/num/60.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.70",
+      "kind": "number",
+      "text": "seventy",
+      "file": "audio/num/70.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.80",
+      "kind": "number",
+      "text": "eighty",
+      "file": "audio/num/80.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.90",
+      "kind": "number",
+      "text": "ninety",
+      "file": "audio/num/90.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.num.100",
+      "kind": "number",
+      "text": "one hundred",
+      "file": "audio/num/100.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phrase.how_many",
+      "kind": "phrase",
+      "text": "How many?",
+      "file": "audio/phrase/how_many.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phrase.find_the_letter",
+      "kind": "phrase",
+      "text": "Find the letter.",
+      "file": "audio/phrase/find_the_letter.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phrase.which_sound",
+      "kind": "phrase",
+      "text": "Which letter makes this sound?",
+      "file": "audio/phrase/which_sound.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phrase.find_the_word",
+      "kind": "phrase",
+      "text": "Find the word.",
+      "file": "audio/phrase/find_the_word.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phrase.what_next",
+      "kind": "phrase",
+      "text": "What comes next?",
+      "file": "audio/phrase/what_next.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phrase.try_again",
+      "kind": "phrase",
+      "text": "Try again.",
+      "file": "audio/phrase/try_again.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phrase.yes",
+      "kind": "phrase",
+      "text": "Yes! That is it.",
+      "file": "audio/phrase/yes.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phrase.listen",
+      "kind": "phrase",
+      "text": "Listen.",
+      "file": "audio/phrase/listen.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phrase.trace",
+      "kind": "phrase",
+      "text": "Trace the number.",
+      "file": "audio/phrase/trace.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.a",
+      "kind": "word",
+      "text": "a",
+      "file": "audio/word/a.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.and",
+      "kind": "word",
+      "text": "and",
+      "file": "audio/word/and.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.away",
+      "kind": "word",
+      "text": "away",
+      "file": "audio/word/away.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.big",
+      "kind": "word",
+      "text": "big",
+      "file": "audio/word/big.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.blue",
+      "kind": "word",
+      "text": "blue",
+      "file": "audio/word/blue.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.can",
+      "kind": "word",
+      "text": "can",
+      "file": "audio/word/can.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.come",
+      "kind": "word",
+      "text": "come",
+      "file": "audio/word/come.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.down",
+      "kind": "word",
+      "text": "down",
+      "file": "audio/word/down.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.find",
+      "kind": "word",
+      "text": "find",
+      "file": "audio/word/find.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.for",
+      "kind": "word",
+      "text": "for",
+      "file": "audio/word/for.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.funny",
+      "kind": "word",
+      "text": "funny",
+      "file": "audio/word/funny.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.go",
+      "kind": "word",
+      "text": "go",
+      "file": "audio/word/go.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.help",
+      "kind": "word",
+      "text": "help",
+      "file": "audio/word/help.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.here",
+      "kind": "word",
+      "text": "here",
+      "file": "audio/word/here.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.i",
+      "kind": "word",
+      "text": "I",
+      "file": "audio/word/I.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.in",
+      "kind": "word",
+      "text": "in",
+      "file": "audio/word/in.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.is",
+      "kind": "word",
+      "text": "is",
+      "file": "audio/word/is.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.it",
+      "kind": "word",
+      "text": "it",
+      "file": "audio/word/it.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.jump",
+      "kind": "word",
+      "text": "jump",
+      "file": "audio/word/jump.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.little",
+      "kind": "word",
+      "text": "little",
+      "file": "audio/word/little.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.look",
+      "kind": "word",
+      "text": "look",
+      "file": "audio/word/look.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.make",
+      "kind": "word",
+      "text": "make",
+      "file": "audio/word/make.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.me",
+      "kind": "word",
+      "text": "me",
+      "file": "audio/word/me.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.my",
+      "kind": "word",
+      "text": "my",
+      "file": "audio/word/my.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.not",
+      "kind": "word",
+      "text": "not",
+      "file": "audio/word/not.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.one",
+      "kind": "word",
+      "text": "one",
+      "file": "audio/word/one.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.play",
+      "kind": "word",
+      "text": "play",
+      "file": "audio/word/play.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.red",
+      "kind": "word",
+      "text": "red",
+      "file": "audio/word/red.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.run",
+      "kind": "word",
+      "text": "run",
+      "file": "audio/word/run.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.said",
+      "kind": "word",
+      "text": "said",
+      "file": "audio/word/said.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.see",
+      "kind": "word",
+      "text": "see",
+      "file": "audio/word/see.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.the",
+      "kind": "word",
+      "text": "the",
+      "file": "audio/word/the.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.three",
+      "kind": "word",
+      "text": "three",
+      "file": "audio/word/three.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.to",
+      "kind": "word",
+      "text": "to",
+      "file": "audio/word/to.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.two",
+      "kind": "word",
+      "text": "two",
+      "file": "audio/word/two.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.up",
+      "kind": "word",
+      "text": "up",
+      "file": "audio/word/up.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.we",
+      "kind": "word",
+      "text": "we",
+      "file": "audio/word/we.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.where",
+      "kind": "word",
+      "text": "where",
+      "file": "audio/word/where.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.yellow",
+      "kind": "word",
+      "text": "yellow",
+      "file": "audio/word/yellow.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.you",
+      "kind": "word",
+      "text": "you",
+      "file": "audio/word/you.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.all",
+      "kind": "word",
+      "text": "all",
+      "file": "audio/word/all.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.am",
+      "kind": "word",
+      "text": "am",
+      "file": "audio/word/am.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.are",
+      "kind": "word",
+      "text": "are",
+      "file": "audio/word/are.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.at",
+      "kind": "word",
+      "text": "at",
+      "file": "audio/word/at.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.ate",
+      "kind": "word",
+      "text": "ate",
+      "file": "audio/word/ate.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.be",
+      "kind": "word",
+      "text": "be",
+      "file": "audio/word/be.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.black",
+      "kind": "word",
+      "text": "black",
+      "file": "audio/word/black.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.brown",
+      "kind": "word",
+      "text": "brown",
+      "file": "audio/word/brown.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.but",
+      "kind": "word",
+      "text": "but",
+      "file": "audio/word/but.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.came",
+      "kind": "word",
+      "text": "came",
+      "file": "audio/word/came.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.did",
+      "kind": "word",
+      "text": "did",
+      "file": "audio/word/did.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.do",
+      "kind": "word",
+      "text": "do",
+      "file": "audio/word/do.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.eat",
+      "kind": "word",
+      "text": "eat",
+      "file": "audio/word/eat.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.four",
+      "kind": "word",
+      "text": "four",
+      "file": "audio/word/four.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.get",
+      "kind": "word",
+      "text": "get",
+      "file": "audio/word/get.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.good",
+      "kind": "word",
+      "text": "good",
+      "file": "audio/word/good.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.have",
+      "kind": "word",
+      "text": "have",
+      "file": "audio/word/have.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.he",
+      "kind": "word",
+      "text": "he",
+      "file": "audio/word/he.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.into",
+      "kind": "word",
+      "text": "into",
+      "file": "audio/word/into.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.like",
+      "kind": "word",
+      "text": "like",
+      "file": "audio/word/like.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.must",
+      "kind": "word",
+      "text": "must",
+      "file": "audio/word/must.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.new",
+      "kind": "word",
+      "text": "new",
+      "file": "audio/word/new.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.no",
+      "kind": "word",
+      "text": "no",
+      "file": "audio/word/no.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.now",
+      "kind": "word",
+      "text": "now",
+      "file": "audio/word/now.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.on",
+      "kind": "word",
+      "text": "on",
+      "file": "audio/word/on.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.our",
+      "kind": "word",
+      "text": "our",
+      "file": "audio/word/our.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.out",
+      "kind": "word",
+      "text": "out",
+      "file": "audio/word/out.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.please",
+      "kind": "word",
+      "text": "please",
+      "file": "audio/word/please.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.pretty",
+      "kind": "word",
+      "text": "pretty",
+      "file": "audio/word/pretty.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.ran",
+      "kind": "word",
+      "text": "ran",
+      "file": "audio/word/ran.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.ride",
+      "kind": "word",
+      "text": "ride",
+      "file": "audio/word/ride.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.saw",
+      "kind": "word",
+      "text": "saw",
+      "file": "audio/word/saw.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.say",
+      "kind": "word",
+      "text": "say",
+      "file": "audio/word/say.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.she",
+      "kind": "word",
+      "text": "she",
+      "file": "audio/word/she.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.so",
+      "kind": "word",
+      "text": "so",
+      "file": "audio/word/so.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.soon",
+      "kind": "word",
+      "text": "soon",
+      "file": "audio/word/soon.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.that",
+      "kind": "word",
+      "text": "that",
+      "file": "audio/word/that.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.there",
+      "kind": "word",
+      "text": "there",
+      "file": "audio/word/there.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.they",
+      "kind": "word",
+      "text": "they",
+      "file": "audio/word/they.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.this",
+      "kind": "word",
+      "text": "this",
+      "file": "audio/word/this.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.too",
+      "kind": "word",
+      "text": "too",
+      "file": "audio/word/too.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.under",
+      "kind": "word",
+      "text": "under",
+      "file": "audio/word/under.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.want",
+      "kind": "word",
+      "text": "want",
+      "file": "audio/word/want.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.was",
+      "kind": "word",
+      "text": "was",
+      "file": "audio/word/was.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.well",
+      "kind": "word",
+      "text": "well",
+      "file": "audio/word/well.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.went",
+      "kind": "word",
+      "text": "went",
+      "file": "audio/word/went.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.what",
+      "kind": "word",
+      "text": "what",
+      "file": "audio/word/what.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.white",
+      "kind": "word",
+      "text": "white",
+      "file": "audio/word/white.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.who",
+      "kind": "word",
+      "text": "who",
+      "file": "audio/word/who.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.will",
+      "kind": "word",
+      "text": "will",
+      "file": "audio/word/will.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.with",
+      "kind": "word",
+      "text": "with",
+      "file": "audio/word/with.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.yes",
+      "kind": "word",
+      "text": "yes",
+      "file": "audio/word/yes.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.sat",
+      "kind": "word",
+      "text": "sat",
+      "file": "audio/word/sat.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.sit",
+      "kind": "word",
+      "text": "sit",
+      "file": "audio/word/sit.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.sip",
+      "kind": "word",
+      "text": "sip",
+      "file": "audio/word/sip.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.sap",
+      "kind": "word",
+      "text": "sap",
+      "file": "audio/word/sap.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.tap",
+      "kind": "word",
+      "text": "tap",
+      "file": "audio/word/tap.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.tip",
+      "kind": "word",
+      "text": "tip",
+      "file": "audio/word/tip.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.tin",
+      "kind": "word",
+      "text": "tin",
+      "file": "audio/word/tin.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.tan",
+      "kind": "word",
+      "text": "tan",
+      "file": "audio/word/tan.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.pat",
+      "kind": "word",
+      "text": "pat",
+      "file": "audio/word/pat.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.pit",
+      "kind": "word",
+      "text": "pit",
+      "file": "audio/word/pit.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.pin",
+      "kind": "word",
+      "text": "pin",
+      "file": "audio/word/pin.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.pan",
+      "kind": "word",
+      "text": "pan",
+      "file": "audio/word/pan.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.nap",
+      "kind": "word",
+      "text": "nap",
+      "file": "audio/word/nap.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.nip",
+      "kind": "word",
+      "text": "nip",
+      "file": "audio/word/nip.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.ant",
+      "kind": "word",
+      "text": "ant",
+      "file": "audio/word/ant.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.cat",
+      "kind": "word",
+      "text": "cat",
+      "file": "audio/word/cat.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.cap",
+      "kind": "word",
+      "text": "cap",
+      "file": "audio/word/cap.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.hat",
+      "kind": "word",
+      "text": "hat",
+      "file": "audio/word/hat.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.hen",
+      "kind": "word",
+      "text": "hen",
+      "file": "audio/word/hen.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.pen",
+      "kind": "word",
+      "text": "pen",
+      "file": "audio/word/pen.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.ten",
+      "kind": "word",
+      "text": "ten",
+      "file": "audio/word/ten.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.map",
+      "kind": "word",
+      "text": "map",
+      "file": "audio/word/map.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.rat",
+      "kind": "word",
+      "text": "rat",
+      "file": "audio/word/rat.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.ram",
+      "kind": "word",
+      "text": "ram",
+      "file": "audio/word/ram.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.kid",
+      "kind": "word",
+      "text": "kid",
+      "file": "audio/word/kid.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.dim",
+      "kind": "word",
+      "text": "dim",
+      "file": "audio/word/dim.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.sun",
+      "kind": "word",
+      "text": "sun",
+      "file": "audio/word/sun.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.bug",
+      "kind": "word",
+      "text": "bug",
+      "file": "audio/word/bug.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.bus",
+      "kind": "word",
+      "text": "bus",
+      "file": "audio/word/bus.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.bed",
+      "kind": "word",
+      "text": "bed",
+      "file": "audio/word/bed.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.dog",
+      "kind": "word",
+      "text": "dog",
+      "file": "audio/word/dog.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.log",
+      "kind": "word",
+      "text": "log",
+      "file": "audio/word/log.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.pig",
+      "kind": "word",
+      "text": "pig",
+      "file": "audio/word/pig.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.bat",
+      "kind": "word",
+      "text": "bat",
+      "file": "audio/word/bat.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.bag",
+      "kind": "word",
+      "text": "bag",
+      "file": "audio/word/bag.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.fog",
+      "kind": "word",
+      "text": "fog",
+      "file": "audio/word/fog.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.fan",
+      "kind": "word",
+      "text": "fan",
+      "file": "audio/word/fan.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.lid",
+      "kind": "word",
+      "text": "lid",
+      "file": "audio/word/lid.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.jet",
+      "kind": "word",
+      "text": "jet",
+      "file": "audio/word/jet.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.web",
+      "kind": "word",
+      "text": "web",
+      "file": "audio/word/web.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.van",
+      "kind": "word",
+      "text": "van",
+      "file": "audio/word/van.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.box",
+      "kind": "word",
+      "text": "box",
+      "file": "audio/word/box.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.fox",
+      "kind": "word",
+      "text": "fox",
+      "file": "audio/word/fox.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.concept.counting-on.hello",
+      "kind": "concept-narration",
+      "text": "We can count in order. Every number has a next number. Listen. One comes, then two.",
+      "file": "audio/concept/counting-on/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-on"
+    },
+    {
+      "id": "aud.concept.counting-on.ten",
+      "kind": "concept-narration",
+      "text": "Count to ten with me. One, two, three, four. The next number is five.",
+      "file": "audio/concept/counting-on/ten.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-on"
+    },
+    {
+      "id": "aud.concept.counting-on.twenty",
+      "kind": "concept-narration",
+      "text": "Now a bigger number. Fourteen. The next number is fifteen. The teens keep going.",
+      "file": "audio/concept/counting-on/twenty.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-on"
+    },
+    {
+      "id": "aud.concept.counting-on.start",
+      "kind": "concept-narration",
+      "text": "We can start in the middle. Start at six. The next number is seven.",
+      "file": "audio/concept/counting-on/start.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-on"
+    },
+    {
+      "id": "aud.concept.counting-on.order",
+      "kind": "concept-narration",
+      "text": "Numbers in order go up by one each time. Three, four, five. That is the right order.",
+      "file": "audio/concept/counting-on/order.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-on"
+    },
+    {
+      "id": "aud.concept.counting-on.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. What number comes after eight?",
+      "file": "audio/concept/counting-on/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-on"
+    },
+    {
+      "id": "aud.concept.counting-on.turn2",
+      "kind": "concept-narration",
+      "text": "One more. Start at twelve. What comes next? Type the number.",
+      "file": "audio/concept/counting-on/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-on"
+    },
+    {
+      "id": "aud.concept.counting-on.wrap",
+      "kind": "concept-narration",
+      "text": "You did it. Counting on means the next number is one more.",
+      "file": "audio/concept/counting-on/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-on"
+    },
+    {
+      "id": "aud.concept.counting-far.hello",
+      "kind": "concept-narration",
+      "text": "We can count past twenty, all the way toward one hundred. We still say one more each time.",
+      "file": "audio/concept/counting-far/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-far"
+    },
+    {
+      "id": "aud.concept.counting-far.ones",
+      "kind": "concept-narration",
+      "text": "By ones, twenty-nine comes, then thirty. The tens place changes.",
+      "file": "audio/concept/counting-far/ones.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-far"
+    },
+    {
+      "id": "aud.concept.counting-far.tens",
+      "kind": "concept-narration",
+      "text": "By tens we jump. Ten, twenty, thirty, forty. Each jump is ten more.",
+      "file": "audio/concept/counting-far/tens.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-far"
+    },
+    {
+      "id": "aud.concept.counting-far.hundred",
+      "kind": "concept-narration",
+      "text": "Keep the tens going. Ninety, then one hundred. One hundred is ten tens.",
+      "file": "audio/concept/counting-far/hundred.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-far"
+    },
+    {
+      "id": "aud.concept.counting-far.on",
+      "kind": "concept-narration",
+      "text": "We can start in the middle of the tens. Forty, then fifty.",
+      "file": "audio/concept/counting-far/on.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-far"
+    },
+    {
+      "id": "aud.concept.counting-far.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. What number comes after thirty-nine?",
+      "file": "audio/concept/counting-far/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-far"
+    },
+    {
+      "id": "aud.concept.counting-far.turn2",
+      "kind": "concept-narration",
+      "text": "Count by tens. What is ten more than sixty?",
+      "file": "audio/concept/counting-far/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-far"
+    },
+    {
+      "id": "aud.concept.counting-far.wrap",
+      "kind": "concept-narration",
+      "text": "Ones go up by one. Tens go up by ten. You can count a long way.",
+      "file": "audio/concept/counting-far/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.counting-far"
+    },
+    {
+      "id": "aud.concept.how-many.hello",
+      "kind": "concept-narration",
+      "text": "How many means we find the number of things. We touch each thing one time.",
+      "file": "audio/concept/how-many/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-many"
+    },
+    {
+      "id": "aud.concept.how-many.touch",
+      "kind": "concept-narration",
+      "text": "One, two, three. I touched each apple once. There are three.",
+      "file": "audio/concept/how-many/touch.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-many"
+    },
+    {
+      "id": "aud.concept.how-many.glance",
+      "kind": "concept-narration",
+      "text": "A small group can be seen at a glance. These four stars are four, without counting slowly.",
+      "file": "audio/concept/how-many/glance.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-many"
+    },
+    {
+      "id": "aud.concept.how-many.same",
+      "kind": "concept-narration",
+      "text": "Three in a line and three in a pile are still three. Moving them does not change how many.",
+      "file": "audio/concept/how-many/same.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-many"
+    },
+    {
+      "id": "aud.concept.how-many.zero",
+      "kind": "concept-narration",
+      "text": "If the plate is empty, the number is zero. Zero means none.",
+      "file": "audio/concept/how-many/zero.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-many"
+    },
+    {
+      "id": "aud.concept.how-many.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. How many stars? Type the number.",
+      "file": "audio/concept/how-many/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-many"
+    },
+    {
+      "id": "aud.concept.how-many.turn2",
+      "kind": "concept-narration",
+      "text": "Which picture is zero, none at all?",
+      "file": "audio/concept/how-many/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-many"
+    },
+    {
+      "id": "aud.concept.how-many.wrap",
+      "kind": "concept-narration",
+      "text": "Touch each thing once, then say how many. Zero means there are none.",
+      "file": "audio/concept/how-many/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-many"
+    },
+    {
+      "id": "aud.concept.number-names.hello",
+      "kind": "concept-narration",
+      "text": "The word five and the numeral 5 mean the same number. We can write it.",
+      "file": "audio/concept/number-names/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.number-names"
+    },
+    {
+      "id": "aud.concept.number-names.match",
+      "kind": "concept-narration",
+      "text": "I see three apples. The numeral that matches is 3.",
+      "file": "audio/concept/number-names/match.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.number-names"
+    },
+    {
+      "id": "aud.concept.number-names.teens",
+      "kind": "concept-narration",
+      "text": "Teen numerals start with a one. Fourteen is 1 and 4. That is one ten and four ones.",
+      "file": "audio/concept/number-names/teens.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.number-names"
+    },
+    {
+      "id": "aud.concept.number-names.write",
+      "kind": "concept-narration",
+      "text": "When we write a numeral, the shape matters. Eight is the curvy one, not zero.",
+      "file": "audio/concept/number-names/write.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.number-names"
+    },
+    {
+      "id": "aud.concept.number-names.twenty",
+      "kind": "concept-narration",
+      "text": "Twenty is written 20. The 2 means two tens, and the 0 means no extra ones.",
+      "file": "audio/concept/number-names/twenty.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.number-names"
+    },
+    {
+      "id": "aud.concept.number-names.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Which numeral means five?",
+      "file": "audio/concept/number-names/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.number-names"
+    },
+    {
+      "id": "aud.concept.number-names.turn2",
+      "kind": "concept-narration",
+      "text": "Which numeral is fourteen, ten and four?",
+      "file": "audio/concept/number-names/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.number-names"
+    },
+    {
+      "id": "aud.concept.number-names.wrap",
+      "kind": "concept-narration",
+      "text": "A numeral is the written number. It matches the group you count.",
+      "file": "audio/concept/number-names/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.number-names"
+    },
+    {
+      "id": "aud.concept.which-is-more.hello",
+      "kind": "concept-narration",
+      "text": "We can ask which has more. More means the bigger number of things.",
+      "file": "audio/concept/which-is-more/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.which-is-more"
+    },
+    {
+      "id": "aud.concept.which-is-more.match",
+      "kind": "concept-narration",
+      "text": "Match them in lines. Two apples have no partner. Five is more than three.",
+      "file": "audio/concept/which-is-more/match.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.which-is-more"
+    },
+    {
+      "id": "aud.concept.which-is-more.numerals",
+      "kind": "concept-narration",
+      "text": "We can compare numerals too. Eight is more than five, because eight comes later when we count.",
+      "file": "audio/concept/which-is-more/numerals.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.which-is-more"
+    },
+    {
+      "id": "aud.concept.which-is-more.one-more",
+      "kind": "concept-narration",
+      "text": "One more means the next number. One more than six is seven.",
+      "file": "audio/concept/which-is-more/one-more.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.which-is-more"
+    },
+    {
+      "id": "aud.concept.which-is-more.less",
+      "kind": "concept-narration",
+      "text": "The other group has less. Three is less than five. Both words compare.",
+      "file": "audio/concept/which-is-more/less.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.which-is-more"
+    },
+    {
+      "id": "aud.concept.which-is-more.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Which numeral is more, four or seven?",
+      "file": "audio/concept/which-is-more/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.which-is-more"
+    },
+    {
+      "id": "aud.concept.which-is-more.turn2",
+      "kind": "concept-narration",
+      "text": "What is one more than five? Type the number.",
+      "file": "audio/concept/which-is-more/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.which-is-more"
+    },
+    {
+      "id": "aud.concept.which-is-more.wrap",
+      "kind": "concept-narration",
+      "text": "More is the bigger number. One more is the next number.",
+      "file": "audio/concept/which-is-more/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.which-is-more"
+    },
+    {
+      "id": "aud.concept.taking-away.hello",
+      "kind": "concept-narration",
+      "text": "Taking away means we start with a group, and some leave. We count what is left.",
+      "file": "audio/concept/taking-away/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.taking-away"
+    },
+    {
+      "id": "aud.concept.taking-away.leave",
+      "kind": "concept-narration",
+      "text": "Four apples. One rolls away. Three are left.",
+      "file": "audio/concept/taking-away/leave.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.taking-away"
+    },
+    {
+      "id": "aud.concept.taking-away.story",
+      "kind": "concept-narration",
+      "text": "Five birds are on a branch. Two fly away. Three stay.",
+      "file": "audio/concept/taking-away/story.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.taking-away"
+    },
+    {
+      "id": "aud.concept.taking-away.sign",
+      "kind": "concept-narration",
+      "text": "The line we call minus means take away. Equals still means the same number.",
+      "file": "audio/concept/taking-away/sign.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.taking-away"
+    },
+    {
+      "id": "aud.concept.taking-away.ten",
+      "kind": "concept-narration",
+      "text": "We can take away within ten. Eight take away three leaves five.",
+      "file": "audio/concept/taking-away/ten.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.taking-away"
+    },
+    {
+      "id": "aud.concept.taking-away.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Five apples, take away two. How many are left?",
+      "file": "audio/concept/taking-away/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.taking-away"
+    },
+    {
+      "id": "aud.concept.taking-away.turn2",
+      "kind": "concept-narration",
+      "text": "Which sign means take away?",
+      "file": "audio/concept/taking-away/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.taking-away"
+    },
+    {
+      "id": "aud.concept.taking-away.wrap",
+      "kind": "concept-narration",
+      "text": "Minus means take away. Count what is left.",
+      "file": "audio/concept/taking-away/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.taking-away"
+    },
+    {
+      "id": "aud.concept.make-ten.hello",
+      "kind": "concept-narration",
+      "text": "Some numbers can break into two parts. The parts still make the same number.",
+      "file": "audio/concept/make-ten/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.make-ten"
+    },
+    {
+      "id": "aud.concept.make-ten.five",
+      "kind": "concept-narration",
+      "text": "Five apples. Two on one side and three on the other. Two and three make five.",
+      "file": "audio/concept/make-ten/five.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.make-ten"
+    },
+    {
+      "id": "aud.concept.make-ten.ten",
+      "kind": "concept-narration",
+      "text": "A ten frame has ten spots. Seven are full. Three empty spots mean we need three more to make ten.",
+      "file": "audio/concept/make-ten/ten.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.make-ten"
+    },
+    {
+      "id": "aud.concept.make-ten.partner",
+      "kind": "concept-narration",
+      "text": "Six and what makes ten? Four. Six plus four equals ten.",
+      "file": "audio/concept/make-ten/partner.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.make-ten"
+    },
+    {
+      "id": "aud.concept.make-ten.parts",
+      "kind": "concept-narration",
+      "text": "Ten has many partners. One and nine. Five and five. The two parts add to ten.",
+      "file": "audio/concept/make-ten/parts.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.make-ten"
+    },
+    {
+      "id": "aud.concept.make-ten.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Four and what makes five?",
+      "file": "audio/concept/make-ten/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.make-ten"
+    },
+    {
+      "id": "aud.concept.make-ten.turn2",
+      "kind": "concept-narration",
+      "text": "Eight and what makes ten? Type the partner.",
+      "file": "audio/concept/make-ten/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.make-ten"
+    },
+    {
+      "id": "aud.concept.make-ten.wrap",
+      "kind": "concept-narration",
+      "text": "Two parts can make five, or make ten. The partner fills the empty spots.",
+      "file": "audio/concept/make-ten/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.make-ten"
+    },
+    {
+      "id": "aud.concept.within-ten.hello",
+      "kind": "concept-narration",
+      "text": "Within ten, we still put groups together or take some away. The total stays up to ten.",
+      "file": "audio/concept/within-ten/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.within-ten"
+    },
+    {
+      "id": "aud.concept.within-ten.add",
+      "kind": "concept-narration",
+      "text": "Six apples and three more. Six, seven, eight, nine. There are nine.",
+      "file": "audio/concept/within-ten/add.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.within-ten"
+    },
+    {
+      "id": "aud.concept.within-ten.story",
+      "kind": "concept-narration",
+      "text": "Four children are playing. Two more join. Four plus two is six.",
+      "file": "audio/concept/within-ten/story.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.within-ten"
+    },
+    {
+      "id": "aud.concept.within-ten.away",
+      "kind": "concept-narration",
+      "text": "A story can take away too. Nine grapes, eat four. Five are left.",
+      "file": "audio/concept/within-ten/away.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.within-ten"
+    },
+    {
+      "id": "aud.concept.within-ten.check",
+      "kind": "concept-narration",
+      "text": "Adding finds how many in all. Taking away finds how many are left. Both stay within ten here.",
+      "file": "audio/concept/within-ten/check.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.within-ten"
+    },
+    {
+      "id": "aud.concept.within-ten.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Seven plus two. Type how many in all.",
+      "file": "audio/concept/within-ten/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.within-ten"
+    },
+    {
+      "id": "aud.concept.within-ten.turn2",
+      "kind": "concept-narration",
+      "text": "Eight take away three. Type how many are left.",
+      "file": "audio/concept/within-ten/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.within-ten"
+    },
+    {
+      "id": "aud.concept.within-ten.wrap",
+      "kind": "concept-narration",
+      "text": "Ask yourself: in all, or left? The numbers in this lesson stay within ten.",
+      "file": "audio/concept/within-ten/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.within-ten"
+    },
+    {
+      "id": "aud.concept.teen-numbers.hello",
+      "kind": "concept-narration",
+      "text": "Eleven through nineteen all have one full ten, and then some extra ones.",
+      "file": "audio/concept/teen-numbers/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.teen-numbers"
+    },
+    {
+      "id": "aud.concept.teen-numbers.fourteen",
+      "kind": "concept-narration",
+      "text": "Fourteen fills one ten frame, plus four more ones. Ten and four is fourteen.",
+      "file": "audio/concept/teen-numbers/fourteen.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.teen-numbers"
+    },
+    {
+      "id": "aud.concept.teen-numbers.equation",
+      "kind": "concept-narration",
+      "text": "We can write ten plus four equals fourteen.",
+      "file": "audio/concept/teen-numbers/equation.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.teen-numbers"
+    },
+    {
+      "id": "aud.concept.teen-numbers.eleven",
+      "kind": "concept-narration",
+      "text": "Eleven is the first teen. One ten and one extra one.",
+      "file": "audio/concept/teen-numbers/eleven.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.teen-numbers"
+    },
+    {
+      "id": "aud.concept.teen-numbers.nineteen",
+      "kind": "concept-narration",
+      "text": "Nineteen is one ten and nine ones. That is almost two tens.",
+      "file": "audio/concept/teen-numbers/nineteen.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.teen-numbers"
+    },
+    {
+      "id": "aud.concept.teen-numbers.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. One ten and three ones. What number is that?",
+      "file": "audio/concept/teen-numbers/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.teen-numbers"
+    },
+    {
+      "id": "aud.concept.teen-numbers.turn2",
+      "kind": "concept-narration",
+      "text": "Seventeen is one ten and how many ones?",
+      "file": "audio/concept/teen-numbers/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.teen-numbers"
+    },
+    {
+      "id": "aud.concept.teen-numbers.wrap",
+      "kind": "concept-narration",
+      "text": "A teen number is one ten and some ones. The ones tell you which teen.",
+      "file": "audio/concept/teen-numbers/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.teen-numbers"
+    },
+    {
+      "id": "aud.concept.measuring.hello",
+      "kind": "concept-narration",
+      "text": "We can say how something looks, then compare. Longer, shorter, heavier, or lighter.",
+      "file": "audio/concept/measuring/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.measuring"
+    },
+    {
+      "id": "aud.concept.measuring.length",
+      "kind": "concept-narration",
+      "text": "Line them up at one end. The pencil sticks out farther, so it is longer than the crayon.",
+      "file": "audio/concept/measuring/length.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.measuring"
+    },
+    {
+      "id": "aud.concept.measuring.weight",
+      "kind": "concept-narration",
+      "text": "Heavier means it pushes down more. A book is heavier than a feather. The feather is lighter.",
+      "file": "audio/concept/measuring/weight.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.measuring"
+    },
+    {
+      "id": "aud.concept.measuring.sort",
+      "kind": "concept-narration",
+      "text": "Sorting means we put things that match into the same group. Red stars go with red. Blue stars go with blue.",
+      "file": "audio/concept/measuring/sort.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.measuring"
+    },
+    {
+      "id": "aud.concept.measuring.count",
+      "kind": "concept-narration",
+      "text": "After we sort, we can count. Two red and four blue. Four is more, so blue comes after red if we go fewest to most.",
+      "file": "audio/concept/measuring/count.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.measuring"
+    },
+    {
+      "id": "aud.concept.measuring.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Which word means it sticks out farther?",
+      "file": "audio/concept/measuring/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.measuring"
+    },
+    {
+      "id": "aud.concept.measuring.turn2",
+      "kind": "concept-narration",
+      "text": "A blue star should go in which group?",
+      "file": "audio/concept/measuring/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.measuring"
+    },
+    {
+      "id": "aud.concept.measuring.wrap",
+      "kind": "concept-narration",
+      "text": "Say what you notice. Compare length or weight. Sort matches together.",
+      "file": "audio/concept/measuring/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.measuring"
+    },
+    {
+      "id": "aud.concept.shapes.hello",
+      "kind": "concept-narration",
+      "text": "A shape can be flat, like a drawing, or solid, like a block you can hold.",
+      "file": "audio/concept/shapes/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.shapes"
+    },
+    {
+      "id": "aud.concept.shapes.flat",
+      "kind": "concept-narration",
+      "text": "A circle is round. A square has four equal sides. A triangle has three sides and three corners.",
+      "file": "audio/concept/shapes/flat.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.shapes"
+    },
+    {
+      "id": "aud.concept.shapes.more",
+      "kind": "concept-narration",
+      "text": "A rectangle has four sides, and the opposite sides match. A hexagon has six sides.",
+      "file": "audio/concept/shapes/more.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.shapes"
+    },
+    {
+      "id": "aud.concept.shapes.solid",
+      "kind": "concept-narration",
+      "text": "A cube is a solid with square faces, like a block. A sphere is round like a ball. A cone has a point. A cylinder is like a can.",
+      "file": "audio/concept/shapes/solid.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.shapes"
+    },
+    {
+      "id": "aud.concept.shapes.place",
+      "kind": "concept-narration",
+      "text": "Position words tell where. Above means over. Below means under. Beside means next to.",
+      "file": "audio/concept/shapes/place.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.shapes"
+    },
+    {
+      "id": "aud.concept.shapes.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. How many sides does a triangle have?",
+      "file": "audio/concept/shapes/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.shapes"
+    },
+    {
+      "id": "aud.concept.shapes.turn2",
+      "kind": "concept-narration",
+      "text": "The cat is over the box. Which word is that?",
+      "file": "audio/concept/shapes/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.shapes"
+    },
+    {
+      "id": "aud.concept.shapes.wrap",
+      "kind": "concept-narration",
+      "text": "Count sides and corners. Say if it is flat or solid. Then say where it is.",
+      "file": "audio/concept/shapes/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.shapes"
+    },
+    {
+      "id": "aud.concept.how-books-work.hello",
+      "kind": "concept-narration",
+      "text": "The marks on a page are the words we say. We start at the top left.",
+      "file": "audio/concept/how-books-work/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-books-work"
+    },
+    {
+      "id": "aud.concept.how-books-work.direction",
+      "kind": "concept-narration",
+      "text": "We read the first word on the left, then move right. The next line is under that.",
+      "file": "audio/concept/how-books-work/direction.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-books-work"
+    },
+    {
+      "id": "aud.concept.how-books-work.spaces",
+      "kind": "concept-narration",
+      "text": "The cat sat. There are three words. The spaces split them.",
+      "file": "audio/concept/how-books-work/spaces.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-books-work"
+    },
+    {
+      "id": "aud.concept.how-books-work.cover",
+      "kind": "concept-narration",
+      "text": "The front cover is the outside we see first. The title is the name of the book. The back cover is the other side.",
+      "file": "audio/concept/how-books-work/cover.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-books-work"
+    },
+    {
+      "id": "aud.concept.how-books-work.match",
+      "kind": "concept-narration",
+      "text": "When I say cat, I point to the written word cat. Speech and print match.",
+      "file": "audio/concept/how-books-work/match.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-books-work"
+    },
+    {
+      "id": "aud.concept.how-books-work.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. We start on the left. Which word comes first?",
+      "file": "audio/concept/how-books-work/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-books-work"
+    },
+    {
+      "id": "aud.concept.how-books-work.turn2",
+      "kind": "concept-narration",
+      "text": "How many words are in: I see. Type the number.",
+      "file": "audio/concept/how-books-work/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-books-work"
+    },
+    {
+      "id": "aud.concept.how-books-work.wrap",
+      "kind": "concept-narration",
+      "text": "Start at the top left. Move right. Spaces show the words.",
+      "file": "audio/concept/how-books-work/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.how-books-work"
+    },
+    {
+      "id": "aud.concept.letter-names.hello",
+      "kind": "concept-narration",
+      "text": "Every letter has a name. The name of S is ess. That is different from its sound.",
+      "file": "audio/concept/letter-names/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.letter-names"
+    },
+    {
+      "id": "aud.concept.letter-names.first",
+      "kind": "concept-narration",
+      "text": "We learn these names first. Ess, ay, tee, eye, pee, en. S, A, T, I, P, N.",
+      "file": "audio/concept/letter-names/first.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.letter-names"
+    },
+    {
+      "id": "aud.concept.letter-names.case",
+      "kind": "concept-narration",
+      "text": "A big S and a small s have the same name. Big letters are uppercase. Small letters are lowercase.",
+      "file": "audio/concept/letter-names/case.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.letter-names"
+    },
+    {
+      "id": "aud.concept.letter-names.more",
+      "kind": "concept-narration",
+      "text": "Next names include C, K, E, H, R, M, D, and later the rest of the alphabet. There are 26 letters.",
+      "file": "audio/concept/letter-names/more.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.letter-names"
+    },
+    {
+      "id": "aud.concept.letter-names.look",
+      "kind": "concept-narration",
+      "text": "Look at the shape. A round letter with a tail can be a lowercase a. We say its name: ay.",
+      "file": "audio/concept/letter-names/look.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.letter-names"
+    },
+    {
+      "id": "aud.concept.letter-names.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. This letter is tee. Which one is it?",
+      "file": "audio/concept/letter-names/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.letter-names"
+    },
+    {
+      "id": "aud.concept.letter-names.turn2",
+      "kind": "concept-narration",
+      "text": "Which one is the big, uppercase S?",
+      "file": "audio/concept/letter-names/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.letter-names"
+    },
+    {
+      "id": "aud.concept.letter-names.wrap",
+      "kind": "concept-narration",
+      "text": "Letter names are ess, ay, tee, and the rest. The sound comes next, and it is not always the name.",
+      "file": "audio/concept/letter-names/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.letter-names"
+    },
+    {
+      "id": "aud.concept.rhymes.hello",
+      "kind": "concept-narration",
+      "text": "Words rhyme when the ending sound matches. Cat and hat both end with at.",
+      "file": "audio/concept/rhymes/hello.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.rhymes"
+    },
+    {
+      "id": "aud.concept.rhymes.yes",
+      "kind": "concept-narration",
+      "text": "Listen. Cat. Hat. They both end with at. They rhyme.",
+      "file": "audio/concept/rhymes/yes.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.rhymes"
+    },
+    {
+      "id": "aud.concept.rhymes.no",
+      "kind": "concept-narration",
+      "text": "Cat and dog do not end the same way. They do not rhyme.",
+      "file": "audio/concept/rhymes/no.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.rhymes"
+    },
+    {
+      "id": "aud.concept.rhymes.make",
+      "kind": "concept-narration",
+      "text": "I can make a rhyme. Log. Dog. They both end with og.",
+      "file": "audio/concept/rhymes/make.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.rhymes"
+    },
+    {
+      "id": "aud.concept.rhymes.more",
+      "kind": "concept-narration",
+      "text": "Sun and fun both end with un. They rhyme. Sun and cup do not.",
+      "file": "audio/concept/rhymes/more.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.rhymes"
+    },
+    {
+      "id": "aud.concept.rhymes.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Which word rhymes with cat?",
+      "file": "audio/concept/rhymes/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.rhymes"
+    },
+    {
+      "id": "aud.concept.rhymes.turn2",
+      "kind": "concept-narration",
+      "text": "Sit and mit. Do they rhyme?",
+      "file": "audio/concept/rhymes/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.rhymes"
+    },
+    {
+      "id": "aud.concept.rhymes.wrap",
+      "kind": "concept-narration",
+      "text": "Rhyme means the ending matches. Say the two words and listen.",
+      "file": "audio/concept/rhymes/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.rhymes"
+    },
+    {
+      "id": "aud.concept.syllables.hello",
+      "kind": "concept-narration",
+      "text": "Some words have one beat. Some have more. We can clap the beats. Those beats are syllables.",
+      "file": "audio/concept/syllables/hello.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.syllables"
+    },
+    {
+      "id": "aud.concept.syllables.one",
+      "kind": "concept-narration",
+      "text": "Sun. One clap. Sun has one syllable.",
+      "file": "audio/concept/syllables/one.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.syllables"
+    },
+    {
+      "id": "aud.concept.syllables.two",
+      "kind": "concept-narration",
+      "text": "Apple. Ap, ple. Two claps. Apple has two syllables.",
+      "file": "audio/concept/syllables/two.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.syllables"
+    },
+    {
+      "id": "aud.concept.syllables.three",
+      "kind": "concept-narration",
+      "text": "Banana. Ba, na, na. Three claps.",
+      "file": "audio/concept/syllables/three.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.syllables"
+    },
+    {
+      "id": "aud.concept.syllables.blend",
+      "kind": "concept-narration",
+      "text": "If I say win, dow, you can push them together. Window.",
+      "file": "audio/concept/syllables/blend.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.syllables"
+    },
+    {
+      "id": "aud.concept.syllables.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Cupcake. Cup, cake. How many claps?",
+      "file": "audio/concept/syllables/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.syllables"
+    },
+    {
+      "id": "aud.concept.syllables.turn2",
+      "kind": "concept-narration",
+      "text": "Cat. How many syllables? Type the number.",
+      "file": "audio/concept/syllables/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.syllables"
+    },
+    {
+      "id": "aud.concept.syllables.wrap",
+      "kind": "concept-narration",
+      "text": "Clap each beat. Then say the word as one piece again.",
+      "file": "audio/concept/syllables/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.syllables"
+    },
+    {
+      "id": "aud.concept.sounds-in-words.hello",
+      "kind": "concept-narration",
+      "text": "A word is made of sounds in order. We can hear the first sound, the last sound, and the middle sound.",
+      "file": "audio/concept/sounds-in-words/hello.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.sounds-in-words"
+    },
+    {
+      "id": "aud.concept.sounds-in-words.first",
+      "kind": "concept-narration",
+      "text": "Sun. The first sound is sss, as in sun. Not the letter name ess. Sss.",
+      "file": "audio/concept/sounds-in-words/first.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.sounds-in-words"
+    },
+    {
+      "id": "aud.concept.sounds-in-words.last",
+      "kind": "concept-narration",
+      "text": "Sun. The last sound is nnn, as in nest. Sss, uh, nnn. The end is nnn.",
+      "file": "audio/concept/sounds-in-words/last.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.sounds-in-words"
+    },
+    {
+      "id": "aud.concept.sounds-in-words.middle",
+      "kind": "concept-narration",
+      "text": "Cat. The middle sound is short a, as in apple. Not the name ay.",
+      "file": "audio/concept/sounds-in-words/middle.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.sounds-in-words"
+    },
+    {
+      "id": "aud.concept.sounds-in-words.blend",
+      "kind": "concept-narration",
+      "text": "Blend the sounds. Sss. Short a, as in apple. The first sound in tiger. Together they say sat.",
+      "file": "audio/concept/sounds-in-words/blend.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.sounds-in-words"
+    },
+    {
+      "id": "aud.concept.sounds-in-words.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Map. Is the first sound mmm, or sss?",
+      "file": "audio/concept/sounds-in-words/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.sounds-in-words"
+    },
+    {
+      "id": "aud.concept.sounds-in-words.turn2",
+      "kind": "concept-narration",
+      "text": "Listen. Sss. Short i, as in iguana. The first sound in tiger. Which word is that?",
+      "file": "audio/concept/sounds-in-words/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.sounds-in-words"
+    },
+    {
+      "id": "aud.concept.sounds-in-words.wrap",
+      "kind": "concept-narration",
+      "text": "Hear the sounds in order. Then push them together into the word.",
+      "file": "audio/concept/sounds-in-words/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.sounds-in-words"
+    },
+    {
+      "id": "aud.concept.letter-sounds.hello",
+      "kind": "concept-narration",
+      "text": "The letter name and the letter sound are different. S is named ess. Its sound is sss, as in sun.",
+      "file": "audio/concept/letter-sounds/hello.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.letter-sounds"
+    },
+    {
+      "id": "aud.concept.letter-sounds.satpin",
+      "kind": "concept-narration",
+      "text": "Learn these sounds first. Sss, as in sun. Short a, as in apple. The first sound in tiger. Short i, as in iguana. The first sound in pig. Nnn, as in nest.",
+      "file": "audio/concept/letter-sounds/satpin.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.letter-sounds"
+    },
+    {
+      "id": "aud.concept.letter-sounds.short",
+      "kind": "concept-narration",
+      "text": "Short vowels are the sounds in apple, iguana, egg, octopus, and up. Short a is a, as in apple. Not the name ay.",
+      "file": "audio/concept/letter-sounds/short.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.letter-sounds"
+    },
+    {
+      "id": "aud.concept.letter-sounds.more",
+      "kind": "concept-narration",
+      "text": "Later letters have sounds too. Mmm as in map. The first sound in fish. Long a, as in cake, says its name.",
+      "file": "audio/concept/letter-sounds/more.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.letter-sounds"
+    },
+    {
+      "id": "aud.concept.letter-sounds.careful",
+      "kind": "concept-narration",
+      "text": "For s we say sss, not ess and not suh. Stretch the sound, then stop.",
+      "file": "audio/concept/letter-sounds/careful.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.letter-sounds"
+    },
+    {
+      "id": "aud.concept.letter-sounds.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Which letter says sss, as in sun?",
+      "file": "audio/concept/letter-sounds/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.letter-sounds"
+    },
+    {
+      "id": "aud.concept.letter-sounds.turn2",
+      "kind": "concept-narration",
+      "text": "Which word starts with short a, as in apple?",
+      "file": "audio/concept/letter-sounds/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.letter-sounds"
+    },
+    {
+      "id": "aud.concept.letter-sounds.wrap",
+      "kind": "concept-narration",
+      "text": "Say the letter name if you need it. Then say the sound the reading way. Sss. Short a. The first sound in tiger.",
+      "file": "audio/concept/letter-sounds/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.letter-sounds"
+    },
+    {
+      "id": "aud.concept.blend-words.hello",
+      "kind": "concept-narration",
+      "text": "We say each sound, then we push them together. That is blending.",
+      "file": "audio/concept/blend-words/hello.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.blend-words"
+    },
+    {
+      "id": "aud.concept.blend-words.sat",
+      "kind": "concept-narration",
+      "text": "Sss. Short a, as in apple. The first sound in tiger. Blend them. Sat. S, a, t, sat.",
+      "file": "audio/concept/blend-words/sat.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.blend-words"
+    },
+    {
+      "id": "aud.concept.blend-words.pin",
+      "kind": "concept-narration",
+      "text": "The first sound in pig. Short i, as in iguana. Nnn, as in nest. Pin.",
+      "file": "audio/concept/blend-words/pin.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.blend-words"
+    },
+    {
+      "id": "aud.concept.blend-words.mop",
+      "kind": "concept-narration",
+      "text": "Mmm, as in map. Short o, as in octopus. The first sound in pig. Mop.",
+      "file": "audio/concept/blend-words/mop.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.blend-words"
+    },
+    {
+      "id": "aud.concept.blend-words.pair",
+      "kind": "concept-narration",
+      "text": "Pin and pan look almost the same. The middle sound changes. Short i, or short a. That changes the word.",
+      "file": "audio/concept/blend-words/pair.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.blend-words"
+    },
+    {
+      "id": "aud.concept.blend-words.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Sss. Short a, as in apple. The first sound in tiger. Which word?",
+      "file": "audio/concept/blend-words/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.blend-words"
+    },
+    {
+      "id": "aud.concept.blend-words.turn2",
+      "kind": "concept-narration",
+      "text": "Which spelling is pin, with short i?",
+      "file": "audio/concept/blend-words/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.blend-words"
+    },
+    {
+      "id": "aud.concept.blend-words.wrap",
+      "kind": "concept-narration",
+      "text": "Say the sounds in order, then say the word. That is how we read a little word.",
+      "file": "audio/concept/blend-words/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "record-first",
+      "lesson": "concept.k.blend-words"
+    },
+    {
+      "id": "aud.concept.sight-words.hello",
+      "kind": "concept-narration",
+      "text": "Some words show up all the time. We learn to read them quickly, as a whole word.",
+      "file": "audio/concept/sight-words/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.sight-words"
+    },
+    {
+      "id": "aud.concept.sight-words.the",
+      "kind": "concept-narration",
+      "text": "Look at the whole shape. T, h, e. We say the. We meet this word again and again.",
+      "file": "audio/concept/sight-words/the.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.sight-words"
+    },
+    {
+      "id": "aud.concept.sight-words.and",
+      "kind": "concept-narration",
+      "text": "A, n, d. The word is and. It joins ideas. The cat and the dog.",
+      "file": "audio/concept/sight-words/and.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.sight-words"
+    },
+    {
+      "id": "aud.concept.sight-words.see",
+      "kind": "concept-narration",
+      "text": "S, e, e. We say see. I see a cat.",
+      "file": "audio/concept/sight-words/see.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.sight-words"
+    },
+    {
+      "id": "aud.concept.sight-words.practice",
+      "kind": "concept-narration",
+      "text": "A way to learn one: look at the word, say it, name the letters, then say it again.",
+      "file": "audio/concept/sight-words/practice.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.sight-words"
+    },
+    {
+      "id": "aud.concept.sight-words.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Which word is the?",
+      "file": "audio/concept/sight-words/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.sight-words"
+    },
+    {
+      "id": "aud.concept.sight-words.turn2",
+      "kind": "concept-narration",
+      "text": "Which word is and?",
+      "file": "audio/concept/sight-words/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.sight-words"
+    },
+    {
+      "id": "aud.concept.sight-words.wrap",
+      "kind": "concept-narration",
+      "text": "Learn these words by heart. Look, say, and meet them again in books.",
+      "file": "audio/concept/sight-words/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.sight-words"
+    },
+    {
+      "id": "aud.concept.stories.hello",
+      "kind": "concept-narration",
+      "text": "A story is made up. It tells what happened to someone. We can read it again and talk about it.",
+      "file": "audio/concept/stories/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.stories"
+    },
+    {
+      "id": "aud.concept.stories.who",
+      "kind": "concept-narration",
+      "text": "A character is who is in the story. In this story, the cat is a character.",
+      "file": "audio/concept/stories/who.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.stories"
+    },
+    {
+      "id": "aud.concept.stories.where",
+      "kind": "concept-narration",
+      "text": "The setting is where it happens. The cat is on a mat. The mat is the place.",
+      "file": "audio/concept/stories/where.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.stories"
+    },
+    {
+      "id": "aud.concept.stories.what",
+      "kind": "concept-narration",
+      "text": "An event is something that happens. First the cat sat. Then the cat ran. Those are two events.",
+      "file": "audio/concept/stories/what.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.stories"
+    },
+    {
+      "id": "aud.concept.stories.picture",
+      "kind": "concept-narration",
+      "text": "Pictures help. If the words say the cat ran, the picture can show the cat running. The author writes the words. The illustrator makes the pictures.",
+      "file": "audio/concept/stories/picture.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.stories"
+    },
+    {
+      "id": "aud.concept.stories.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. The cat sat. Who is the character?",
+      "file": "audio/concept/stories/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.stories"
+    },
+    {
+      "id": "aud.concept.stories.turn2",
+      "kind": "concept-narration",
+      "text": "Where does the cat sit?",
+      "file": "audio/concept/stories/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.stories"
+    },
+    {
+      "id": "aud.concept.stories.wrap",
+      "kind": "concept-narration",
+      "text": "Ask who, where, and what happened. Then you can retell the story.",
+      "file": "audio/concept/stories/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.stories"
+    },
+    {
+      "id": "aud.concept.info-books.hello",
+      "kind": "concept-narration",
+      "text": "Some books are not stories. They teach facts about a topic, like dogs or rain.",
+      "file": "audio/concept/info-books/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.info-books"
+    },
+    {
+      "id": "aud.concept.info-books.topic",
+      "kind": "concept-narration",
+      "text": "The main topic is the big idea. This book is about dogs. Running is one detail.",
+      "file": "audio/concept/info-books/topic.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.info-books"
+    },
+    {
+      "id": "aud.concept.info-books.picture",
+      "kind": "concept-narration",
+      "text": "If the words say a dog has fur, the picture can show the fur. Words and pictures teach together.",
+      "file": "audio/concept/info-books/picture.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.info-books"
+    },
+    {
+      "id": "aud.concept.info-books.reason",
+      "kind": "concept-narration",
+      "text": "An author can say why. A dog can run because it has strong legs. That is a reason.",
+      "file": "audio/concept/info-books/reason.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.info-books"
+    },
+    {
+      "id": "aud.concept.info-books.two",
+      "kind": "concept-narration",
+      "text": "Two books can both be about dogs and still tell different facts. We can compare them.",
+      "file": "audio/concept/info-books/two.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.info-books"
+    },
+    {
+      "id": "aud.concept.info-books.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. The page says a dog can run, and a dog has fur. What is the topic?",
+      "file": "audio/concept/info-books/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.info-books"
+    },
+    {
+      "id": "aud.concept.info-books.turn2",
+      "kind": "concept-narration",
+      "text": "Which sentence teaches a fact about dogs?",
+      "file": "audio/concept/info-books/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.info-books"
+    },
+    {
+      "id": "aud.concept.info-books.wrap",
+      "kind": "concept-narration",
+      "text": "Name the topic. Then tell one detail the book taught you.",
+      "file": "audio/concept/info-books/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.info-books"
+    },
+    {
+      "id": "aud.concept.word-meanings.hello",
+      "kind": "concept-narration",
+      "text": "Words name things and actions. We can sort them, find opposites, and use a new word.",
+      "file": "audio/concept/word-meanings/hello.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.word-meanings"
+    },
+    {
+      "id": "aud.concept.word-meanings.opposites",
+      "kind": "concept-narration",
+      "text": "Opposites are as different as they can be. Hot and cold. Up and down. Big and small.",
+      "file": "audio/concept/word-meanings/opposites.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.word-meanings"
+    },
+    {
+      "id": "aud.concept.word-meanings.sort",
+      "kind": "concept-narration",
+      "text": "We can sort words by meaning. An apple is food. A shoe is clothing, not food.",
+      "file": "audio/concept/word-meanings/sort.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.word-meanings"
+    },
+    {
+      "id": "aud.concept.word-meanings.shades",
+      "kind": "concept-narration",
+      "text": "Some action words are close. Walk is slow. Jog is faster. Sprint is very fast. The meaning changes a little.",
+      "file": "audio/concept/word-meanings/shades.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.word-meanings"
+    },
+    {
+      "id": "aud.concept.word-meanings.parts",
+      "kind": "concept-narration",
+      "text": "A word part can help. Un at the start can mean not. Unhappy means not happy.",
+      "file": "audio/concept/word-meanings/parts.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.word-meanings"
+    },
+    {
+      "id": "aud.concept.word-meanings.turn1",
+      "kind": "concept-narration",
+      "text": "Your turn. Which word is the opposite of up?",
+      "file": "audio/concept/word-meanings/turn1.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.word-meanings"
+    },
+    {
+      "id": "aud.concept.word-meanings.turn2",
+      "kind": "concept-narration",
+      "text": "Does apple belong with food or with clothes?",
+      "file": "audio/concept/word-meanings/turn2.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.word-meanings"
+    },
+    {
+      "id": "aud.concept.word-meanings.wrap",
+      "kind": "concept-narration",
+      "text": "Ask what the word means. Find an opposite, or sort it with words like it.",
+      "file": "audio/concept/word-meanings/wrap.mp3",
+      "status": "needs-recording",
+      "priority": "later",
+      "lesson": "concept.k.word-meanings"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.make-ten",
+  "title": "Make 10",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "Break a number into two parts, and find the partner that makes ten.",
+  "covers": [
+    "skill:M.K.OA.decompose-5",
+    "skill:M.K.OA.decompose-10",
+    "skill:M.K.OA.make-10"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "A number can break into two parts.",
+      "narration": {
+        "text": "Some numbers can break into two parts. The parts still make the same number.",
+        "clip_id": "aud.concept.make-ten.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "5 = 2 + 3",
+          "x": 50,
+          "y": 48,
+          "scale": 1.4
+        }
+      ]
+    },
+    {
+      "id": "five",
+      "duration_ms": 16000,
+      "caption": "5 is 2 and 3.",
+      "narration": {
+        "text": "Five apples. Two on one side and three on the other. Two and three make five.",
+        "clip_id": "aud.concept.make-ten.five"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 22,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 36,
+          "y": 48
+        },
+        {
+          "at_ms": 2000,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 58,
+          "y": 48
+        },
+        {
+          "at_ms": 2000,
+          "op": "show",
+          "id": "d",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 72,
+          "y": 48
+        },
+        {
+          "at_ms": 2000,
+          "op": "show",
+          "id": "e",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 86,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "id": "ten",
+      "duration_ms": 18000,
+      "caption": "7 and 3 make 10.",
+      "narration": {
+        "text": "A ten frame has ten spots. Seven are full. Three empty spots mean we need three more to make ten.",
+        "clip_id": "aud.concept.make-ten.ten"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "ten-frame",
+          "filled": 7,
+          "added": 0
+        },
+        {
+          "at_ms": 7000,
+          "op": "ten-frame",
+          "filled": 7,
+          "added": 3
+        }
+      ]
+    },
+    {
+      "id": "partner",
+      "duration_ms": 18000,
+      "caption": "6 needs 4 to make 10.",
+      "narration": {
+        "text": "Six and what makes ten? Four. Six plus four equals ten.",
+        "clip_id": "aud.concept.make-ten.partner"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "equation",
+          "parts": [
+            "6",
+            "+",
+            "4",
+            "=",
+            "10"
+          ],
+          "shown": 5
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "duration_ms": 18000,
+      "caption": "10 is 1 and 9, or 5 and 5.",
+      "narration": {
+        "text": "Ten has many partners. One and nine. Five and five. The two parts add to ten.",
+        "clip_id": "aud.concept.make-ten.parts"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "1 + 9",
+          "x": 30,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "5 + 5",
+          "x": 70,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "4 and what makes 5?",
+      "narration": {
+        "text": "Your turn. Four and what makes five?",
+        "clip_id": "aud.concept.make-ten.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "q",
+          "kind": "text",
+          "text": "4 + ? = 5",
+          "x": 50,
+          "y": 48,
+          "scale": 1.4
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "4 + ? = 5",
+        "numeric_answer": 1,
+        "max_digits": 1,
+        "praise": "Yes. Four and one make five.",
+        "gently": "Four and one make five."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "8 and what makes 10?",
+      "narration": {
+        "text": "Eight and what makes ten? Type the partner.",
+        "clip_id": "aud.concept.make-ten.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "ten-frame",
+          "filled": 8,
+          "added": 0
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "8 + ? = 10",
+        "numeric_answer": 2,
+        "max_digits": 1,
+        "praise": "Yes. Eight and two make ten.",
+        "gently": "Eight and two make ten."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Parts still make the whole.",
+      "narration": {
+        "text": "Two parts can make five, or make ten. The partner fills the empty spots.",
+        "clip_id": "aud.concept.make-ten.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Partners make 10",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

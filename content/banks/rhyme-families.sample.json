@@ -1,0 +1,156 @@
+{
+  "_note": "SAMPLE rhyme families (about 20 planned). Only words with simple pictures are marked pictureable.",
+  "families": [
+    {
+      "rime": "-at",
+      "words": [
+        {
+          "w": "cat",
+          "emoji": "🐱"
+        },
+        {
+          "w": "hat",
+          "emoji": "🎩"
+        },
+        {
+          "w": "bat",
+          "emoji": "🦇"
+        },
+        {
+          "w": "rat",
+          "emoji": "🐀"
+        },
+        {
+          "w": "mat",
+          "emoji": null
+        }
+      ]
+    },
+    {
+      "rime": "-an",
+      "words": [
+        {
+          "w": "can",
+          "emoji": "🥫"
+        },
+        {
+          "w": "pan",
+          "emoji": "🍳"
+        },
+        {
+          "w": "man",
+          "emoji": "👨"
+        },
+        {
+          "w": "fan",
+          "emoji": null
+        },
+        {
+          "w": "van",
+          "emoji": "🚐"
+        }
+      ]
+    },
+    {
+      "rime": "-ig",
+      "words": [
+        {
+          "w": "pig",
+          "emoji": "🐷"
+        },
+        {
+          "w": "wig",
+          "emoji": null
+        },
+        {
+          "w": "dig",
+          "emoji": null
+        },
+        {
+          "w": "big",
+          "emoji": null
+        }
+      ]
+    },
+    {
+      "rime": "-un",
+      "words": [
+        {
+          "w": "sun",
+          "emoji": "☀️"
+        },
+        {
+          "w": "bun",
+          "emoji": null
+        },
+        {
+          "w": "run",
+          "emoji": null
+        },
+        {
+          "w": "fun",
+          "emoji": null
+        }
+      ]
+    },
+    {
+      "rime": "-ug",
+      "words": [
+        {
+          "w": "bug",
+          "emoji": "🐛"
+        },
+        {
+          "w": "mug",
+          "emoji": "☕"
+        },
+        {
+          "w": "rug",
+          "emoji": null
+        },
+        {
+          "w": "hug",
+          "emoji": "🤗"
+        }
+      ]
+    },
+    {
+      "rime": "-ed",
+      "words": [
+        {
+          "w": "bed",
+          "emoji": "🛏️"
+        },
+        {
+          "w": "red",
+          "emoji": "🔴"
+        },
+        {
+          "w": "led",
+          "emoji": null
+        }
+      ]
+    },
+    {
+      "rime": "-og",
+      "words": [
+        {
+          "w": "dog",
+          "emoji": "🐶"
+        },
+        {
+          "w": "log",
+          "emoji": "🪵"
+        },
+        {
+          "w": "fog",
+          "emoji": "🌫️"
+        },
+        {
+          "w": "jog",
+          "emoji": null
+        }
+      ]
+    }
+  ]
+}

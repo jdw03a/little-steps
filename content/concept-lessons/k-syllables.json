@@ -1,0 +1,247 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.syllables",
+  "title": "Clap the beats",
+  "grade": "K",
+  "subject": "Reading",
+  "summary": "A syllable is a beat in a word. We can clap them and put them back together.",
+  "covers": [
+    "skill:R.K.RF2.syllable-count",
+    "skill:R.K.RF2.syllable-blend-segment"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "A syllable is one beat.",
+      "narration": {
+        "text": "Some words have one beat. Some have more. We can clap the beats. Those beats are syllables.",
+        "clip_id": "aud.concept.syllables.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "clap",
+          "x": 50,
+          "y": 48,
+          "scale": 1.4
+        }
+      ]
+    },
+    {
+      "id": "one",
+      "duration_ms": 16000,
+      "caption": "Sun is one clap.",
+      "narration": {
+        "text": "Sun. One clap. Sun has one syllable.",
+        "clip_id": "aud.concept.syllables.one"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "sun",
+          "x": 50,
+          "y": 42,
+          "scale": 1.6
+        },
+        {
+          "at_ms": 3000,
+          "op": "show",
+          "id": "n",
+          "kind": "text",
+          "text": "1",
+          "x": 50,
+          "y": 64,
+          "scale": 1.4
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "duration_ms": 18000,
+      "caption": "Apple is two claps.",
+      "narration": {
+        "text": "Apple. Ap, ple. Two claps. Apple has two syllables.",
+        "clip_id": "aud.concept.syllables.two"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "ap",
+          "x": 35,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 3000,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "ple",
+          "x": 65,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "duration_ms": 18000,
+      "caption": "Banana is three claps.",
+      "narration": {
+        "text": "Banana. Ba, na, na. Three claps.",
+        "clip_id": "aud.concept.syllables.three"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "ba",
+          "x": 22,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 2500,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "na",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 5000,
+          "op": "show",
+          "id": "c",
+          "kind": "text",
+          "text": "na",
+          "x": 78,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "blend",
+      "duration_ms": 18000,
+      "caption": "Put the beats back together.",
+      "narration": {
+        "text": "If I say win, dow, you can push them together. Window.",
+        "clip_id": "aud.concept.syllables.blend"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "win",
+            "dow"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 7000,
+          "op": "tiles",
+          "letters": [
+            "window"
+          ],
+          "joined": true
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "How many claps in cupcake?",
+      "narration": {
+        "text": "Your turn. Cupcake. Cup, cake. How many claps?",
+        "clip_id": "aud.concept.syllables.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "cup \u00b7 cake",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "Claps in cupcake",
+        "numeric_answer": 2,
+        "max_digits": 1,
+        "praise": "Yes. Cupcake has two claps.",
+        "gently": "Cupcake has two claps: cup, cake."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "How many claps in cat?",
+      "narration": {
+        "text": "Cat. How many syllables? Type the number.",
+        "clip_id": "aud.concept.syllables.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "cat",
+          "x": 50,
+          "y": 48,
+          "scale": 1.6
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "Claps in cat",
+        "numeric_answer": 1,
+        "max_digits": 1,
+        "praise": "Yes. Cat is one clap.",
+        "gently": "Cat is one syllable, one clap."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Clap it, then push it together.",
+      "narration": {
+        "text": "Clap each beat. Then say the word as one piece again.",
+        "clip_id": "aud.concept.syllables.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Clap, then blend",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2570 @@
+{
+  "_note": "Generated from k_skills.csv. One record per skill; item templates are attached by family (see k_item_plan.json).",
+  "grade": "K",
+  "schema_version": 1,
+  "skills": [
+    {
+      "id": "M.K.CC.count-10",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 1,
+      "name": "Count to 10",
+      "description": "Say the numbers 1 to 10 in order, with the app counting along first.",
+      "standards": [
+        "K.CC.1"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "count-sequence"
+    },
+    {
+      "id": "M.K.CC.count-20",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 2,
+      "name": "Count to 20",
+      "description": "Say the numbers 1 to 20 in order.",
+      "standards": [
+        "K.CC.1"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-10"
+      ],
+      "design_choice": false,
+      "family": "count-sequence"
+    },
+    {
+      "id": "M.K.CC.count-on-10",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 2,
+      "name": "Count on from a number (to 10)",
+      "description": "Start counting at a given number like 4 instead of at 1.",
+      "standards": [
+        "K.CC.2"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-10"
+      ],
+      "design_choice": false,
+      "family": "count-sequence"
+    },
+    {
+      "id": "M.K.CC.one-to-one-5",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 2,
+      "name": "Count up to 5 objects, one touch each",
+      "description": "Touch each object once while saying one number per object.",
+      "standards": [
+        "K.CC.4a"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-10"
+      ],
+      "design_choice": false,
+      "family": "object-counting"
+    },
+    {
+      "id": "M.K.CC.numeral-id-10",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 2,
+      "name": "Know the numerals 0 to 10",
+      "description": "Recognize the written numbers 0 to 10.",
+      "standards": [
+        "K.CC.3"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-10"
+      ],
+      "design_choice": true,
+      "family": "numeral-skills"
+    },
+    {
+      "id": "M.K.CC.count-100-ones",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 3,
+      "name": "Count to 100 by ones",
+      "description": "Count all the way to 100, one number at a time.",
+      "standards": [
+        "K.CC.1"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-20"
+      ],
+      "design_choice": false,
+      "family": "count-sequence"
+    },
+    {
+      "id": "M.K.CC.count-100-tens",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 3,
+      "name": "Count by tens to 100",
+      "description": "Count 10, 20, 30 ... 100.",
+      "standards": [
+        "K.CC.1"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-20"
+      ],
+      "design_choice": false,
+      "family": "count-sequence"
+    },
+    {
+      "id": "M.K.CC.skip-2",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 3,
+      "name": "Count by twos to 20",
+      "description": "Count 2, 4, 6, and so on, up to 20.",
+      "standards": [
+        "K.CC.1"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-20"
+      ],
+      "design_choice": true,
+      "family": "count-sequence"
+    },
+    {
+      "id": "M.K.CC.skip-5",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 3,
+      "name": "Count by fives to 100",
+      "description": "Count 5, 10, 15, and so on, up to 100.",
+      "standards": [
+        "K.CC.1"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-100-tens"
+      ],
+      "design_choice": true,
+      "family": "count-sequence"
+    },
+    {
+      "id": "M.K.CC.count-on-20",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 3,
+      "name": "Count on from a number (to 20)",
+      "description": "Start counting at a given number up to 20.",
+      "standards": [
+        "K.CC.2"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-on-10",
+        "M.K.CC.count-20"
+      ],
+      "design_choice": false,
+      "family": "count-sequence"
+    },
+    {
+      "id": "M.K.CC.subitize-5",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 3,
+      "name": "See 1 to 5 at a glance",
+      "description": "Know \"3\" from a quick look at dots, without counting.",
+      "standards": [
+        "K.CC.4"
+      ],
+      "prerequisites": [
+        "M.K.CC.one-to-one-5"
+      ],
+      "design_choice": true,
+      "family": "object-counting"
+    },
+    {
+      "id": "M.K.CC.how-many-10",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 3,
+      "name": "Count a group to 10 and say how many",
+      "description": "Count up to 10 things and know the last number said is the total.",
+      "standards": [
+        "K.CC.4b",
+        "K.CC.5"
+      ],
+      "prerequisites": [
+        "M.K.CC.one-to-one-5"
+      ],
+      "design_choice": false,
+      "family": "object-counting"
+    },
+    {
+      "id": "M.K.CC.numeral-id-20",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 3,
+      "name": "Know the numerals 11 to 20",
+      "description": "Recognize the written numbers 11 to 20.",
+      "standards": [
+        "K.CC.3"
+      ],
+      "prerequisites": [
+        "M.K.CC.numeral-id-10",
+        "M.K.CC.count-20"
+      ],
+      "design_choice": true,
+      "family": "numeral-skills"
+    },
+    {
+      "id": "M.K.CC.write-10",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 3,
+      "name": "Write the numerals 0 to 10",
+      "description": "Write the numbers 0 to 10 by tracing, then from memory.",
+      "standards": [
+        "K.CC.3"
+      ],
+      "prerequisites": [
+        "M.K.CC.numeral-id-10"
+      ],
+      "design_choice": false,
+      "family": "numeral-writing"
+    },
+    {
+      "id": "M.K.CC.compare-groups-match",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 3,
+      "name": "Compare two groups by matching",
+      "description": "Line up objects in pairs to see which group has more, fewer or the same.",
+      "standards": [
+        "K.CC.6"
+      ],
+      "prerequisites": [
+        "M.K.CC.one-to-one-5"
+      ],
+      "design_choice": false,
+      "family": "compare-groups"
+    },
+    {
+      "id": "M.K.CC.count-on-100",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 4,
+      "name": "Count on from a number (to 100)",
+      "description": "Start counting at any number within the count to 100.",
+      "standards": [
+        "K.CC.2"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-on-20",
+        "M.K.CC.count-100-ones"
+      ],
+      "design_choice": false,
+      "family": "count-sequence"
+    },
+    {
+      "id": "M.K.CC.arrangement-same",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 4,
+      "name": "Same number in any arrangement",
+      "description": "A group has the same number when it is moved around or counted in a different order.",
+      "standards": [
+        "K.CC.4b"
+      ],
+      "prerequisites": [
+        "M.K.CC.how-many-10"
+      ],
+      "design_choice": false,
+      "family": "object-counting"
+    },
+    {
+      "id": "M.K.CC.how-many-20-line",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 4,
+      "name": "Count up to 20 in a line, array or circle",
+      "description": "Count up to 20 objects that are neatly arranged and say how many.",
+      "standards": [
+        "K.CC.5"
+      ],
+      "prerequisites": [
+        "M.K.CC.how-many-10",
+        "M.K.CC.count-20"
+      ],
+      "design_choice": false,
+      "family": "object-counting"
+    },
+    {
+      "id": "M.K.CC.one-more",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 4,
+      "name": "One more",
+      "description": "Know that the next number means one more object.",
+      "standards": [
+        "K.CC.4c"
+      ],
+      "prerequisites": [
+        "M.K.CC.how-many-10"
+      ],
+      "design_choice": false,
+      "family": "object-counting"
+    },
+    {
+      "id": "M.K.CC.count-out-10",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 4,
+      "name": "Count out a group of 1 to 10",
+      "description": "\"Give me 7 apples\": build a group of the number asked for.",
+      "standards": [
+        "K.CC.5"
+      ],
+      "prerequisites": [
+        "M.K.CC.how-many-10"
+      ],
+      "design_choice": false,
+      "family": "object-counting"
+    },
+    {
+      "id": "M.K.CC.match-qty-10",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 4,
+      "name": "Match numerals to groups (to 10)",
+      "description": "Pick the numeral that tells how many objects there are.",
+      "standards": [
+        "K.CC.3"
+      ],
+      "prerequisites": [
+        "M.K.CC.numeral-id-10",
+        "M.K.CC.how-many-10"
+      ],
+      "design_choice": false,
+      "family": "numeral-skills"
+    },
+    {
+      "id": "M.K.CC.write-20",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 4,
+      "name": "Write the numerals 11 to 20",
+      "description": "Write the numbers 11 to 20.",
+      "standards": [
+        "K.CC.3"
+      ],
+      "prerequisites": [
+        "M.K.CC.write-10",
+        "M.K.CC.numeral-id-20"
+      ],
+      "design_choice": false,
+      "family": "numeral-writing"
+    },
+    {
+      "id": "M.K.CC.compare-groups-count",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 4,
+      "name": "Compare two groups by counting (to 10)",
+      "description": "Count two groups and say which is more, fewer or equal.",
+      "standards": [
+        "K.CC.6"
+      ],
+      "prerequisites": [
+        "M.K.CC.how-many-10",
+        "M.K.CC.compare-groups-match"
+      ],
+      "design_choice": false,
+      "family": "compare-groups"
+    },
+    {
+      "id": "M.K.CC.count-out-20",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 5,
+      "name": "Count out a group of up to 20",
+      "description": "Build a group of any number from 1 to 20.",
+      "standards": [
+        "K.CC.5"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-out-10",
+        "M.K.CC.count-20"
+      ],
+      "design_choice": false,
+      "family": "object-counting"
+    },
+    {
+      "id": "M.K.CC.zero",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 5,
+      "name": "Zero means none",
+      "description": "Understand that 0 is the number for \"no objects\".",
+      "standards": [
+        "K.CC.3"
+      ],
+      "prerequisites": [
+        "M.K.CC.match-qty-10"
+      ],
+      "design_choice": false,
+      "family": "numeral-skills"
+    },
+    {
+      "id": "M.K.CC.match-qty-20",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 5,
+      "name": "Match numerals to groups (to 20)",
+      "description": "Pick the numeral that tells how many objects, up to 20.",
+      "standards": [
+        "K.CC.3"
+      ],
+      "prerequisites": [
+        "M.K.CC.numeral-id-20",
+        "M.K.CC.how-many-20-line",
+        "M.K.CC.match-qty-10"
+      ],
+      "design_choice": false,
+      "family": "numeral-skills"
+    },
+    {
+      "id": "M.K.CC.compare-numerals-10",
+      "subject": "Math",
+      "domain": "CC",
+      "level": 5,
+      "name": "Compare two numerals (1 to 10)",
+      "description": "Look at two written numbers and say which is greater, less or equal.",
+      "standards": [
+        "K.CC.7"
+      ],
+      "prerequisites": [
+        "M.K.CC.numeral-id-10",
+        "M.K.CC.compare-groups-count"
+      ],
+      "design_choice": false,
+      "family": "numeral-skills"
+    },
+    {
+      "id": "M.K.OA.join-act-out",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 1,
+      "name": "Act out putting together",
+      "description": "Show \"2 and 3 more\" with objects, fingers or claps.",
+      "standards": [
+        "K.OA.1"
+      ],
+      "prerequisites": [
+        "M.K.CC.how-many-10"
+      ],
+      "design_choice": false,
+      "family": "add-subtract-stories"
+    },
+    {
+      "id": "M.K.OA.separate-act-out",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 1,
+      "name": "Act out taking apart and taking away",
+      "description": "Show \"5, then 2 go away\" with objects, fingers or claps.",
+      "standards": [
+        "K.OA.1"
+      ],
+      "prerequisites": [
+        "M.K.CC.how-many-10"
+      ],
+      "design_choice": false,
+      "family": "add-subtract-stories"
+    },
+    {
+      "id": "M.K.OA.add-5-objects",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 2,
+      "name": "Add within 5 with pictures",
+      "description": "Find totals up to 5 when two groups join.",
+      "standards": [
+        "K.OA.2"
+      ],
+      "prerequisites": [
+        "M.K.OA.join-act-out"
+      ],
+      "design_choice": false,
+      "family": "add-subtract-stories"
+    },
+    {
+      "id": "M.K.OA.subtract-5-objects",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 2,
+      "name": "Subtract within 5 with pictures",
+      "description": "Find what is left, within 5, when some are taken away.",
+      "standards": [
+        "K.OA.2"
+      ],
+      "prerequisites": [
+        "M.K.OA.separate-act-out"
+      ],
+      "design_choice": false,
+      "family": "add-subtract-stories"
+    },
+    {
+      "id": "M.K.OA.equation-symbols",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 3,
+      "name": "Read + , - and = in a picture story",
+      "description": "Match a picture story to its number sentence.",
+      "standards": [
+        "K.OA.1"
+      ],
+      "prerequisites": [
+        "M.K.OA.add-5-objects",
+        "M.K.OA.subtract-5-objects",
+        "M.K.CC.numeral-id-10"
+      ],
+      "design_choice": false,
+      "family": "equation-symbols"
+    },
+    {
+      "id": "M.K.OA.word-add-5",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 3,
+      "name": "Adding stories within 5",
+      "description": "Solve a spoken adding story with objects or drawings.",
+      "standards": [
+        "K.OA.2"
+      ],
+      "prerequisites": [
+        "M.K.OA.add-5-objects"
+      ],
+      "design_choice": false,
+      "family": "add-subtract-stories"
+    },
+    {
+      "id": "M.K.OA.word-sub-5",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 3,
+      "name": "Taking-away stories within 5",
+      "description": "Solve a spoken taking-away story with objects or drawings.",
+      "standards": [
+        "K.OA.2"
+      ],
+      "prerequisites": [
+        "M.K.OA.subtract-5-objects"
+      ],
+      "design_choice": false,
+      "family": "add-subtract-stories"
+    },
+    {
+      "id": "M.K.OA.decompose-5",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 3,
+      "name": "Break a number up to 5 into two parts",
+      "description": "Show 5 as 2 and 3, or 4 and 1.",
+      "standards": [
+        "K.OA.3"
+      ],
+      "prerequisites": [
+        "M.K.OA.add-5-objects"
+      ],
+      "design_choice": false,
+      "family": "decompose-make-ten"
+    },
+    {
+      "id": "M.K.OA.fluent-add-5",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 4,
+      "name": "Add within 5 quickly",
+      "description": "Answer adding facts within 5 quickly and correctly.",
+      "standards": [
+        "K.OA.5"
+      ],
+      "prerequisites": [
+        "M.K.OA.add-5-objects",
+        "M.K.OA.equation-symbols"
+      ],
+      "design_choice": false,
+      "family": "number-facts"
+    },
+    {
+      "id": "M.K.OA.fluent-sub-5",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 4,
+      "name": "Subtract within 5 quickly",
+      "description": "Answer taking-away facts within 5 quickly and correctly.",
+      "standards": [
+        "K.OA.5"
+      ],
+      "prerequisites": [
+        "M.K.OA.subtract-5-objects",
+        "M.K.OA.equation-symbols"
+      ],
+      "design_choice": false,
+      "family": "number-facts"
+    },
+    {
+      "id": "M.K.OA.decompose-10",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 4,
+      "name": "Break a number up to 10 into two parts",
+      "description": "Show a number up to 10 as two parts in more than one way, and record it.",
+      "standards": [
+        "K.OA.3"
+      ],
+      "prerequisites": [
+        "M.K.OA.decompose-5",
+        "M.K.OA.equation-symbols"
+      ],
+      "design_choice": false,
+      "family": "decompose-make-ten"
+    },
+    {
+      "id": "M.K.OA.add-10",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 5,
+      "name": "Add within 10",
+      "description": "Find totals up to 10.",
+      "standards": [
+        "K.OA.2"
+      ],
+      "prerequisites": [
+        "M.K.OA.fluent-add-5",
+        "M.K.CC.count-on-10"
+      ],
+      "design_choice": false,
+      "family": "add-subtract-stories"
+    },
+    {
+      "id": "M.K.OA.subtract-10",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 5,
+      "name": "Subtract within 10",
+      "description": "Find what is left from a group of up to 10.",
+      "standards": [
+        "K.OA.2"
+      ],
+      "prerequisites": [
+        "M.K.OA.fluent-sub-5",
+        "M.K.CC.count-on-10"
+      ],
+      "design_choice": false,
+      "family": "add-subtract-stories"
+    },
+    {
+      "id": "M.K.OA.make-10",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 5,
+      "name": "Find the partner that makes 10",
+      "description": "For 1 to 9, find the number that makes 10.",
+      "standards": [
+        "K.OA.4"
+      ],
+      "prerequisites": [
+        "M.K.OA.decompose-10"
+      ],
+      "design_choice": false,
+      "family": "decompose-make-ten"
+    },
+    {
+      "id": "M.K.OA.word-10",
+      "subject": "Math",
+      "domain": "OA",
+      "level": 6,
+      "name": "Adding and taking-away stories within 10",
+      "description": "Solve spoken stories, adding or taking away, within 10.",
+      "standards": [
+        "K.OA.2"
+      ],
+      "prerequisites": [
+        "M.K.OA.add-10",
+        "M.K.OA.subtract-10",
+        "M.K.OA.word-add-5",
+        "M.K.OA.word-sub-5"
+      ],
+      "design_choice": false,
+      "family": "add-subtract-stories"
+    },
+    {
+      "id": "M.K.NBT.ten-frame",
+      "subject": "Math",
+      "domain": "NBT",
+      "level": 1,
+      "name": "Build 10 on a ten frame",
+      "description": "Fill a ten frame and see that 10 is a full frame.",
+      "standards": [
+        "K.NBT.1"
+      ],
+      "prerequisites": [
+        "M.K.CC.count-out-10"
+      ],
+      "design_choice": true,
+      "family": "teens-ten-and-ones"
+    },
+    {
+      "id": "M.K.NBT.teens-build",
+      "subject": "Math",
+      "domain": "NBT",
+      "level": 2,
+      "name": "Build 11 to 19 as ten and some ones",
+      "description": "Show a teen number as one full ten and some extra ones.",
+      "standards": [
+        "K.NBT.1"
+      ],
+      "prerequisites": [
+        "M.K.NBT.ten-frame",
+        "M.K.CC.count-20"
+      ],
+      "design_choice": false,
+      "family": "teens-ten-and-ones"
+    },
+    {
+      "id": "M.K.NBT.teens-numeral",
+      "subject": "Math",
+      "domain": "NBT",
+      "level": 3,
+      "name": "Match teen numerals to ten and ones",
+      "description": "See that 14 means 10 and 4 more.",
+      "standards": [
+        "K.NBT.1"
+      ],
+      "prerequisites": [
+        "M.K.NBT.teens-build",
+        "M.K.CC.numeral-id-20"
+      ],
+      "design_choice": false,
+      "family": "teens-ten-and-ones"
+    },
+    {
+      "id": "M.K.NBT.teens-equation",
+      "subject": "Math",
+      "domain": "NBT",
+      "level": 4,
+      "name": "Record 11 to 19 as 10 plus some ones",
+      "description": "Pick the equation for a teen number, like 18 = 10 + 8.",
+      "standards": [
+        "K.NBT.1"
+      ],
+      "prerequisites": [
+        "M.K.NBT.teens-numeral",
+        "M.K.OA.equation-symbols"
+      ],
+      "design_choice": false,
+      "family": "teens-ten-and-ones"
+    },
+    {
+      "id": "M.K.MD.attribute-names",
+      "subject": "Math",
+      "domain": "MD",
+      "level": 1,
+      "name": "Name measurable attributes",
+      "description": "Know words like long, tall, heavy and light describe things we can measure.",
+      "standards": [
+        "K.MD.1"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "measure-attributes"
+    },
+    {
+      "id": "M.K.MD.sort-categories",
+      "subject": "Math",
+      "domain": "MD",
+      "level": 1,
+      "name": "Sort into given categories",
+      "description": "Put objects into the groups you are told to use.",
+      "standards": [
+        "K.MD.3"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "sort-count-order"
+    },
+    {
+      "id": "M.K.MD.attribute-several",
+      "subject": "Math",
+      "domain": "MD",
+      "level": 2,
+      "name": "Describe several attributes of one thing",
+      "description": "Say more than one thing about an object (long and heavy).",
+      "standards": [
+        "K.MD.1"
+      ],
+      "prerequisites": [
+        "M.K.MD.attribute-names"
+      ],
+      "design_choice": false,
+      "family": "measure-attributes"
+    },
+    {
+      "id": "M.K.MD.compare-length",
+      "subject": "Math",
+      "domain": "MD",
+      "level": 2,
+      "name": "Compare length and height",
+      "description": "Tell which of two things is longer or taller, and which is shorter.",
+      "standards": [
+        "K.MD.2"
+      ],
+      "prerequisites": [
+        "M.K.MD.attribute-names"
+      ],
+      "design_choice": false,
+      "family": "measure-attributes"
+    },
+    {
+      "id": "M.K.MD.compare-weight",
+      "subject": "Math",
+      "domain": "MD",
+      "level": 2,
+      "name": "Compare weight",
+      "description": "Tell which of two things is heavier or lighter.",
+      "standards": [
+        "K.MD.2"
+      ],
+      "prerequisites": [
+        "M.K.MD.attribute-names"
+      ],
+      "design_choice": false,
+      "family": "measure-attributes"
+    },
+    {
+      "id": "M.K.MD.count-categories",
+      "subject": "Math",
+      "domain": "MD",
+      "level": 2,
+      "name": "Count each category (10 or fewer)",
+      "description": "Count how many are in each group.",
+      "standards": [
+        "K.MD.3"
+      ],
+      "prerequisites": [
+        "M.K.MD.sort-categories",
+        "M.K.CC.how-many-10"
+      ],
+      "design_choice": false,
+      "family": "sort-count-order"
+    },
+    {
+      "id": "M.K.MD.describe-difference",
+      "subject": "Math",
+      "domain": "MD",
+      "level": 3,
+      "name": "Say how two things differ",
+      "description": "Use words like taller and lighter to describe the difference.",
+      "standards": [
+        "K.MD.2"
+      ],
+      "prerequisites": [
+        "M.K.MD.compare-length",
+        "M.K.MD.compare-weight"
+      ],
+      "design_choice": false,
+      "family": "measure-attributes"
+    },
+    {
+      "id": "M.K.MD.order-by-count",
+      "subject": "Math",
+      "domain": "MD",
+      "level": 3,
+      "name": "Order categories by count",
+      "description": "Say which category has the most and the fewest, and put them in order.",
+      "standards": [
+        "K.MD.3"
+      ],
+      "prerequisites": [
+        "M.K.MD.count-categories",
+        "M.K.CC.compare-groups-count"
+      ],
+      "design_choice": false,
+      "family": "sort-count-order"
+    },
+    {
+      "id": "M.K.G.position-words",
+      "subject": "Math",
+      "domain": "G",
+      "level": 1,
+      "name": "Position words",
+      "description": "Understand above, below, beside, in front of, behind and next to.",
+      "standards": [
+        "K.G.1"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "position-words"
+    },
+    {
+      "id": "M.K.G.name-2d-basic",
+      "subject": "Math",
+      "domain": "G",
+      "level": 1,
+      "name": "Name circle, square and triangle",
+      "description": "Say the names of these three flat shapes.",
+      "standards": [
+        "K.G.1",
+        "K.G.2"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "shape-recognition"
+    },
+    {
+      "id": "M.K.G.name-2d-more",
+      "subject": "Math",
+      "domain": "G",
+      "level": 2,
+      "name": "Name rectangle and hexagon",
+      "description": "Add the rectangle and hexagon to the shapes you know.",
+      "standards": [
+        "K.G.2"
+      ],
+      "prerequisites": [
+        "M.K.G.name-2d-basic"
+      ],
+      "design_choice": false,
+      "family": "shape-recognition"
+    },
+    {
+      "id": "M.K.G.shapes-any-orientation",
+      "subject": "Math",
+      "domain": "G",
+      "level": 2,
+      "name": "Shapes in any size or direction",
+      "description": "Name a shape even when it is big, small, tipped or turned.",
+      "standards": [
+        "K.G.2"
+      ],
+      "prerequisites": [
+        "M.K.G.name-2d-basic"
+      ],
+      "design_choice": false,
+      "family": "shape-recognition"
+    },
+    {
+      "id": "M.K.G.name-3d-basic",
+      "subject": "Math",
+      "domain": "G",
+      "level": 2,
+      "name": "Name cube and sphere",
+      "description": "Say the names of these two solid shapes.",
+      "standards": [
+        "K.G.2"
+      ],
+      "prerequisites": [
+        "M.K.G.name-2d-basic"
+      ],
+      "design_choice": false,
+      "family": "shape-recognition"
+    },
+    {
+      "id": "M.K.G.name-3d-more",
+      "subject": "Math",
+      "domain": "G",
+      "level": 3,
+      "name": "Name cone and cylinder",
+      "description": "Add the cone and cylinder to the solid shapes you know.",
+      "standards": [
+        "K.G.2"
+      ],
+      "prerequisites": [
+        "M.K.G.name-3d-basic"
+      ],
+      "design_choice": false,
+      "family": "shape-recognition"
+    },
+    {
+      "id": "M.K.G.flat-or-solid",
+      "subject": "Math",
+      "domain": "G",
+      "level": 3,
+      "name": "Flat or solid",
+      "description": "Tell flat (2D) shapes from solid (3D) shapes.",
+      "standards": [
+        "K.G.3"
+      ],
+      "prerequisites": [
+        "M.K.G.name-2d-basic",
+        "M.K.G.name-3d-basic"
+      ],
+      "design_choice": false,
+      "family": "shape-recognition"
+    },
+    {
+      "id": "M.K.G.sides-corners",
+      "subject": "Math",
+      "domain": "G",
+      "level": 3,
+      "name": "Count sides and corners",
+      "description": "Count the sides and corners of flat shapes.",
+      "standards": [
+        "K.G.4"
+      ],
+      "prerequisites": [
+        "M.K.G.name-2d-more",
+        "M.K.CC.how-many-10"
+      ],
+      "design_choice": false,
+      "family": "shape-properties"
+    },
+    {
+      "id": "M.K.G.shapes-in-world",
+      "subject": "Math",
+      "domain": "G",
+      "level": 4,
+      "name": "Shapes around us",
+      "description": "Name shapes in real things and say where they are.",
+      "standards": [
+        "K.G.1"
+      ],
+      "prerequisites": [
+        "M.K.G.name-2d-more",
+        "M.K.G.name-3d-more",
+        "M.K.G.position-words"
+      ],
+      "design_choice": false,
+      "family": "shape-recognition"
+    },
+    {
+      "id": "M.K.G.compare-shapes",
+      "subject": "Math",
+      "domain": "G",
+      "level": 4,
+      "name": "Compare shapes",
+      "description": "Say how two shapes are alike and different, such as equal sides.",
+      "standards": [
+        "K.G.4"
+      ],
+      "prerequisites": [
+        "M.K.G.sides-corners",
+        "M.K.G.shapes-any-orientation",
+        "M.K.G.flat-or-solid"
+      ],
+      "design_choice": false,
+      "family": "shape-properties"
+    },
+    {
+      "id": "M.K.G.build-shapes",
+      "subject": "Math",
+      "domain": "G",
+      "level": 4,
+      "name": "Build shapes from parts",
+      "description": "Make a shape out of sticks, or sticks and clay balls.",
+      "standards": [
+        "K.G.5"
+      ],
+      "prerequisites": [
+        "M.K.G.sides-corners"
+      ],
+      "design_choice": false,
+      "family": "shape-properties"
+    },
+    {
+      "id": "M.K.G.draw-shapes",
+      "subject": "Math",
+      "domain": "G",
+      "level": 5,
+      "name": "Draw shapes",
+      "description": "Draw a circle, square, triangle or rectangle.",
+      "standards": [
+        "K.G.5"
+      ],
+      "prerequisites": [
+        "M.K.G.build-shapes"
+      ],
+      "design_choice": false,
+      "family": "shape-properties"
+    },
+    {
+      "id": "M.K.G.compose-shapes",
+      "subject": "Math",
+      "domain": "G",
+      "level": 5,
+      "name": "Put shapes together",
+      "description": "Join simple shapes to make a bigger one.",
+      "standards": [
+        "K.G.6"
+      ],
+      "prerequisites": [
+        "M.K.G.shapes-any-orientation",
+        "M.K.G.build-shapes"
+      ],
+      "design_choice": false,
+      "family": "shape-properties"
+    },
+    {
+      "id": "R.K.RF1.print-direction",
+      "subject": "Reading",
+      "domain": "RF1",
+      "level": 1,
+      "name": "Follow print left to right, top to bottom",
+      "description": "Know where to start reading and which way to go, page by page.",
+      "standards": [
+        "RF.K.1a"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "print-concepts",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RF1.letter-names-1",
+      "subject": "Reading",
+      "domain": "RF1",
+      "level": 1,
+      "name": "Letter names: s a t i p n",
+      "description": "Know upper and lowercase letters in group 1 (the order of groups is a design choice).",
+      "standards": [
+        "RF.K.1d"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "letter-names",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RF1.speech-to-print",
+      "subject": "Reading",
+      "domain": "RF1",
+      "level": 2,
+      "name": "Spoken words match written words",
+      "description": "Know that the words we say are written as particular letters, and point to each word as it is read.",
+      "standards": [
+        "RF.K.1b"
+      ],
+      "prerequisites": [
+        "R.K.RF1.print-direction"
+      ],
+      "design_choice": false,
+      "family": "print-concepts"
+    },
+    {
+      "id": "R.K.RF1.word-spaces",
+      "subject": "Reading",
+      "domain": "RF1",
+      "level": 2,
+      "name": "Words have spaces between them",
+      "description": "See where one word ends and the next begins.",
+      "standards": [
+        "RF.K.1c"
+      ],
+      "prerequisites": [
+        "R.K.RF1.print-direction"
+      ],
+      "design_choice": false,
+      "family": "print-concepts",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RF1.letter-names-2",
+      "subject": "Reading",
+      "domain": "RF1",
+      "level": 2,
+      "name": "Letter names: c k e h r m d",
+      "description": "Know upper and lowercase letters in group 2.",
+      "standards": [
+        "RF.K.1d"
+      ],
+      "prerequisites": [
+        "R.K.RF1.letter-names-1"
+      ],
+      "design_choice": false,
+      "family": "letter-names",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RF1.letter-names-3",
+      "subject": "Reading",
+      "domain": "RF1",
+      "level": 3,
+      "name": "Letter names: g o u l f b",
+      "description": "Know upper and lowercase letters in group 3.",
+      "standards": [
+        "RF.K.1d"
+      ],
+      "prerequisites": [
+        "R.K.RF1.letter-names-2"
+      ],
+      "design_choice": false,
+      "family": "letter-names",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RF1.letter-names-4",
+      "subject": "Reading",
+      "domain": "RF1",
+      "level": 4,
+      "name": "Letter names: j z w v y x q",
+      "description": "Know upper and lowercase letters in group 4.",
+      "standards": [
+        "RF.K.1d"
+      ],
+      "prerequisites": [
+        "R.K.RF1.letter-names-3"
+      ],
+      "design_choice": false,
+      "family": "letter-names",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RF1.letters-all",
+      "subject": "Reading",
+      "domain": "RF1",
+      "level": 5,
+      "name": "All 26 letters, upper and lowercase",
+      "description": "Recognize and name every letter in both cases, in any order.",
+      "standards": [
+        "RF.K.1d"
+      ],
+      "prerequisites": [
+        "R.K.RF1.letter-names-4"
+      ],
+      "design_choice": false,
+      "family": "letter-names",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RF2.rhyme-recognize",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 1,
+      "name": "Hear rhymes",
+      "description": "Tell whether two spoken words rhyme.",
+      "standards": [
+        "RF.K.2a"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF2.syllable-count",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 1,
+      "name": "Count syllables",
+      "description": "Clap and count the parts in a spoken word.",
+      "standards": [
+        "RF.K.2b"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF2.rhyme-produce",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 2,
+      "name": "Make a rhyme",
+      "description": "Say a word that rhymes with a given word.",
+      "standards": [
+        "RF.K.2a"
+      ],
+      "prerequisites": [
+        "R.K.RF2.rhyme-recognize"
+      ],
+      "design_choice": false,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF2.syllable-blend-segment",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 2,
+      "name": "Blend and break up syllables",
+      "description": "Put word parts together (cow + boy) and break a word into parts.",
+      "standards": [
+        "RF.K.2b"
+      ],
+      "prerequisites": [
+        "R.K.RF2.syllable-count"
+      ],
+      "design_choice": false,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF2.onset-rime-blend",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 2,
+      "name": "Blend the start and the rest",
+      "description": "Hear /c/ ... /at/ and say \"cat\".",
+      "standards": [
+        "RF.K.2c"
+      ],
+      "prerequisites": [
+        "R.K.RF2.rhyme-recognize"
+      ],
+      "design_choice": false,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF2.onset-rime-segment",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 3,
+      "name": "Break a word into start and rest",
+      "description": "Split \"cat\" into /c/ and /at/.",
+      "standards": [
+        "RF.K.2c"
+      ],
+      "prerequisites": [
+        "R.K.RF2.onset-rime-blend"
+      ],
+      "design_choice": false,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF2.initial-sound",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 3,
+      "name": "First sound",
+      "description": "Say or pick the first sound in a short word.",
+      "standards": [
+        "RF.K.2d"
+      ],
+      "prerequisites": [
+        "R.K.RF2.onset-rime-blend"
+      ],
+      "design_choice": false,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF2.final-sound",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 4,
+      "name": "Last sound",
+      "description": "Say or pick the last sound in a short word.",
+      "standards": [
+        "RF.K.2d"
+      ],
+      "prerequisites": [
+        "R.K.RF2.initial-sound"
+      ],
+      "design_choice": false,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF2.phoneme-blend",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 4,
+      "name": "Blend three sounds into a word",
+      "description": "Hear /s/ /u/ /n/ and say \"sun\".",
+      "standards": [
+        "RF.K.2c",
+        "RF.K.2d"
+      ],
+      "prerequisites": [
+        "R.K.RF2.onset-rime-blend",
+        "R.K.RF2.initial-sound"
+      ],
+      "design_choice": true,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF2.medial-vowel",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 5,
+      "name": "Middle vowel sound",
+      "description": "Hear the vowel sound in the middle of a short word.",
+      "standards": [
+        "RF.K.2d"
+      ],
+      "prerequisites": [
+        "R.K.RF2.final-sound"
+      ],
+      "design_choice": false,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF2.sound-add-substitute",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 5,
+      "name": "Add or swap a sound",
+      "description": "Change \"cat\" to \"bat\", or add a sound to make a new word.",
+      "standards": [
+        "RF.K.2e"
+      ],
+      "prerequisites": [
+        "R.K.RF2.final-sound",
+        "R.K.RF2.phoneme-blend"
+      ],
+      "design_choice": false,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF2.phoneme-segment",
+      "subject": "Reading",
+      "domain": "RF2",
+      "level": 6,
+      "name": "Break a word into three sounds",
+      "description": "Say each sound in a short word one at a time.",
+      "standards": [
+        "RF.K.2d"
+      ],
+      "prerequisites": [
+        "R.K.RF2.phoneme-blend",
+        "R.K.RF2.medial-vowel"
+      ],
+      "design_choice": true,
+      "family": "phonological-awareness"
+    },
+    {
+      "id": "R.K.RF3.sound-g1",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 1,
+      "name": "Letter sounds: s a t i p n",
+      "description": "Say the sound for each letter in group 1.",
+      "standards": [
+        "RF.K.3a",
+        "RF.K.3b"
+      ],
+      "prerequisites": [
+        "R.K.RF1.letter-names-1"
+      ],
+      "design_choice": false,
+      "family": "letter-sounds"
+    },
+    {
+      "id": "R.K.RF3.sight-set-1",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 1,
+      "name": "Common words: set 1",
+      "description": "Read the first group of high-frequency words by sight (the list is a design choice, see questions).",
+      "standards": [
+        "RF.K.3c"
+      ],
+      "prerequisites": [
+        "R.K.RF1.speech-to-print",
+        "R.K.RF1.letter-names-2"
+      ],
+      "design_choice": false,
+      "family": "sight-words"
+    },
+    {
+      "id": "R.K.RF3.sound-g2",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 2,
+      "name": "Letter sounds: c k e h r m d",
+      "description": "Say the sound for each letter in group 2.",
+      "standards": [
+        "RF.K.3a",
+        "RF.K.3b"
+      ],
+      "prerequisites": [
+        "R.K.RF3.sound-g1",
+        "R.K.RF1.letter-names-2"
+      ],
+      "design_choice": false,
+      "family": "letter-sounds"
+    },
+    {
+      "id": "R.K.RF3.blend-vc",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 2,
+      "name": "Blend letter sounds into a word",
+      "description": "Slide sounds together to read short words like \"at\" and \"in\".",
+      "standards": [
+        "RF.K.3"
+      ],
+      "prerequisites": [
+        "R.K.RF3.sound-g1",
+        "R.K.RF2.phoneme-blend"
+      ],
+      "design_choice": true,
+      "family": "decoding"
+    },
+    {
+      "id": "R.K.RF3.sight-set-2",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 2,
+      "name": "Common words: set 2",
+      "description": "Read the second group of high-frequency words by sight.",
+      "standards": [
+        "RF.K.3c"
+      ],
+      "prerequisites": [
+        "R.K.RF3.sight-set-1"
+      ],
+      "design_choice": false,
+      "family": "sight-words"
+    },
+    {
+      "id": "R.K.RF3.sound-g3",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 3,
+      "name": "Letter sounds: g o u l f b",
+      "description": "Say the sound for each letter in group 3.",
+      "standards": [
+        "RF.K.3a",
+        "RF.K.3b"
+      ],
+      "prerequisites": [
+        "R.K.RF3.sound-g2",
+        "R.K.RF1.letter-names-3"
+      ],
+      "design_choice": false,
+      "family": "letter-sounds"
+    },
+    {
+      "id": "R.K.RF3.read-cvc-a",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 3,
+      "name": "Read short-a words",
+      "description": "Read words like cat, sat and pan by blending sounds.",
+      "standards": [
+        "RF.K.3"
+      ],
+      "prerequisites": [
+        "R.K.RF3.blend-vc"
+      ],
+      "design_choice": true,
+      "family": "decoding"
+    },
+    {
+      "id": "R.K.RF3.sight-set-3",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 3,
+      "name": "Common words: set 3",
+      "description": "Read the third group of high-frequency words by sight.",
+      "standards": [
+        "RF.K.3c"
+      ],
+      "prerequisites": [
+        "R.K.RF3.sight-set-2"
+      ],
+      "design_choice": false,
+      "family": "sight-words"
+    },
+    {
+      "id": "R.K.RF3.sound-g4",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 4,
+      "name": "Letter sounds: j z w v y x q",
+      "description": "Say the sound for each letter in group 4.",
+      "standards": [
+        "RF.K.3a"
+      ],
+      "prerequisites": [
+        "R.K.RF3.sound-g3",
+        "R.K.RF1.letter-names-4"
+      ],
+      "design_choice": false,
+      "family": "letter-sounds"
+    },
+    {
+      "id": "R.K.RF3.short-vowels",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 4,
+      "name": "Short vowel sounds",
+      "description": "Know the short sound of a, e, i, o and u and how each is usually spelled.",
+      "standards": [
+        "RF.K.3b"
+      ],
+      "prerequisites": [
+        "R.K.RF3.sound-g3"
+      ],
+      "design_choice": false,
+      "family": "letter-sounds"
+    },
+    {
+      "id": "R.K.RF3.minimal-pairs",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 4,
+      "name": "Tell similar words apart",
+      "description": "Use the different letter to tell cat from cap.",
+      "standards": [
+        "RF.K.3d"
+      ],
+      "prerequisites": [
+        "R.K.RF3.read-cvc-a"
+      ],
+      "design_choice": false,
+      "family": "decoding"
+    },
+    {
+      "id": "R.K.RF3.consonant-sounds",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 5,
+      "name": "Main sound of every consonant",
+      "description": "Give the main sound for each consonant, in any order.",
+      "standards": [
+        "RF.K.3a"
+      ],
+      "prerequisites": [
+        "R.K.RF3.sound-g4"
+      ],
+      "design_choice": false,
+      "family": "letter-sounds"
+    },
+    {
+      "id": "R.K.RF3.long-vowels",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 5,
+      "name": "Long vowel sounds",
+      "description": "Know the long sound of a, e, i, o and u and common spellings for them.",
+      "standards": [
+        "RF.K.3b"
+      ],
+      "prerequisites": [
+        "R.K.RF3.short-vowels"
+      ],
+      "design_choice": false,
+      "family": "letter-sounds"
+    },
+    {
+      "id": "R.K.RF3.cvc-mixed",
+      "subject": "Reading",
+      "domain": "RF3",
+      "level": 5,
+      "name": "Read short words with any short vowel",
+      "description": "Read words like sit, pen and sun.",
+      "standards": [
+        "RF.K.3"
+      ],
+      "prerequisites": [
+        "R.K.RF3.read-cvc-a",
+        "R.K.RF3.short-vowels"
+      ],
+      "design_choice": true,
+      "family": "decoding"
+    },
+    {
+      "id": "R.K.RF4.read-simple-sentence",
+      "subject": "Reading",
+      "domain": "RF4",
+      "level": 1,
+      "name": "Read a short sentence",
+      "description": "Read a 3 to 4 word sentence made of words you know, like \"I see a cat\".",
+      "standards": [
+        "RF.K.4"
+      ],
+      "prerequisites": [
+        "R.K.RF3.sight-set-1",
+        "R.K.RF3.read-cvc-a",
+        "R.K.RF1.word-spaces"
+      ],
+      "design_choice": true,
+      "family": "emergent-reading",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RF4.emergent-reader-1",
+      "subject": "Reading",
+      "domain": "RF4",
+      "level": 2,
+      "name": "Read a very short pattern book",
+      "description": "Read a picture book with one repeating line per page.",
+      "standards": [
+        "RF.K.4"
+      ],
+      "prerequisites": [
+        "R.K.RF4.read-simple-sentence"
+      ],
+      "design_choice": false,
+      "family": "emergent-reading",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RF4.emergent-reader-2",
+      "subject": "Reading",
+      "domain": "RF4",
+      "level": 3,
+      "name": "Read a short book of words you know",
+      "description": "Read a short book made of sounding-out words and common words.",
+      "standards": [
+        "RF.K.4"
+      ],
+      "prerequisites": [
+        "R.K.RF4.emergent-reader-1",
+        "R.K.RF3.cvc-mixed",
+        "R.K.RF3.sight-set-2"
+      ],
+      "design_choice": false,
+      "family": "emergent-reading",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RF4.reread-and-answer",
+      "subject": "Reading",
+      "domain": "RF4",
+      "level": 3,
+      "name": "Reread and say what happened",
+      "description": "Reread a short page to understand it and answer a question.",
+      "standards": [
+        "RF.K.4"
+      ],
+      "prerequisites": [
+        "R.K.RF4.emergent-reader-1",
+        "R.K.RL.answer-details"
+      ],
+      "design_choice": false,
+      "family": "emergent-reading",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RL.answer-details",
+      "subject": "Reading",
+      "domain": "RL",
+      "level": 1,
+      "name": "Answer questions about a story",
+      "description": "With help, answer who, what and where questions about a story you hear.",
+      "standards": [
+        "RL.K.1"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "literature-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RL.text-types",
+      "subject": "Reading",
+      "domain": "RL",
+      "level": 1,
+      "name": "Storybook or poem?",
+      "description": "Tell common kinds of text apart, such as storybooks and poems.",
+      "standards": [
+        "RL.K.5"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "literature-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RL.author-illustrator-story",
+      "subject": "Reading",
+      "domain": "RL",
+      "level": 1,
+      "name": "Author and illustrator of a story",
+      "description": "Know the author writes the words and the illustrator makes the pictures.",
+      "standards": [
+        "RL.K.6"
+      ],
+      "prerequisites": [
+        "R.K.RI.book-parts"
+      ],
+      "design_choice": false,
+      "family": "literature-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RL.read-along-lit",
+      "subject": "Reading",
+      "domain": "RL",
+      "level": 1,
+      "name": "Join a read-aloud",
+      "description": "Take part in group reading of stories and poems.",
+      "standards": [
+        "RL.K.10"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "literature-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RL.retell-familiar",
+      "subject": "Reading",
+      "domain": "RL",
+      "level": 2,
+      "name": "Retell a familiar story",
+      "description": "Tell a known story again, with key details.",
+      "standards": [
+        "RL.K.2"
+      ],
+      "prerequisites": [
+        "R.K.RL.answer-details"
+      ],
+      "design_choice": false,
+      "family": "literature-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RL.identify-characters",
+      "subject": "Reading",
+      "domain": "RL",
+      "level": 2,
+      "name": "Name the characters",
+      "description": "Say who is in the story.",
+      "standards": [
+        "RL.K.3"
+      ],
+      "prerequisites": [
+        "R.K.RL.answer-details"
+      ],
+      "design_choice": false,
+      "family": "literature-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RL.unknown-words-story",
+      "subject": "Reading",
+      "domain": "RL",
+      "level": 2,
+      "name": "Ask about unknown words in a story",
+      "description": "Notice a new word and ask or answer what it means.",
+      "standards": [
+        "RL.K.4"
+      ],
+      "prerequisites": [
+        "R.K.RL.answer-details"
+      ],
+      "design_choice": false,
+      "family": "literature-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RL.illustrations-story",
+      "subject": "Reading",
+      "domain": "RL",
+      "level": 2,
+      "name": "Pictures and the story",
+      "description": "Say what part of the story a picture shows.",
+      "standards": [
+        "RL.K.7"
+      ],
+      "prerequisites": [
+        "R.K.RL.answer-details"
+      ],
+      "design_choice": false,
+      "family": "literature-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RL.identify-setting",
+      "subject": "Reading",
+      "domain": "RL",
+      "level": 3,
+      "name": "Name the setting",
+      "description": "Say where the story happens.",
+      "standards": [
+        "RL.K.3"
+      ],
+      "prerequisites": [
+        "R.K.RL.identify-characters"
+      ],
+      "design_choice": false,
+      "family": "literature-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RL.identify-events",
+      "subject": "Reading",
+      "domain": "RL",
+      "level": 3,
+      "name": "Name the big events",
+      "description": "Say the main things that happen in the story.",
+      "standards": [
+        "RL.K.3"
+      ],
+      "prerequisites": [
+        "R.K.RL.retell-familiar"
+      ],
+      "design_choice": false,
+      "family": "literature-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RL.compare-characters",
+      "subject": "Reading",
+      "domain": "RL",
+      "level": 3,
+      "name": "Compare characters in familiar stories",
+      "description": "Say how the adventures of characters in two stories are alike or different.",
+      "standards": [
+        "RL.K.9"
+      ],
+      "prerequisites": [
+        "R.K.RL.identify-characters",
+        "R.K.RL.retell-familiar"
+      ],
+      "design_choice": false,
+      "family": "literature-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RI.book-parts",
+      "subject": "Reading",
+      "domain": "RI",
+      "level": 1,
+      "name": "Front cover, back cover, title page",
+      "description": "Find the parts of a book.",
+      "standards": [
+        "RI.K.5"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "informational-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RI.answer-details-info",
+      "subject": "Reading",
+      "domain": "RI",
+      "level": 1,
+      "name": "Answer questions about an information book",
+      "description": "With help, answer questions about key details in a book that teaches.",
+      "standards": [
+        "RI.K.1"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "informational-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RI.read-along-info",
+      "subject": "Reading",
+      "domain": "RI",
+      "level": 1,
+      "name": "Join a read-aloud of an information book",
+      "description": "Take part in group reading of books that teach.",
+      "standards": [
+        "RI.K.10"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "informational-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RI.author-illustrator-info",
+      "subject": "Reading",
+      "domain": "RI",
+      "level": 2,
+      "name": "Author and illustrator of an information book",
+      "description": "Know what the author and the illustrator each do in a book that teaches.",
+      "standards": [
+        "RI.K.6"
+      ],
+      "prerequisites": [
+        "R.K.RI.book-parts"
+      ],
+      "design_choice": false,
+      "family": "informational-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RI.main-topic",
+      "subject": "Reading",
+      "domain": "RI",
+      "level": 2,
+      "name": "Main topic",
+      "description": "Say what a book is mostly about.",
+      "standards": [
+        "RI.K.2"
+      ],
+      "prerequisites": [
+        "R.K.RI.answer-details-info"
+      ],
+      "design_choice": false,
+      "family": "informational-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RI.connect-ideas",
+      "subject": "Reading",
+      "domain": "RI",
+      "level": 2,
+      "name": "Connect two ideas",
+      "description": "Say how two people, events or facts in a text are connected.",
+      "standards": [
+        "RI.K.3"
+      ],
+      "prerequisites": [
+        "R.K.RI.answer-details-info"
+      ],
+      "design_choice": false,
+      "family": "informational-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RI.unknown-words-info",
+      "subject": "Reading",
+      "domain": "RI",
+      "level": 2,
+      "name": "Ask about unknown words in a book",
+      "description": "Notice a new word and ask or answer what it means.",
+      "standards": [
+        "RI.K.4"
+      ],
+      "prerequisites": [
+        "R.K.RI.answer-details-info"
+      ],
+      "design_choice": false,
+      "family": "informational-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RI.picture-text-info",
+      "subject": "Reading",
+      "domain": "RI",
+      "level": 2,
+      "name": "Pictures and the words",
+      "description": "Say what a picture shows about the words next to it.",
+      "standards": [
+        "RI.K.7"
+      ],
+      "prerequisites": [
+        "R.K.RI.answer-details-info"
+      ],
+      "design_choice": false,
+      "family": "informational-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RI.retell-details-info",
+      "subject": "Reading",
+      "domain": "RI",
+      "level": 3,
+      "name": "Retell key details",
+      "description": "Tell back a few important facts from the book.",
+      "standards": [
+        "RI.K.2"
+      ],
+      "prerequisites": [
+        "R.K.RI.main-topic"
+      ],
+      "design_choice": false,
+      "family": "informational-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RI.compare-two-texts",
+      "subject": "Reading",
+      "domain": "RI",
+      "level": 3,
+      "name": "Compare two books on one topic",
+      "description": "Say what is the same and different in two books on the same topic.",
+      "standards": [
+        "RI.K.9"
+      ],
+      "prerequisites": [
+        "R.K.RI.main-topic"
+      ],
+      "design_choice": false,
+      "family": "informational-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.RI.author-reasons",
+      "subject": "Reading",
+      "domain": "RI",
+      "level": 4,
+      "name": "Reasons the author gives",
+      "description": "With help, name the reasons an author gives for a point.",
+      "standards": [
+        "RI.K.8"
+      ],
+      "prerequisites": [
+        "R.K.RI.retell-details-info"
+      ],
+      "design_choice": false,
+      "family": "informational-comprehension",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.L.multiple-meaning",
+      "subject": "Reading",
+      "domain": "L",
+      "level": 1,
+      "name": "Words with more than one meaning",
+      "description": "Learn a new meaning for a word you know, like duck the bird and duck the action.",
+      "standards": [
+        "L.K.4",
+        "L.K.4a"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "vocabulary"
+    },
+    {
+      "id": "R.K.L.affix-clues",
+      "subject": "Reading",
+      "domain": "L",
+      "level": 1,
+      "name": "Word parts as clues",
+      "description": "Use endings and beginnings like -s, -ed, un-, re- and -less to guess what a word means.",
+      "standards": [
+        "L.K.4b"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "vocabulary",
+      "shows_print": true
+    },
+    {
+      "id": "R.K.L.sort-concepts",
+      "subject": "Reading",
+      "domain": "L",
+      "level": 1,
+      "name": "Sort things into categories",
+      "description": "Group things such as foods or shapes to learn what the category means.",
+      "standards": [
+        "L.K.5a"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "vocabulary"
+    },
+    {
+      "id": "R.K.L.opposites",
+      "subject": "Reading",
+      "domain": "L",
+      "level": 1,
+      "name": "Opposites",
+      "description": "Link common verbs and adjectives to their opposites.",
+      "standards": [
+        "L.K.5b"
+      ],
+      "prerequisites": [],
+      "design_choice": false,
+      "family": "vocabulary"
+    },
+    {
+      "id": "R.K.L.real-life-connections",
+      "subject": "Reading",
+      "domain": "L",
+      "level": 2,
+      "name": "Words in real life",
+      "description": "Connect a word to places and things you know.",
+      "standards": [
+        "L.K.5c"
+      ],
+      "prerequisites": [
+        "R.K.L.sort-concepts"
+      ],
+      "design_choice": false,
+      "family": "vocabulary"
+    },
+    {
+      "id": "R.K.L.verb-shades",
+      "subject": "Reading",
+      "domain": "L",
+      "level": 2,
+      "name": "Shades of meaning in verbs",
+      "description": "Tell apart verbs like walk, march and tiptoe by acting them out.",
+      "standards": [
+        "L.K.5d"
+      ],
+      "prerequisites": [
+        "R.K.L.opposites"
+      ],
+      "design_choice": false,
+      "family": "vocabulary"
+    },
+    {
+      "id": "R.K.L.use-new-words",
+      "subject": "Reading",
+      "domain": "L",
+      "level": 3,
+      "name": "Use new words",
+      "description": "Use words you pick up from talking, reading and being read to.",
+      "standards": [
+        "L.K.6"
+      ],
+      "prerequisites": [
+        "R.K.L.real-life-connections",
+        "R.K.L.multiple-meaning"
+      ],
+      "design_choice": false,
+      "family": "vocabulary"
+    },
+    {
+      "id": "M.K.NS.flash-5",
+      "subject": "Math",
+      "domain": "NS",
+      "level": 3,
+      "name": "Quick look to 5",
+      "description": "See 1 to 5 dots for a moment, then say how many.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [
+        "M.K.CC.subitize-5"
+      ],
+      "design_choice": true,
+      "family": "number-sense"
+    },
+    {
+      "id": "M.K.NS.bonds-5",
+      "subject": "Math",
+      "domain": "NS",
+      "level": 3,
+      "name": "Number bonds to 5",
+      "description": "Find the missing part that makes 5.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [
+        "M.K.CC.subitize-5"
+      ],
+      "design_choice": true,
+      "family": "number-sense"
+    },
+    {
+      "id": "M.K.NS.doubles",
+      "subject": "Math",
+      "domain": "NS",
+      "level": 3,
+      "name": "Doubles to 5+5",
+      "description": "Know doubles from 1+1 to 5+5.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [
+        "M.K.CC.subitize-5"
+      ],
+      "design_choice": true,
+      "family": "number-sense"
+    },
+    {
+      "id": "M.K.NS.flash-10",
+      "subject": "Math",
+      "domain": "NS",
+      "level": 3,
+      "name": "Quick look on a ten frame",
+      "description": "See a ten frame for a moment, then say how many.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [
+        "M.K.CC.subitize-5"
+      ],
+      "design_choice": true,
+      "family": "number-sense"
+    },
+    {
+      "id": "M.K.NS.bonds-10",
+      "subject": "Math",
+      "domain": "NS",
+      "level": 3,
+      "name": "Number bonds to 10",
+      "description": "Find the missing part that makes 10.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [
+        "M.K.CC.subitize-5"
+      ],
+      "design_choice": true,
+      "family": "number-sense"
+    },
+    {
+      "id": "M.K.NS.closer-10",
+      "subject": "Math",
+      "domain": "NS",
+      "level": 3,
+      "name": "Closer to 10",
+      "description": "Choose which number is closer to 10.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [
+        "M.K.CC.subitize-5"
+      ],
+      "design_choice": true,
+      "family": "number-sense"
+    },
+    {
+      "id": "M.K.NS.one-more",
+      "subject": "Math",
+      "domain": "NS",
+      "level": 3,
+      "name": "One more, fast",
+      "description": "Say the number that is one more.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [
+        "M.K.CC.subitize-5"
+      ],
+      "design_choice": true,
+      "family": "number-sense"
+    },
+    {
+      "id": "M.K.NS.one-less",
+      "subject": "Math",
+      "domain": "NS",
+      "level": 3,
+      "name": "One less, fast",
+      "description": "Say the number that is one less.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [
+        "M.K.CC.subitize-5"
+      ],
+      "design_choice": true,
+      "family": "number-sense"
+    },
+    {
+      "id": "L.K.PAT.ab",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "AB patterns",
+      "description": "Copy and extend an AB pattern.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.PAT.abb",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "ABB patterns",
+      "description": "Extend an ABB pattern.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.PAT.abc",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "ABC patterns",
+      "description": "Extend an ABC pattern.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.PAT.growing",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Growing patterns",
+      "description": "See a pattern that grows by one.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.PAT.missing",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Missing pattern piece",
+      "description": "Find the missing piece in a pattern.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.SRT.rule",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Which rule?",
+      "description": "Say the rule that sorted a group.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.SRT.odd",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Odd one out",
+      "description": "Find the picture that does not belong.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.SRT.same",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Same or different",
+      "description": "Tell if two pictures match.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.ORD.height",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Taller or shorter",
+      "description": "Compare height.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.ORD.first",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "First, next, last",
+      "description": "Tell what happens first.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.SPA.fit",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Which shape fits",
+      "description": "Pick the shape that fits the hole.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.SPA.turn",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Turned shapes",
+      "description": "A turned shape can still be the same.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.SPA.shadow",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Shadow match",
+      "description": "Match a shape to its shadow.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.SPA.grid2",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Finish a 2 by 2 grid",
+      "description": "Pick the piece that completes a small grid.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.SPA.grid3",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Finish a 3 by 3 grid",
+      "description": "Pick the piece that completes a larger grid.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.SPA.arrows",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "Follow the arrows",
+      "description": "Follow arrows and say where you finish.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    },
+    {
+      "id": "L.K.ORD.ifthen",
+      "subject": "Logic",
+      "domain": "LP",
+      "level": 3,
+      "name": "If, then",
+      "description": "Use a simple if-then rule.",
+      "standards": [
+        "design"
+      ],
+      "prerequisites": [],
+      "design_choice": true,
+      "family": "logic-puzzles"
+    }
+  ]
+}

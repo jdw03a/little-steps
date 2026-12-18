@@ -1,0 +1,232 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.rhymes",
+  "title": "Words that rhyme",
+  "grade": "K",
+  "subject": "Reading",
+  "summary": "Rhymes end with the same sound, like cat and hat.",
+  "covers": [
+    "skill:R.K.RF2.rhyme-recognize",
+    "skill:R.K.RF2.rhyme-produce"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "Rhymes end the same way.",
+      "narration": {
+        "text": "Words rhyme when the ending sound matches. Cat and hat both end with at.",
+        "clip_id": "aud.concept.rhymes.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "pairs",
+          "left": [
+            "cat"
+          ],
+          "right": [
+            "hat"
+          ],
+          "links": 0
+        }
+      ]
+    },
+    {
+      "id": "yes",
+      "duration_ms": 16000,
+      "caption": "Cat and hat rhyme.",
+      "narration": {
+        "text": "Listen. Cat. Hat. They both end with at. They rhyme.",
+        "clip_id": "aud.concept.rhymes.yes"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "pairs",
+          "left": [
+            "cat"
+          ],
+          "right": [
+            "hat"
+          ],
+          "links": 1
+        }
+      ]
+    },
+    {
+      "id": "no",
+      "duration_ms": 18000,
+      "caption": "Cat and dog do not rhyme.",
+      "narration": {
+        "text": "Cat and dog do not end the same way. They do not rhyme.",
+        "clip_id": "aud.concept.rhymes.no"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "pairs",
+          "left": [
+            "cat"
+          ],
+          "right": [
+            "dog"
+          ],
+          "links": 0
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "duration_ms": 18000,
+      "caption": "A rhyme for log can be dog.",
+      "narration": {
+        "text": "I can make a rhyme. Log. Dog. They both end with og.",
+        "clip_id": "aud.concept.rhymes.make"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "pairs",
+          "left": [
+            "log"
+          ],
+          "right": [
+            "dog"
+          ],
+          "links": 1
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "duration_ms": 18000,
+      "caption": "Sun and fun rhyme.",
+      "narration": {
+        "text": "Sun and fun both end with un. They rhyme. Sun and cup do not.",
+        "clip_id": "aud.concept.rhymes.more"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "pairs",
+          "left": [
+            "sun",
+            "sun"
+          ],
+          "right": [
+            "fun",
+            "cup"
+          ],
+          "links": 1
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Which rhymes with cat?",
+      "narration": {
+        "text": "Your turn. Which word rhymes with cat?",
+        "clip_id": "aud.concept.rhymes.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "cat"
+          ],
+          "joined": true
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which rhymes with cat?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "hat"
+          },
+          {
+            "id": "1",
+            "label": "dog"
+          },
+          {
+            "id": "2",
+            "label": "sun"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. Cat and hat both end with at.",
+        "gently": "Cat and hat rhyme. They both end with at."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Do sit and mit rhyme?",
+      "narration": {
+        "text": "Sit and mit. Do they rhyme?",
+        "clip_id": "aud.concept.rhymes.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "pairs",
+          "left": [
+            "sit"
+          ],
+          "right": [
+            "mit"
+          ],
+          "links": 0
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Do sit and mit rhyme?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "yes"
+          },
+          {
+            "id": "1",
+            "label": "no"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. Sit and mit both end with it.",
+        "gently": "Sit and mit rhyme. They both end with it."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Listen for the ending.",
+      "narration": {
+        "text": "Rhyme means the ending matches. Say the two words and listen.",
+        "clip_id": "aud.concept.rhymes.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Same ending",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "_note": "Units follow Common Core domains. Passing a unit test unlocks the next unit. Parent settings can change the test time, pass mark, and retry wait.",
+  "schema_version": 1,
+  "test": {
+    "minutes": 5,
+    "pass_threshold": 0.8,
+    "retry_days": 1,
+    "questions_per_module_up_to_5": 3,
+    "questions_per_module_over_5": 2
+  },
+  "units": [
+    {
+      "id": "math-1",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Counting 1",
+      "domain": "CC",
+      "order": 0,
+      "modules": [
+        "M.K.CC.count-10::count-sequence/next-number",
+        "M.K.CC.count-10::count-sequence/missing-number",
+        "M.K.CC.count-10::count-sequence/order-cards",
+        "M.K.CC.count-10::count-sequence/count-along",
+        "M.K.CC.count-10::typed/count-next-picture",
+        "M.K.CC.count-10::typed/count-next-equation"
+      ]
+    },
+    {
+      "id": "math-2",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Counting 2",
+      "domain": "CC",
+      "order": 1,
+      "modules": [
+        "M.K.CC.count-20::count-sequence/next-number",
+        "M.K.CC.count-20::count-sequence/missing-number",
+        "M.K.CC.count-20::count-sequence/order-cards",
+        "M.K.CC.count-20::count-sequence/count-along",
+        "M.K.CC.count-20::typed/count-next-picture",
+        "M.K.CC.count-20::typed/count-next-equation"
+      ]
+    },
+    {
+      "id": "math-3",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Counting 3",
+      "domain": "CC",
+      "order": 2,
+      "modules": [
+        "M.K.CC.count-on-10::count-sequence/next-number",
+        "M.K.CC.count-on-10::count-sequence/missing-number",
+        "M.K.CC.count-on-10::count-sequence/order-cards",
+        "M.K.CC.count-on-10::typed/count-next-picture",
+        "M.K.CC.count-on-10::typed/count-next-equation",
+        "M.K.CC.one-to-one-5::object-counting/tap-each"
+      ]
+    },
+    {
+      "id": "math-4",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Counting 4",
+      "domain": "CC",
+      "order": 3,
+      "modules": [
+        "M.K.CC.numeral-id-10::numeral-skills/find",
+        "M.K.CC.count-100-ones::count-sequence/next-number",
+        "M.K.CC.count-100-ones::count-sequence/missing-number",
+        "M.K.CC.count-100-ones::count-sequence/order-cards",
+        "M.K.CC.count-100-tens::count-sequence/next-number",
+        "M.K.CC.count-100-tens::count-sequence/missing-number"
+      ]
+    },
+    {
+      "id": "math-5",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Counting 5",
+      "domain": "CC",
+      "order": 4,
+      "modules": [
+        "M.K.CC.count-100-tens::count-sequence/order-cards",
+        "M.K.CC.count-100-tens::count-sequence/count-along",
+        "M.K.CC.count-on-20::count-sequence/next-number",
+        "M.K.CC.count-on-20::count-sequence/missing-number",
+        "M.K.CC.count-on-20::count-sequence/order-cards",
+        "M.K.CC.count-on-20::typed/count-next-picture"
+      ]
+    },
+    {
+      "id": "math-6",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Counting 6",
+      "domain": "CC",
+      "order": 5,
+      "modules": [
+        "M.K.CC.count-on-20::typed/count-next-equation",
+        "M.K.CC.subitize-5::object-counting/subitize",
+        "M.K.CC.subitize-5::typed/count-picture",
+        "M.K.CC.how-many-10::object-counting/how-many",
+        "M.K.CC.how-many-10::typed/count-picture",
+        "M.K.CC.numeral-id-20::numeral-skills/find"
+      ]
+    },
+    {
+      "id": "math-7",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Counting 7",
+      "domain": "CC",
+      "order": 6,
+      "modules": [
+        "M.K.CC.write-10::numeral-writing/trace",
+        "M.K.CC.compare-groups-match::compare-groups/match",
+        "M.K.CC.count-on-100::count-sequence/next-number",
+        "M.K.CC.count-on-100::count-sequence/missing-number",
+        "M.K.CC.count-on-100::count-sequence/order-cards",
+        "M.K.CC.arrangement-same::object-counting/same"
+      ]
+    },
+    {
+      "id": "math-8",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Counting 8",
+      "domain": "CC",
+      "order": 7,
+      "modules": [
+        "M.K.CC.how-many-20-line::object-counting/how-many",
+        "M.K.CC.how-many-20-line::typed/count-picture",
+        "M.K.CC.one-more::object-counting/one-more",
+        "M.K.CC.one-more::typed/one-more-picture",
+        "M.K.CC.one-more::typed/one-more-equation",
+        "M.K.CC.count-out-10::object-counting/count-out"
+      ]
+    },
+    {
+      "id": "math-9",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Counting 9",
+      "domain": "CC",
+      "order": 8,
+      "modules": [
+        "M.K.CC.match-qty-10::numeral-skills/to-group",
+        "M.K.CC.write-20::numeral-writing/trace",
+        "M.K.CC.compare-groups-count::compare-groups/which-more",
+        "M.K.CC.count-out-20::object-counting/count-out",
+        "M.K.CC.zero::numeral-skills/zero",
+        "M.K.CC.match-qty-20::numeral-skills/to-group"
+      ]
+    },
+    {
+      "id": "math-10",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Counting 10",
+      "domain": "CC",
+      "order": 9,
+      "modules": [
+        "M.K.CC.compare-numerals-10::numeral-skills/compare",
+        "M.K.OA.join-act-out::add-subtract/join",
+        "M.K.OA.join-act-out::typed/add-picture",
+        "M.K.OA.join-act-out::typed/add-equation",
+        "M.K.OA.separate-act-out::add-subtract/take",
+        "M.K.OA.separate-act-out::typed/sub-picture"
+      ]
+    },
+    {
+      "id": "math-11",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Adding and taking away 1",
+      "domain": "OA",
+      "order": 10,
+      "modules": [
+        "M.K.OA.separate-act-out::typed/sub-equation",
+        "M.K.OA.add-5-objects::add-subtract/join",
+        "M.K.OA.add-5-objects::typed/add-picture",
+        "M.K.OA.add-5-objects::typed/add-equation",
+        "M.K.OA.subtract-5-objects::add-subtract/take",
+        "M.K.OA.subtract-5-objects::typed/sub-picture"
+      ]
+    },
+    {
+      "id": "math-12",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Adding and taking away 2",
+      "domain": "OA",
+      "order": 11,
+      "modules": [
+        "M.K.OA.subtract-5-objects::typed/sub-equation",
+        "M.K.OA.equation-symbols::equation-symbols/pick",
+        "M.K.OA.word-add-5::add-subtract/join",
+        "M.K.OA.word-add-5::typed/add-picture",
+        "M.K.OA.word-add-5::typed/add-equation",
+        "M.K.OA.word-sub-5::add-subtract/take"
+      ]
+    },
+    {
+      "id": "math-13",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Adding and taking away 3",
+      "domain": "OA",
+      "order": 12,
+      "modules": [
+        "M.K.OA.word-sub-5::typed/sub-picture",
+        "M.K.OA.word-sub-5::typed/sub-equation",
+        "M.K.OA.decompose-5::decompose/split",
+        "M.K.OA.decompose-5::decompose/missing",
+        "M.K.OA.decompose-5::typed/missing-picture",
+        "M.K.OA.decompose-5::typed/missing-equation"
+      ]
+    },
+    {
+      "id": "math-14",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Adding and taking away 4",
+      "domain": "OA",
+      "order": 13,
+      "modules": [
+        "M.K.OA.fluent-add-5::number-facts/fact",
+        "M.K.OA.fluent-add-5::typed/add-picture",
+        "M.K.OA.fluent-add-5::typed/add-equation",
+        "M.K.OA.fluent-sub-5::number-facts/fact",
+        "M.K.OA.fluent-sub-5::typed/sub-picture",
+        "M.K.OA.fluent-sub-5::typed/sub-equation"
+      ]
+    },
+    {
+      "id": "math-15",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Adding and taking away 5",
+      "domain": "OA",
+      "order": 14,
+      "modules": [
+        "M.K.OA.decompose-10::decompose/split",
+        "M.K.OA.decompose-10::decompose/missing",
+        "M.K.OA.decompose-10::typed/missing-picture",
+        "M.K.OA.decompose-10::typed/missing-equation",
+        "M.K.OA.add-10::add-subtract/join",
+        "M.K.OA.add-10::typed/add-picture"
+      ]
+    },
+    {
+      "id": "math-16",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Adding and taking away 6",
+      "domain": "OA",
+      "order": 15,
+      "modules": [
+        "M.K.OA.add-10::typed/add-equation",
+        "M.K.OA.subtract-10::add-subtract/take",
+        "M.K.OA.subtract-10::typed/sub-picture",
+        "M.K.OA.subtract-10::typed/sub-equation",
+        "M.K.OA.make-10::decompose/make-10",
+        "M.K.OA.make-10::typed/make10-picture"
+      ]
+    },
+    {
+      "id": "math-17",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Adding and taking away 7",
+      "domain": "OA",
+      "order": 16,
+      "modules": [
+        "M.K.OA.make-10::typed/make10-equation",
+        "M.K.OA.word-10::add-subtract/join",
+        "M.K.OA.word-10::add-subtract/take",
+        "M.K.OA.word-10::typed/add-picture",
+        "M.K.OA.word-10::typed/add-equation",
+        "M.K.OA.word-10::typed/sub-picture"
+      ]
+    },
+    {
+      "id": "math-18",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Adding and taking away 8",
+      "domain": "OA",
+      "order": 17,
+      "modules": [
+        "M.K.OA.word-10::typed/sub-equation",
+        "M.K.NBT.ten-frame::teens/build-ten",
+        "M.K.NBT.teens-build::teens/build",
+        "M.K.NBT.teens-build::typed/teen-picture",
+        "M.K.NBT.teens-build::typed/teen-equation",
+        "M.K.NBT.teens-numeral::teens/numeral"
+      ]
+    },
+    {
+      "id": "math-19",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Teen numbers",
+      "domain": "NBT",
+      "order": 18,
+      "modules": [
+        "M.K.NBT.teens-numeral::typed/teen-picture",
+        "M.K.NBT.teens-numeral::typed/teen-equation",
+        "M.K.NBT.teens-equation::teens/equation",
+        "M.K.NBT.teens-equation::typed/teen-picture",
+        "M.K.NBT.teens-equation::typed/teen-equation",
+        "M.K.MD.attribute-names::measure/attribute"
+      ]
+    },
+    {
+      "id": "math-20",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Measuring and data 1",
+      "domain": "MD",
+      "order": 19,
+      "modules": [
+        "M.K.MD.sort-categories::sort/by-shape",
+        "M.K.MD.attribute-several::measure/several",
+        "M.K.MD.compare-length::measure/length",
+        "M.K.MD.compare-weight::measure/weight",
+        "M.K.MD.count-categories::sort/count",
+        "M.K.MD.describe-difference::measure/differ"
+      ]
+    },
+    {
+      "id": "math-21",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Measuring and data 2",
+      "domain": "MD",
+      "order": 20,
+      "modules": [
+        "M.K.MD.order-by-count::sort/order",
+        "M.K.G.position-words::position/tap",
+        "M.K.G.name-2d-basic::shapes/find",
+        "M.K.G.name-2d-basic::shapes/all",
+        "M.K.G.name-2d-more::shapes/find",
+        "M.K.G.shapes-any-orientation::shapes/find"
+      ]
+    },
+    {
+      "id": "math-22",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Shapes and places 1",
+      "domain": "G",
+      "order": 21,
+      "modules": [
+        "M.K.G.shapes-any-orientation::shapes/all",
+        "M.K.G.name-3d-basic::shapes/find",
+        "M.K.G.name-3d-more::shapes/find",
+        "M.K.G.flat-or-solid::shapes/flat-solid",
+        "M.K.G.sides-corners::shape-properties/sides",
+        "M.K.G.shapes-in-world::shapes/world"
+      ]
+    },
+    {
+      "id": "math-23",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Shapes and places 2",
+      "domain": "G",
+      "order": 22,
+      "modules": [
+        "M.K.G.compare-shapes::shape-properties/compare",
+        "M.K.G.build-shapes::shape-properties/build",
+        "M.K.G.draw-shapes::shape-properties/draw",
+        "M.K.G.compose-shapes::shape-properties/compose"
+      ]
+    },
+    {
+      "id": "reading-1",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Letter names",
+      "domain": "RF1",
+      "order": 0,
+      "modules": [
+        "R.K.RF1.letter-names-1::letters/find",
+        "R.K.RF1.letter-names-2::letters/find",
+        "R.K.RF1.letter-names-3::letters/find",
+        "R.K.RF1.letter-names-4::letters/find",
+        "R.K.RF1.letters-all::letters/find",
+        "R.K.RF1.letters-all::letters/match-case"
+      ]
+    },
+    {
+      "id": "reading-2",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Letter sounds 1",
+      "domain": "RF3",
+      "order": 1,
+      "modules": [
+        "R.K.RF3.sound-g1::sounds/letter",
+        "R.K.RF3.sound-g1::sounds/picture",
+        "R.K.RF3.sound-g2::sounds/letter",
+        "R.K.RF3.sound-g2::sounds/picture",
+        "R.K.RF3.sound-g3::sounds/letter",
+        "R.K.RF3.sound-g3::sounds/picture"
+      ]
+    },
+    {
+      "id": "reading-3",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Letter sounds 2",
+      "domain": "RF3",
+      "order": 2,
+      "modules": [
+        "R.K.RF3.sound-g4::sounds/letter",
+        "R.K.RF3.short-vowels::sounds/letter",
+        "R.K.RF3.short-vowels::sounds/picture",
+        "R.K.RF3.consonant-sounds::sounds/letter",
+        "R.K.RF3.long-vowels::sounds/letter"
+      ]
+    },
+    {
+      "id": "reading-4",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Rhymes and beats",
+      "domain": "RF2",
+      "order": 3,
+      "modules": [
+        "R.K.RF2.rhyme-recognize::phon/rhyme-yn",
+        "R.K.RF2.rhyme-produce::phon/rhyme-pick",
+        "R.K.RF2.syllable-count::phon/spoken",
+        "R.K.RF2.syllable-blend-segment::phon/spoken",
+        "R.K.RF2.onset-rime-blend::phon/spoken",
+        "R.K.RF2.onset-rime-segment::phon/spoken"
+      ]
+    },
+    {
+      "id": "reading-5",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Sounds in words",
+      "domain": "RF2",
+      "order": 4,
+      "modules": [
+        "R.K.RF2.initial-sound::phon/spoken",
+        "R.K.RF2.final-sound::phon/spoken",
+        "R.K.RF2.medial-vowel::phon/spoken",
+        "R.K.RF2.phoneme-blend::phon/spoken",
+        "R.K.RF2.phoneme-segment::phon/spoken",
+        "R.K.RF2.sound-add-substitute::phon/spoken"
+      ]
+    },
+    {
+      "id": "reading-6",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Blend words",
+      "domain": "RF3",
+      "order": 5,
+      "modules": [
+        "R.K.RF3.blend-vc::decoding/which-word",
+        "R.K.RF3.read-cvc-a::decoding/which-word",
+        "R.K.RF3.read-cvc-a::decoding/build",
+        "R.K.RF3.cvc-mixed::decoding/which-word",
+        "R.K.RF3.cvc-mixed::decoding/build",
+        "R.K.RF3.minimal-pairs::decoding/which-word"
+      ]
+    },
+    {
+      "id": "reading-7",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Sight words",
+      "domain": "RF3",
+      "order": 6,
+      "modules": [
+        "R.K.RF3.minimal-pairs::decoding/build",
+        "R.K.RF3.sight-set-1::sight/set-1",
+        "R.K.RF3.sight-set-2::sight/set-2",
+        "R.K.RF3.sight-set-3::sight/set-3"
+      ]
+    },
+    {
+      "id": "reading-8",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Sentences",
+      "domain": "RF4",
+      "order": 7,
+      "modules": [
+        "R.K.RF1.print-direction::print/first-word",
+        "R.K.RF1.word-spaces::print/count-words",
+        "R.K.RF1.speech-to-print::print/follow",
+        "R.K.RF4.read-simple-sentence::emergent/sentence",
+        "R.K.RF4.emergent-reader-1::emergent/sentence",
+        "R.K.RF4.emergent-reader-2::emergent/sentence"
+      ]
+    },
+    {
+      "id": "reading-9",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Stories 1",
+      "domain": "RL",
+      "order": 8,
+      "modules": [
+        "R.K.RF4.reread-and-answer::comprehension/question",
+        "R.K.RL.answer-details::comprehension/question",
+        "R.K.RL.text-types::comprehension/question",
+        "R.K.RL.author-illustrator-story::comprehension/question",
+        "R.K.RL.read-along-lit::comprehension/question",
+        "R.K.RL.retell-familiar::comprehension/question"
+      ]
+    },
+    {
+      "id": "reading-10",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Stories 2",
+      "domain": "RL",
+      "order": 9,
+      "modules": [
+        "R.K.RL.identify-characters::comprehension/question",
+        "R.K.RL.unknown-words-story::comprehension/question",
+        "R.K.RL.illustrations-story::comprehension/question",
+        "R.K.RL.identify-setting::comprehension/question",
+        "R.K.RL.identify-events::comprehension/question",
+        "R.K.RL.compare-characters::comprehension/question"
+      ]
+    },
+    {
+      "id": "reading-11",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Information books 1",
+      "domain": "RI",
+      "order": 10,
+      "modules": [
+        "R.K.RI.book-parts::info/book-parts",
+        "R.K.RI.answer-details-info::comprehension/question",
+        "R.K.RI.read-along-info::comprehension/question",
+        "R.K.RI.author-illustrator-info::comprehension/question",
+        "R.K.RI.main-topic::comprehension/question",
+        "R.K.RI.connect-ideas::comprehension/question"
+      ]
+    },
+    {
+      "id": "reading-12",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Information books 2",
+      "domain": "RI",
+      "order": 11,
+      "modules": [
+        "R.K.RI.unknown-words-info::comprehension/question",
+        "R.K.RI.picture-text-info::comprehension/question",
+        "R.K.RI.retell-details-info::comprehension/question",
+        "R.K.RI.compare-two-texts::comprehension/question",
+        "R.K.RI.author-reasons::comprehension/question",
+        "R.K.L.multiple-meaning::comprehension/question"
+      ]
+    },
+    {
+      "id": "reading-13",
+      "subject": "Reading",
+      "grade": "K",
+      "name": "Word meanings",
+      "domain": "L",
+      "order": 12,
+      "modules": [
+        "R.K.L.affix-clues::comprehension/question",
+        "R.K.L.sort-concepts::vocab/sort",
+        "R.K.L.opposites::vocab/opposites",
+        "R.K.L.real-life-connections::comprehension/question",
+        "R.K.L.verb-shades::comprehension/question",
+        "R.K.L.use-new-words::comprehension/question"
+      ]
+    },
+    {
+      "id": "math-24",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Number sense 1",
+      "domain": "NS",
+      "order": 23,
+      "modules": [
+        "M.K.NS.flash-5::number-sense/flash-5-tap",
+        "M.K.NS.flash-5::number-sense/flash-5-type",
+        "M.K.NS.bonds-5::number-sense/bonds-5-tap",
+        "M.K.NS.bonds-5::number-sense/bonds-5-type",
+        "M.K.NS.doubles::number-sense/doubles-tap",
+        "M.K.NS.doubles::number-sense/doubles-type"
+      ]
+    },
+    {
+      "id": "math-25",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Number sense 2",
+      "domain": "NS",
+      "order": 24,
+      "modules": [
+        "M.K.NS.flash-10::number-sense/flash-10-tap",
+        "M.K.NS.flash-10::number-sense/flash-10-type",
+        "M.K.NS.bonds-10::number-sense/bonds-10-tap",
+        "M.K.NS.bonds-10::number-sense/bonds-10-type",
+        "M.K.NS.closer-10::number-sense/closer-10"
+      ]
+    },
+    {
+      "id": "math-26",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Number sense 3",
+      "domain": "NS",
+      "order": 25,
+      "modules": [
+        "M.K.NS.one-more::number-sense/one-more-tap",
+        "M.K.NS.one-more::number-sense/one-more-type",
+        "M.K.NS.one-less::number-sense/one-less-tap",
+        "M.K.NS.one-less::number-sense/one-less-type"
+      ]
+    },
+    {
+      "id": "math-27",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Skip counting by 2s",
+      "domain": "CC",
+      "order": 26,
+      "modules": [
+        "M.K.CC.skip-2::count-sequence/next-number",
+        "M.K.CC.skip-2::count-sequence/missing-number",
+        "M.K.CC.skip-2::typed/count-next-picture",
+        "M.K.CC.skip-2::typed/count-gap-picture",
+        "M.K.CC.skip-2::typed/count-next-equation",
+        "M.K.CC.skip-2::typed/count-gap-equation"
+      ]
+    },
+    {
+      "id": "math-28",
+      "subject": "Math",
+      "grade": "K",
+      "name": "Skip counting by 5s",
+      "domain": "CC",
+      "order": 27,
+      "modules": [
+        "M.K.CC.skip-5::count-sequence/next-number",
+        "M.K.CC.skip-5::count-sequence/missing-number",
+        "M.K.CC.skip-5::typed/count-next-picture",
+        "M.K.CC.skip-5::typed/count-gap-picture",
+        "M.K.CC.skip-5::typed/count-next-equation",
+        "M.K.CC.skip-5::typed/count-gap-equation"
+      ]
+    },
+    {
+      "id": "logic-1",
+      "subject": "Logic",
+      "grade": "K",
+      "name": "Patterns",
+      "domain": "LP",
+      "order": 0,
+      "modules": [
+        "L.K.PAT.ab::logic/pattern-ab",
+        "L.K.PAT.abb::logic/pattern-abb",
+        "L.K.PAT.abc::logic/pattern-abc",
+        "L.K.PAT.growing::logic/pattern-growing",
+        "L.K.PAT.missing::logic/pattern-missing",
+        "L.K.SRT.rule::logic/sort-rule"
+      ]
+    },
+    {
+      "id": "logic-2",
+      "subject": "Logic",
+      "grade": "K",
+      "name": "Sorting and order",
+      "domain": "LP",
+      "order": 1,
+      "modules": [
+        "L.K.SRT.odd::logic/odd-one",
+        "L.K.SRT.same::logic/same-different",
+        "L.K.ORD.height::logic/height",
+        "L.K.ORD.first::logic/order-events",
+        "L.K.SPA.fit::logic/shape-fit"
+      ]
+    },
+    {
+      "id": "logic-3",
+      "subject": "Logic",
+      "grade": "K",
+      "name": "Puzzles",
+      "domain": "LP",
+      "order": 2,
+      "modules": [
+        "L.K.SPA.turn::logic/turn-match",
+        "L.K.SPA.shadow::logic/shadow",
+        "L.K.SPA.grid2::logic/grid-2",
+        "L.K.SPA.grid3::logic/grid-3",
+        "L.K.SPA.arrows::logic/arrows",
+        "L.K.ORD.ifthen::logic/if-then"
+      ]
+    }
+  ]
+}

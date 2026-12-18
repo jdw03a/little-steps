@@ -1,0 +1,88 @@
+{
+  "_note": "Shape of what the app saves on the device only (IndexedDB planned). No account, no personal data beyond a nickname. The PIN is a convenience gate for the dashboard, not strong security: it protects against a child tapping into the dashboard, not against someone with device access.",
+  "schema_version": 1,
+  "profile": {
+    "nickname": "Sam",
+    "created": "2026-12-07",
+    "avatar": "owl"
+  },
+  "parent": {
+    "pin": {
+      "algo": "PBKDF2-SHA256",
+      "iterations": 200000,
+      "salt_b64": "(random)",
+      "hash_b64": "(derived)"
+    },
+    "note": "Plain PIN is never stored."
+  },
+  "settings": {
+    "sound": true,
+    "session_minutes": 10,
+    "content_packs": [
+      "k"
+    ]
+  },
+  "skills": {
+    "M.K.CC.count-10": {
+      "state": "mastered",
+      "window": [
+        1,
+        1,
+        0.5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "distinct_days": 3,
+      "mastered_on": "2026-12-09",
+      "review": {
+        "step": 1,
+        "next_due": "2026-12-16"
+      },
+      "placed": false
+    },
+    "M.K.CC.how-many-10": {
+      "state": "practicing",
+      "window": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "distinct_days": 1,
+      "review": null,
+      "placed": false
+    }
+  },
+  "words": {
+    "the": {
+      "correct": 2,
+      "days": [
+        "2026-12-08",
+        "2026-12-09"
+      ],
+      "state": "learning"
+    }
+  },
+  "attempts_example": [
+    {
+      "item_id": "M.K.CC.how-many-10/how-many#seed=482913",
+      "skill_id": "M.K.CC.how-many-10",
+      "answer_type": "tap-choice",
+      "correct": true,
+      "tries": 1,
+      "hints_used": 0,
+      "response_ms": 4200,
+      "ts": "2026-12-08T16:05:11-05:00",
+      "session_id": "s-20261208-1"
+    }
+  ],
+  "backup": {
+    "export": "Parent dashboard exports one JSON file; import restores it. Needed because local-only data is lost if the browser storage is cleared.",
+    "storage_persistence": "Ask the browser to keep storage (navigator.storage.persist) when installed; not guaranteed."
+  }
+}

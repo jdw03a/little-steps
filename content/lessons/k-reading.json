@@ -1,0 +1,1430 @@
+{
+  "schema_version": 1,
+  "lessons": [
+    {
+      "module_id": "R.K.RF1.print-direction::print/first-word",
+      "title": "Follow print left to right, top to bottom",
+      "lines": [
+        {
+          "text": "Let's learn Follow print left to right, top to bottom. Know where to start reading and which way to go, page by page.",
+          "clip_id": "aud.lesson.R.K.RF1.print-direction.print.first-word.intro"
+        },
+        {
+          "text": "In this game you tap the first word. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF1.print-direction.print.first-word.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF1.letter-names-1::letters/find",
+      "title": "Letter names: s a t i p n",
+      "lines": [
+        {
+          "text": "Let's learn Letter names: s a t i p n. Know upper and lowercase letters in group 1 (the order of groups is a design choice).",
+          "clip_id": "aud.lesson.R.K.RF1.letter-names-1.letters.find.intro"
+        },
+        {
+          "text": "In this game you find the letter. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF1.letter-names-1.letters.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF1.speech-to-print::print/follow",
+      "title": "Spoken words match written words",
+      "lines": [
+        {
+          "text": "Let's learn Spoken words match written words. Know that the words we say are written as particular letters, and point to each word as it is read.",
+          "clip_id": "aud.lesson.R.K.RF1.speech-to-print.print.follow.intro"
+        },
+        {
+          "text": "In this game you tap each word. Touch each one, one time. Then tap Done.",
+          "clip_id": "aud.lesson.R.K.RF1.speech-to-print.print.follow.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Touch each one, one time. Then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF1.word-spaces::print/count-words",
+      "title": "Words have spaces between them",
+      "lines": [
+        {
+          "text": "Let's learn Words have spaces between them. See where one word ends and the next begins.",
+          "clip_id": "aud.lesson.R.K.RF1.word-spaces.print.count-words.intro"
+        },
+        {
+          "text": "In this game you count the words. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF1.word-spaces.print.count-words.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF1.letter-names-2::letters/find",
+      "title": "Letter names: c k e h r m d",
+      "lines": [
+        {
+          "text": "Let's learn Letter names: c k e h r m d. Know upper and lowercase letters in group 2.",
+          "clip_id": "aud.lesson.R.K.RF1.letter-names-2.letters.find.intro"
+        },
+        {
+          "text": "In this game you find the letter. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF1.letter-names-2.letters.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF1.letter-names-3::letters/find",
+      "title": "Letter names: g o u l f b",
+      "lines": [
+        {
+          "text": "Let's learn Letter names: g o u l f b. Know upper and lowercase letters in group 3.",
+          "clip_id": "aud.lesson.R.K.RF1.letter-names-3.letters.find.intro"
+        },
+        {
+          "text": "In this game you find the letter. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF1.letter-names-3.letters.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF1.letter-names-4::letters/find",
+      "title": "Letter names: j z w v y x q",
+      "lines": [
+        {
+          "text": "Let's learn Letter names: j z w v y x q. Know upper and lowercase letters in group 4.",
+          "clip_id": "aud.lesson.R.K.RF1.letter-names-4.letters.find.intro"
+        },
+        {
+          "text": "In this game you find the letter. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF1.letter-names-4.letters.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF1.letters-all::letters/find",
+      "title": "All 26 letters, upper and lowercase: find the letter",
+      "lines": [
+        {
+          "text": "Let's learn All 26 letters, upper and lowercase. Recognize and name every letter in both cases, in any order.",
+          "clip_id": "aud.lesson.R.K.RF1.letters-all.letters.find.intro"
+        },
+        {
+          "text": "In this game you find the letter. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF1.letters-all.letters.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF1.letters-all::letters/match-case",
+      "title": "All 26 letters, upper and lowercase: match big and small letters",
+      "lines": [
+        {
+          "text": "Let's learn All 26 letters, upper and lowercase. Recognize and name every letter in both cases, in any order.",
+          "clip_id": "aud.lesson.R.K.RF1.letters-all.letters.match-case.intro"
+        },
+        {
+          "text": "In this game you match big and small letters. The glowing one is the one to match. Tap its partner and it pops into the box.",
+          "clip_id": "aud.lesson.R.K.RF1.letters-all.letters.match-case.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. The glowing one is the one to match. Tap its partner and it pops into the box.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.rhyme-recognize::phon/rhyme-yn",
+      "title": "Hear rhymes",
+      "lines": [
+        {
+          "text": "Let's learn Hear rhymes. Tell whether two spoken words rhyme.",
+          "clip_id": "aud.lesson.R.K.RF2.rhyme-recognize.phon.rhyme-yn.intro"
+        },
+        {
+          "text": "In this game you do they rhyme. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.rhyme-recognize.phon.rhyme-yn.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.syllable-count::phon/spoken",
+      "title": "Count syllables",
+      "lines": [
+        {
+          "text": "Let's learn Count syllables. Clap and count the parts in a spoken word.",
+          "clip_id": "aud.lesson.R.K.RF2.syllable-count.phon.spoken.intro"
+        },
+        {
+          "text": "In this game you listen to the sounds. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.syllable-count.phon.spoken.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.rhyme-produce::phon/rhyme-pick",
+      "title": "Make a rhyme",
+      "lines": [
+        {
+          "text": "Let's learn Make a rhyme. Say a word that rhymes with a given word.",
+          "clip_id": "aud.lesson.R.K.RF2.rhyme-produce.phon.rhyme-pick.intro"
+        },
+        {
+          "text": "In this game you pick the rhyme. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.rhyme-produce.phon.rhyme-pick.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.syllable-blend-segment::phon/spoken",
+      "title": "Blend and break up syllables",
+      "lines": [
+        {
+          "text": "Let's learn Blend and break up syllables. Put word parts together (cow + boy) and break a word into parts.",
+          "clip_id": "aud.lesson.R.K.RF2.syllable-blend-segment.phon.spoken.intro"
+        },
+        {
+          "text": "In this game you listen to the sounds. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.syllable-blend-segment.phon.spoken.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.onset-rime-blend::phon/spoken",
+      "title": "Blend the start and the rest",
+      "lines": [
+        {
+          "text": "Let's learn Blend the start and the rest. Hear /c/ ... /at/ and say \"cat\".",
+          "clip_id": "aud.lesson.R.K.RF2.onset-rime-blend.phon.spoken.intro"
+        },
+        {
+          "text": "In this game you listen to the sounds. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.onset-rime-blend.phon.spoken.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.onset-rime-segment::phon/spoken",
+      "title": "Break a word into start and rest",
+      "lines": [
+        {
+          "text": "Let's learn Break a word into start and rest. Split \"cat\" into /c/ and /at/.",
+          "clip_id": "aud.lesson.R.K.RF2.onset-rime-segment.phon.spoken.intro"
+        },
+        {
+          "text": "In this game you listen to the sounds. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.onset-rime-segment.phon.spoken.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.initial-sound::phon/spoken",
+      "title": "First sound",
+      "lines": [
+        {
+          "text": "Let's learn First sound. Say or pick the first sound in a short word.",
+          "clip_id": "aud.lesson.R.K.RF2.initial-sound.phon.spoken.intro"
+        },
+        {
+          "text": "In this game you listen to the sounds. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.initial-sound.phon.spoken.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.final-sound::phon/spoken",
+      "title": "Last sound",
+      "lines": [
+        {
+          "text": "Let's learn Last sound. Say or pick the last sound in a short word.",
+          "clip_id": "aud.lesson.R.K.RF2.final-sound.phon.spoken.intro"
+        },
+        {
+          "text": "In this game you listen to the sounds. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.final-sound.phon.spoken.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.phoneme-blend::phon/spoken",
+      "title": "Blend three sounds into a word",
+      "lines": [
+        {
+          "text": "Let's learn Blend three sounds into a word. Hear /s/ /u/ /n/ and say \"sun\".",
+          "clip_id": "aud.lesson.R.K.RF2.phoneme-blend.phon.spoken.intro"
+        },
+        {
+          "text": "In this game you listen to the sounds. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.phoneme-blend.phon.spoken.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.medial-vowel::phon/spoken",
+      "title": "Middle vowel sound",
+      "lines": [
+        {
+          "text": "Let's learn Middle vowel sound. Hear the vowel sound in the middle of a short word.",
+          "clip_id": "aud.lesson.R.K.RF2.medial-vowel.phon.spoken.intro"
+        },
+        {
+          "text": "In this game you listen to the sounds. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.medial-vowel.phon.spoken.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.sound-add-substitute::phon/spoken",
+      "title": "Add or swap a sound",
+      "lines": [
+        {
+          "text": "Let's learn Add or swap a sound. Change \"cat\" to \"bat\", or add a sound to make a new word.",
+          "clip_id": "aud.lesson.R.K.RF2.sound-add-substitute.phon.spoken.intro"
+        },
+        {
+          "text": "In this game you listen to the sounds. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.sound-add-substitute.phon.spoken.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF2.phoneme-segment::phon/spoken",
+      "title": "Break a word into three sounds",
+      "lines": [
+        {
+          "text": "Let's learn Break a word into three sounds. Say each sound in a short word one at a time.",
+          "clip_id": "aud.lesson.R.K.RF2.phoneme-segment.phon.spoken.intro"
+        },
+        {
+          "text": "In this game you listen to the sounds. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF2.phoneme-segment.phon.spoken.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.sound-g1::sounds/letter",
+      "title": "Letter sounds: s a t i p n: which letter makes this sound",
+      "lines": [
+        {
+          "text": "Let's learn Letter sounds: s a t i p n. Say the sound for each letter in group 1.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g1.sounds.letter.intro"
+        },
+        {
+          "text": "In this game you which letter makes this sound. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g1.sounds.letter.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.sound-g1::sounds/picture",
+      "title": "Letter sounds: s a t i p n: letter for the picture",
+      "lines": [
+        {
+          "text": "Let's learn Letter sounds: s a t i p n. Say the sound for each letter in group 1.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g1.sounds.picture.intro"
+        },
+        {
+          "text": "In this game you letter for the picture. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g1.sounds.picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.sight-set-1::sight/set-1",
+      "title": "Common words: set 1",
+      "lines": [
+        {
+          "text": "Let's learn Common words: set 1. Read the first group of high-frequency words by sight (the list is a design choice, see questions).",
+          "clip_id": "aud.lesson.R.K.RF3.sight-set-1.sight.set-1.intro"
+        },
+        {
+          "text": "In this game you find the word. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.sight-set-1.sight.set-1.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.sound-g2::sounds/letter",
+      "title": "Letter sounds: c k e h r m d: which letter makes this sound",
+      "lines": [
+        {
+          "text": "Let's learn Letter sounds: c k e h r m d. Say the sound for each letter in group 2.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g2.sounds.letter.intro"
+        },
+        {
+          "text": "In this game you which letter makes this sound. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g2.sounds.letter.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.sound-g2::sounds/picture",
+      "title": "Letter sounds: c k e h r m d: letter for the picture",
+      "lines": [
+        {
+          "text": "Let's learn Letter sounds: c k e h r m d. Say the sound for each letter in group 2.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g2.sounds.picture.intro"
+        },
+        {
+          "text": "In this game you letter for the picture. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g2.sounds.picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.blend-vc::decoding/which-word",
+      "title": "Blend letter sounds into a word",
+      "lines": [
+        {
+          "text": "Let's learn Blend letter sounds into a word. Slide sounds together to read short words like \"at\" and \"in\".",
+          "clip_id": "aud.lesson.R.K.RF3.blend-vc.decoding.which-word.intro"
+        },
+        {
+          "text": "In this game you tap the word you hear. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.blend-vc.decoding.which-word.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.sight-set-2::sight/set-2",
+      "title": "Common words: set 2",
+      "lines": [
+        {
+          "text": "Let's learn Common words: set 2. Read the second group of high-frequency words by sight.",
+          "clip_id": "aud.lesson.R.K.RF3.sight-set-2.sight.set-2.intro"
+        },
+        {
+          "text": "In this game you find the word. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.sight-set-2.sight.set-2.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.sound-g3::sounds/letter",
+      "title": "Letter sounds: g o u l f b: which letter makes this sound",
+      "lines": [
+        {
+          "text": "Let's learn Letter sounds: g o u l f b. Say the sound for each letter in group 3.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g3.sounds.letter.intro"
+        },
+        {
+          "text": "In this game you which letter makes this sound. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g3.sounds.letter.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.sound-g3::sounds/picture",
+      "title": "Letter sounds: g o u l f b: letter for the picture",
+      "lines": [
+        {
+          "text": "Let's learn Letter sounds: g o u l f b. Say the sound for each letter in group 3.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g3.sounds.picture.intro"
+        },
+        {
+          "text": "In this game you letter for the picture. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g3.sounds.picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.read-cvc-a::decoding/which-word",
+      "title": "Read short-a words: tap the word you hear",
+      "lines": [
+        {
+          "text": "Let's learn Read short-a words. Read words like cat, sat and pan by blending sounds.",
+          "clip_id": "aud.lesson.R.K.RF3.read-cvc-a.decoding.which-word.intro"
+        },
+        {
+          "text": "In this game you tap the word you hear. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.read-cvc-a.decoding.which-word.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.read-cvc-a::decoding/build",
+      "title": "Read short-a words: build the word",
+      "lines": [
+        {
+          "text": "Let's learn Read short-a words. Read words like cat, sat and pan by blending sounds.",
+          "clip_id": "aud.lesson.R.K.RF3.read-cvc-a.decoding.build.intro"
+        },
+        {
+          "text": "In this game you build the word. Put each one in the box where it belongs, then tap Done.",
+          "clip_id": "aud.lesson.R.K.RF3.read-cvc-a.decoding.build.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Put each one in the box where it belongs, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.sight-set-3::sight/set-3",
+      "title": "Common words: set 3",
+      "lines": [
+        {
+          "text": "Let's learn Common words: set 3. Read the third group of high-frequency words by sight.",
+          "clip_id": "aud.lesson.R.K.RF3.sight-set-3.sight.set-3.intro"
+        },
+        {
+          "text": "In this game you find the word. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.sight-set-3.sight.set-3.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.sound-g4::sounds/letter",
+      "title": "Letter sounds: j z w v y x q",
+      "lines": [
+        {
+          "text": "Let's learn Letter sounds: j z w v y x q. Say the sound for each letter in group 4.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g4.sounds.letter.intro"
+        },
+        {
+          "text": "In this game you which letter makes this sound. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.sound-g4.sounds.letter.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.short-vowels::sounds/letter",
+      "title": "Short vowel sounds: which letter makes this sound",
+      "lines": [
+        {
+          "text": "Let's learn Short vowel sounds. Know the short sound of a, e, i, o and u and how each is usually spelled.",
+          "clip_id": "aud.lesson.R.K.RF3.short-vowels.sounds.letter.intro"
+        },
+        {
+          "text": "In this game you which letter makes this sound. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.short-vowels.sounds.letter.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.short-vowels::sounds/picture",
+      "title": "Short vowel sounds: letter for the picture",
+      "lines": [
+        {
+          "text": "Let's learn Short vowel sounds. Know the short sound of a, e, i, o and u and how each is usually spelled.",
+          "clip_id": "aud.lesson.R.K.RF3.short-vowels.sounds.picture.intro"
+        },
+        {
+          "text": "In this game you letter for the picture. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.short-vowels.sounds.picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.minimal-pairs::decoding/which-word",
+      "title": "Tell similar words apart: tap the word you hear",
+      "lines": [
+        {
+          "text": "Let's learn Tell similar words apart. Use the different letter to tell cat from cap.",
+          "clip_id": "aud.lesson.R.K.RF3.minimal-pairs.decoding.which-word.intro"
+        },
+        {
+          "text": "In this game you tap the word you hear. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.minimal-pairs.decoding.which-word.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.minimal-pairs::decoding/build",
+      "title": "Tell similar words apart: build the word",
+      "lines": [
+        {
+          "text": "Let's learn Tell similar words apart. Use the different letter to tell cat from cap.",
+          "clip_id": "aud.lesson.R.K.RF3.minimal-pairs.decoding.build.intro"
+        },
+        {
+          "text": "In this game you build the word. Put each one in the box where it belongs, then tap Done.",
+          "clip_id": "aud.lesson.R.K.RF3.minimal-pairs.decoding.build.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Put each one in the box where it belongs, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.consonant-sounds::sounds/letter",
+      "title": "Main sound of every consonant",
+      "lines": [
+        {
+          "text": "Let's learn Main sound of every consonant. Give the main sound for each consonant, in any order.",
+          "clip_id": "aud.lesson.R.K.RF3.consonant-sounds.sounds.letter.intro"
+        },
+        {
+          "text": "In this game you which letter makes this sound. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.consonant-sounds.sounds.letter.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.long-vowels::sounds/letter",
+      "title": "Long vowel sounds",
+      "lines": [
+        {
+          "text": "Let's learn Long vowel sounds. Know the long sound of a, e, i, o and u and common spellings for them.",
+          "clip_id": "aud.lesson.R.K.RF3.long-vowels.sounds.letter.intro"
+        },
+        {
+          "text": "In this game you which letter makes this sound. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.long-vowels.sounds.letter.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.cvc-mixed::decoding/which-word",
+      "title": "Read short words with any short vowel: tap the word you hear",
+      "lines": [
+        {
+          "text": "Let's learn Read short words with any short vowel. Read words like sit, pen and sun.",
+          "clip_id": "aud.lesson.R.K.RF3.cvc-mixed.decoding.which-word.intro"
+        },
+        {
+          "text": "In this game you tap the word you hear. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF3.cvc-mixed.decoding.which-word.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF3.cvc-mixed::decoding/build",
+      "title": "Read short words with any short vowel: build the word",
+      "lines": [
+        {
+          "text": "Let's learn Read short words with any short vowel. Read words like sit, pen and sun.",
+          "clip_id": "aud.lesson.R.K.RF3.cvc-mixed.decoding.build.intro"
+        },
+        {
+          "text": "In this game you build the word. Put each one in the box where it belongs, then tap Done.",
+          "clip_id": "aud.lesson.R.K.RF3.cvc-mixed.decoding.build.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Put each one in the box where it belongs, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF4.read-simple-sentence::emergent/sentence",
+      "title": "Read a short sentence",
+      "lines": [
+        {
+          "text": "Let's learn Read a short sentence. Read a 3 to 4 word sentence made of words you know, like \"I see a cat\".",
+          "clip_id": "aud.lesson.R.K.RF4.read-simple-sentence.emergent.sentence.intro"
+        },
+        {
+          "text": "In this game you match the sentence. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF4.read-simple-sentence.emergent.sentence.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF4.emergent-reader-1::emergent/sentence",
+      "title": "Read a very short pattern book",
+      "lines": [
+        {
+          "text": "Let's learn Read a very short pattern book. Read a picture book with one repeating line per page.",
+          "clip_id": "aud.lesson.R.K.RF4.emergent-reader-1.emergent.sentence.intro"
+        },
+        {
+          "text": "In this game you match the sentence. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF4.emergent-reader-1.emergent.sentence.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF4.emergent-reader-2::emergent/sentence",
+      "title": "Read a short book of words you know",
+      "lines": [
+        {
+          "text": "Let's learn Read a short book of words you know. Read a short book made of sounding-out words and common words.",
+          "clip_id": "aud.lesson.R.K.RF4.emergent-reader-2.emergent.sentence.intro"
+        },
+        {
+          "text": "In this game you match the sentence. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF4.emergent-reader-2.emergent.sentence.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RF4.reread-and-answer::comprehension/question",
+      "title": "Reread and say what happened",
+      "lines": [
+        {
+          "text": "Let's learn Reread and say what happened. Reread a short page to understand it and answer a question.",
+          "clip_id": "aud.lesson.R.K.RF4.reread-and-answer.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RF4.reread-and-answer.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RL.answer-details::comprehension/question",
+      "title": "Answer questions about a story",
+      "lines": [
+        {
+          "text": "Let's learn Answer questions about a story. With help, answer who, what and where questions about a story you hear.",
+          "clip_id": "aud.lesson.R.K.RL.answer-details.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RL.answer-details.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RL.text-types::comprehension/question",
+      "title": "Storybook or poem?",
+      "lines": [
+        {
+          "text": "Let's learn Storybook or poem?. Tell common kinds of text apart, such as storybooks and poems.",
+          "clip_id": "aud.lesson.R.K.RL.text-types.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RL.text-types.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RL.author-illustrator-story::comprehension/question",
+      "title": "Author and illustrator of a story",
+      "lines": [
+        {
+          "text": "Let's learn Author and illustrator of a story. Know the author writes the words and the illustrator makes the pictures.",
+          "clip_id": "aud.lesson.R.K.RL.author-illustrator-story.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RL.author-illustrator-story.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RL.read-along-lit::comprehension/question",
+      "title": "Join a read-aloud",
+      "lines": [
+        {
+          "text": "Let's learn Join a read-aloud. Take part in group reading of stories and poems.",
+          "clip_id": "aud.lesson.R.K.RL.read-along-lit.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RL.read-along-lit.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RL.retell-familiar::comprehension/question",
+      "title": "Retell a familiar story",
+      "lines": [
+        {
+          "text": "Let's learn Retell a familiar story. Tell a known story again, with key details.",
+          "clip_id": "aud.lesson.R.K.RL.retell-familiar.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RL.retell-familiar.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RL.identify-characters::comprehension/question",
+      "title": "Name the characters",
+      "lines": [
+        {
+          "text": "Let's learn Name the characters. Say who is in the story.",
+          "clip_id": "aud.lesson.R.K.RL.identify-characters.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RL.identify-characters.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RL.unknown-words-story::comprehension/question",
+      "title": "Ask about unknown words in a story",
+      "lines": [
+        {
+          "text": "Let's learn Ask about unknown words in a story. Notice a new word and ask or answer what it means.",
+          "clip_id": "aud.lesson.R.K.RL.unknown-words-story.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RL.unknown-words-story.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RL.illustrations-story::comprehension/question",
+      "title": "Pictures and the story",
+      "lines": [
+        {
+          "text": "Let's learn Pictures and the story. Say what part of the story a picture shows.",
+          "clip_id": "aud.lesson.R.K.RL.illustrations-story.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RL.illustrations-story.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RL.identify-setting::comprehension/question",
+      "title": "Name the setting",
+      "lines": [
+        {
+          "text": "Let's learn Name the setting. Say where the story happens.",
+          "clip_id": "aud.lesson.R.K.RL.identify-setting.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RL.identify-setting.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RL.identify-events::comprehension/question",
+      "title": "Name the big events",
+      "lines": [
+        {
+          "text": "Let's learn Name the big events. Say the main things that happen in the story.",
+          "clip_id": "aud.lesson.R.K.RL.identify-events.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RL.identify-events.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RL.compare-characters::comprehension/question",
+      "title": "Compare characters in familiar stories",
+      "lines": [
+        {
+          "text": "Let's learn Compare characters in familiar stories. Say how the adventures of characters in two stories are alike or different.",
+          "clip_id": "aud.lesson.R.K.RL.compare-characters.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RL.compare-characters.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RI.book-parts::info/book-parts",
+      "title": "Front cover, back cover, title page",
+      "lines": [
+        {
+          "text": "Let's learn Front cover, back cover, title page. Find the parts of a book.",
+          "clip_id": "aud.lesson.R.K.RI.book-parts.info.book-parts.intro"
+        },
+        {
+          "text": "In this game you parts of a book. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RI.book-parts.info.book-parts.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RI.answer-details-info::comprehension/question",
+      "title": "Answer questions about an information book",
+      "lines": [
+        {
+          "text": "Let's learn Answer questions about an information book. With help, answer questions about key details in a book that teaches.",
+          "clip_id": "aud.lesson.R.K.RI.answer-details-info.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RI.answer-details-info.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RI.read-along-info::comprehension/question",
+      "title": "Join a read-aloud of an information book",
+      "lines": [
+        {
+          "text": "Let's learn Join a read-aloud of an information book. Take part in group reading of books that teach.",
+          "clip_id": "aud.lesson.R.K.RI.read-along-info.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RI.read-along-info.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RI.author-illustrator-info::comprehension/question",
+      "title": "Author and illustrator of an information book",
+      "lines": [
+        {
+          "text": "Let's learn Author and illustrator of an information book. Know what the author and the illustrator each do in a book that teaches.",
+          "clip_id": "aud.lesson.R.K.RI.author-illustrator-info.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RI.author-illustrator-info.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RI.main-topic::comprehension/question",
+      "title": "Main topic",
+      "lines": [
+        {
+          "text": "Let's learn Main topic. Say what a book is mostly about.",
+          "clip_id": "aud.lesson.R.K.RI.main-topic.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RI.main-topic.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RI.connect-ideas::comprehension/question",
+      "title": "Connect two ideas",
+      "lines": [
+        {
+          "text": "Let's learn Connect two ideas. Say how two people, events or facts in a text are connected.",
+          "clip_id": "aud.lesson.R.K.RI.connect-ideas.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RI.connect-ideas.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RI.unknown-words-info::comprehension/question",
+      "title": "Ask about unknown words in a book",
+      "lines": [
+        {
+          "text": "Let's learn Ask about unknown words in a book. Notice a new word and ask or answer what it means.",
+          "clip_id": "aud.lesson.R.K.RI.unknown-words-info.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RI.unknown-words-info.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RI.picture-text-info::comprehension/question",
+      "title": "Pictures and the words",
+      "lines": [
+        {
+          "text": "Let's learn Pictures and the words. Say what a picture shows about the words next to it.",
+          "clip_id": "aud.lesson.R.K.RI.picture-text-info.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RI.picture-text-info.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RI.retell-details-info::comprehension/question",
+      "title": "Retell key details",
+      "lines": [
+        {
+          "text": "Let's learn Retell key details. Tell back a few important facts from the book.",
+          "clip_id": "aud.lesson.R.K.RI.retell-details-info.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RI.retell-details-info.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RI.compare-two-texts::comprehension/question",
+      "title": "Compare two books on one topic",
+      "lines": [
+        {
+          "text": "Let's learn Compare two books on one topic. Say what is the same and different in two books on the same topic.",
+          "clip_id": "aud.lesson.R.K.RI.compare-two-texts.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RI.compare-two-texts.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.RI.author-reasons::comprehension/question",
+      "title": "Reasons the author gives",
+      "lines": [
+        {
+          "text": "Let's learn Reasons the author gives. With help, name the reasons an author gives for a point.",
+          "clip_id": "aud.lesson.R.K.RI.author-reasons.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.RI.author-reasons.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.L.multiple-meaning::comprehension/question",
+      "title": "Words with more than one meaning",
+      "lines": [
+        {
+          "text": "Let's learn Words with more than one meaning. Learn a new meaning for a word you know, like duck the bird and duck the action.",
+          "clip_id": "aud.lesson.R.K.L.multiple-meaning.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.L.multiple-meaning.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.L.affix-clues::comprehension/question",
+      "title": "Word parts as clues",
+      "lines": [
+        {
+          "text": "Let's learn Word parts as clues. Use endings and beginnings like -s, -ed, un-, re- and -less to guess what a word means.",
+          "clip_id": "aud.lesson.R.K.L.affix-clues.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.L.affix-clues.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.L.sort-concepts::vocab/sort",
+      "title": "Sort things into categories",
+      "lines": [
+        {
+          "text": "Let's learn Sort things into categories. Group things such as foods or shapes to learn what the category means.",
+          "clip_id": "aud.lesson.R.K.L.sort-concepts.vocab.sort.intro"
+        },
+        {
+          "text": "In this game you sort the pictures. Put each one in the box where it belongs, then tap Done.",
+          "clip_id": "aud.lesson.R.K.L.sort-concepts.vocab.sort.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Put each one in the box where it belongs, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.L.opposites::vocab/opposites",
+      "title": "Opposites",
+      "lines": [
+        {
+          "text": "Let's learn Opposites. Link common verbs and adjectives to their opposites.",
+          "clip_id": "aud.lesson.R.K.L.opposites.vocab.opposites.intro"
+        },
+        {
+          "text": "In this game you match the opposites. The glowing one is the one to match. Tap its partner and it pops into the box.",
+          "clip_id": "aud.lesson.R.K.L.opposites.vocab.opposites.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. The glowing one is the one to match. Tap its partner and it pops into the box.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.L.real-life-connections::comprehension/question",
+      "title": "Words in real life",
+      "lines": [
+        {
+          "text": "Let's learn Words in real life. Connect a word to places and things you know.",
+          "clip_id": "aud.lesson.R.K.L.real-life-connections.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.L.real-life-connections.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.L.verb-shades::comprehension/question",
+      "title": "Shades of meaning in verbs",
+      "lines": [
+        {
+          "text": "Let's learn Shades of meaning in verbs. Tell apart verbs like walk, march and tiptoe by acting them out.",
+          "clip_id": "aud.lesson.R.K.L.verb-shades.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.L.verb-shades.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "R.K.L.use-new-words::comprehension/question",
+      "title": "Use new words",
+      "lines": [
+        {
+          "text": "Let's learn Use new words. Use words you pick up from talking, reading and being read to.",
+          "clip_id": "aud.lesson.R.K.L.use-new-words.comprehension.question.intro"
+        },
+        {
+          "text": "In this game you answer about the story. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.R.K.L.use-new-words.comprehension.question.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    }
+  ]
+}

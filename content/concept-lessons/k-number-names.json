@@ -1,0 +1,326 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.number-names",
+  "title": "Number names",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "A numeral is the written number. It matches a group.",
+  "covers": [
+    "skill:M.K.CC.numeral-id-10",
+    "skill:M.K.CC.numeral-id-20",
+    "skill:M.K.CC.write-10",
+    "skill:M.K.CC.write-20",
+    "skill:M.K.CC.match-qty-10",
+    "skill:M.K.CC.match-qty-20"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "A numeral is how we write a number.",
+      "narration": {
+        "text": "The word five and the numeral 5 mean the same number. We can write it.",
+        "clip_id": "aud.concept.number-names.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "five",
+          "x": 30,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 2000,
+          "op": "show",
+          "id": "n",
+          "kind": "text",
+          "text": "5",
+          "x": 70,
+          "y": 48,
+          "scale": 1.8
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "duration_ms": 16000,
+      "caption": "Three apples match the numeral 3.",
+      "narration": {
+        "text": "I see three apples. The numeral that matches is 3.",
+        "clip_id": "aud.concept.number-names.match"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 22,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 36,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 50,
+          "y": 48
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "n",
+          "kind": "text",
+          "text": "3",
+          "x": 75,
+          "y": 48,
+          "scale": 1.8
+        }
+      ]
+    },
+    {
+      "id": "teens",
+      "duration_ms": 18000,
+      "caption": "14 is ten and four.",
+      "narration": {
+        "text": "Teen numerals start with a one. Fourteen is 1 and 4. That is one ten and four ones.",
+        "clip_id": "aud.concept.number-names.teens"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "n",
+          "kind": "text",
+          "text": "14",
+          "x": 50,
+          "y": 40,
+          "scale": 1.8
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "ten and four",
+          "x": 50,
+          "y": 62,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "write",
+      "duration_ms": 18000,
+      "caption": "We write 8 with one curve.",
+      "narration": {
+        "text": "When we write a numeral, the shape matters. Eight is the curvy one, not zero.",
+        "clip_id": "aud.concept.number-names.write"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "8",
+          "x": 35,
+          "y": 48,
+          "scale": 1.8
+        },
+        {
+          "at_ms": 3000,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "0",
+          "x": 65,
+          "y": 48,
+          "scale": 1.8
+        }
+      ]
+    },
+    {
+      "id": "twenty",
+      "duration_ms": 18000,
+      "caption": "20 means two tens.",
+      "narration": {
+        "text": "Twenty is written 20. The 2 means two tens, and the 0 means no extra ones.",
+        "clip_id": "aud.concept.number-names.twenty"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "n",
+          "kind": "text",
+          "text": "20",
+          "x": 50,
+          "y": 48,
+          "scale": 1.8
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Which numeral is five?",
+      "narration": {
+        "text": "Your turn. Which numeral means five?",
+        "clip_id": "aud.concept.number-names.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 22,
+          "y": 40
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 34,
+          "y": 40
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 46,
+          "y": 40
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "d",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 58,
+          "y": 40
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "e",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 70,
+          "y": 40
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which numeral is 5 apples?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "3"
+          },
+          {
+            "id": "1",
+            "label": "5"
+          },
+          {
+            "id": "2",
+            "label": "8"
+          }
+        ],
+        "correct_ids": [
+          "1"
+        ],
+        "praise": "Yes. Five apples match 5.",
+        "gently": "Five apples match the numeral 5."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Which shows fourteen?",
+      "narration": {
+        "text": "Which numeral is fourteen, ten and four?",
+        "clip_id": "aud.concept.number-names.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "q",
+          "kind": "text",
+          "text": "fourteen",
+          "x": 50,
+          "y": 46,
+          "scale": 1.2
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which is fourteen?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "4"
+          },
+          {
+            "id": "1",
+            "label": "14"
+          },
+          {
+            "id": "2",
+            "label": "41"
+          }
+        ],
+        "correct_ids": [
+          "1"
+        ],
+        "praise": "Yes. Fourteen is 14.",
+        "gently": "Fourteen is written 14, not 41."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "The numeral matches the group.",
+      "narration": {
+        "text": "A numeral is the written number. It matches the group you count.",
+        "clip_id": "aud.concept.number-names.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "5  =  five",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

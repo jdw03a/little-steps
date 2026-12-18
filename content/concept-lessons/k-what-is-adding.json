@@ -1,0 +1,215 @@
+{
+  "_note": "Sample concept lesson. New lessons are more files like this one. See docs/concept-lessons.md.",
+  "id": "concept.k.what-is-adding",
+  "title": "What is adding?",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "Putting two groups together, counting them, hopping on a number line, and writing the plus equation.",
+  "covers": [
+    "skill:M.K.OA.join-act-out",
+    "skill:M.K.OA.add-5-objects",
+    "skill:M.K.OA.word-add-5",
+    "skill:M.K.OA.fluent-add-5",
+    "M.K.OA.add-5-objects::add-subtract/join",
+    "M.K.OA.add-5-objects::typed/add-picture",
+    "M.K.OA.add-5-objects::typed/add-equation"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 12000,
+      "caption": "Adding means putting groups together.",
+      "narration": {
+        "text": "Hi. Today we learn what adding means. Adding is putting groups together and finding how many in all.",
+        "clip_id": "aud.concept.add.hello"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "show", "id": "title", "kind": "text", "text": "Adding", "x": 50, "y": 42, "scale": 1.4 }
+      ]
+    },
+    {
+      "id": "three-apples",
+      "duration_ms": 14000,
+      "caption": "Three apples. One, two, three.",
+      "narration": {
+        "text": "Here are three apples. Count them with me. One. Two. Three.",
+        "clip_id": "aud.concept.add.three"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "show", "id": "plate", "kind": "shape", "shape": "plate", "x": 50, "y": 62 },
+        { "at_ms": 800, "op": "show", "id": "a1", "kind": "emoji", "emoji": "🍎", "x": 36, "y": 48 },
+        { "at_ms": 1600, "op": "show", "id": "a2", "kind": "emoji", "emoji": "🍎", "x": 50, "y": 46 },
+        { "at_ms": 2400, "op": "show", "id": "a3", "kind": "emoji", "emoji": "🍎", "x": 64, "y": 48 },
+        { "at_ms": 5000, "op": "highlight", "ids": ["a1"] },
+        { "at_ms": 7000, "op": "highlight", "ids": ["a1", "a2"] },
+        { "at_ms": 9000, "op": "highlight", "ids": ["a1", "a2", "a3"] }
+      ]
+    },
+    {
+      "id": "two-more",
+      "duration_ms": 16000,
+      "caption": "Two more apples slide in.",
+      "narration": {
+        "text": "Two more apples slide in. We put the groups together.",
+        "clip_id": "aud.concept.add.slide"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "show", "id": "plate", "kind": "shape", "shape": "plate", "x": 50, "y": 62 },
+        { "at_ms": 0, "op": "show", "id": "a1", "kind": "emoji", "emoji": "🍎", "x": 36, "y": 48 },
+        { "at_ms": 0, "op": "show", "id": "a2", "kind": "emoji", "emoji": "🍎", "x": 50, "y": 46 },
+        { "at_ms": 0, "op": "show", "id": "a3", "kind": "emoji", "emoji": "🍎", "x": 64, "y": 48 },
+        { "at_ms": 400, "op": "show", "id": "b1", "kind": "emoji", "emoji": "🍎", "x": 92, "y": 48 },
+        { "at_ms": 400, "op": "show", "id": "b2", "kind": "emoji", "emoji": "🍎", "x": 104, "y": 48 },
+        { "at_ms": 3500, "op": "move", "id": "b1", "x": 28, "y": 58 },
+        { "at_ms": 3500, "op": "move", "id": "b2", "x": 72, "y": 58 }
+      ]
+    },
+    {
+      "id": "count-all",
+      "duration_ms": 18000,
+      "caption": "Three and two more makes five.",
+      "narration": {
+        "text": "Three and two more makes five. Watch me count. One, two, three, four, five.",
+        "clip_id": "aud.concept.add.count"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "show", "id": "a1", "kind": "emoji", "emoji": "🍎", "x": 18, "y": 48 },
+        { "at_ms": 0, "op": "show", "id": "a2", "kind": "emoji", "emoji": "🍎", "x": 34, "y": 48 },
+        { "at_ms": 0, "op": "show", "id": "a3", "kind": "emoji", "emoji": "🍎", "x": 50, "y": 48 },
+        { "at_ms": 0, "op": "show", "id": "b1", "kind": "emoji", "emoji": "🍎", "x": 66, "y": 48 },
+        { "at_ms": 0, "op": "show", "id": "b2", "kind": "emoji", "emoji": "🍎", "x": 82, "y": 48 },
+        { "at_ms": 3000, "op": "highlight", "ids": ["a1"] },
+        { "at_ms": 5500, "op": "highlight", "ids": ["a1", "a2"] },
+        { "at_ms": 8000, "op": "highlight", "ids": ["a1", "a2", "a3"] },
+        { "at_ms": 10500, "op": "highlight", "ids": ["a1", "a2", "a3", "b1"] },
+        { "at_ms": 13000, "op": "highlight", "ids": ["a1", "a2", "a3", "b1", "b2"] },
+        { "at_ms": 15000, "op": "show", "id": "five", "kind": "text", "text": "5", "x": 50, "y": 78, "scale": 1.6 }
+      ]
+    },
+    {
+      "id": "number-line",
+      "duration_ms": 18000,
+      "caption": "Start at 3. Hop two more. Land on 5.",
+      "narration": {
+        "text": "On a number line, start at three. Hop one. Hop two. We land on five.",
+        "clip_id": "aud.concept.add.line"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "number-line", "min": 0, "max": 5, "marker": 3 },
+        { "at_ms": 7000, "op": "number-line", "min": 0, "max": 5, "marker": 4 },
+        { "at_ms": 11000, "op": "number-line", "min": 0, "max": 5, "marker": 5 }
+      ]
+    },
+    {
+      "id": "equation",
+      "duration_ms": 20000,
+      "caption": "Plus means put together. Equals means the same number.",
+      "narration": {
+        "text": "We write three, plus, two, equals five. Plus means put together. Equals means the same number.",
+        "clip_id": "aud.concept.add.equation"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "equation", "parts": ["3", "+", "2", "=", "5"], "shown": 1 },
+        { "at_ms": 4000, "op": "equation", "parts": ["3", "+", "2", "=", "5"], "shown": 2 },
+        { "at_ms": 8000, "op": "equation", "parts": ["3", "+", "2", "=", "5"], "shown": 3 },
+        { "at_ms": 12000, "op": "equation", "parts": ["3", "+", "2", "=", "5"], "shown": 4 },
+        { "at_ms": 15000, "op": "equation", "parts": ["3", "+", "2", "=", "5"], "shown": 5 }
+      ]
+    },
+    {
+      "id": "one-and-four",
+      "duration_ms": 20000,
+      "caption": "One and four more makes five.",
+      "narration": {
+        "text": "Another one. One apple, and four more. The ten frame fills up. One and four makes five.",
+        "clip_id": "aud.concept.add.ten"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "show", "id": "one", "kind": "emoji", "emoji": "🍎", "x": 22, "y": 36 },
+        { "at_ms": 2500, "op": "ten-frame", "filled": 1, "added": 0 },
+        { "at_ms": 7000, "op": "show", "id": "more", "kind": "text", "text": "+ 4", "x": 22, "y": 62, "scale": 1.3 },
+        { "at_ms": 9000, "op": "ten-frame", "filled": 1, "added": 4 },
+        { "at_ms": 14000, "op": "ten-frame", "filled": 5, "added": 0 },
+        { "at_ms": 15000, "op": "show", "id": "sum", "kind": "text", "text": "5", "x": 78, "y": 70, "scale": 1.5 }
+      ]
+    },
+    {
+      "id": "equation-two",
+      "duration_ms": 12000,
+      "caption": "1 + 4 = 5",
+      "narration": {
+        "text": "One plus four equals five.",
+        "clip_id": "aud.concept.add.equation2"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "equation", "parts": ["1", "+", "4", "=", "5"], "shown": 1 },
+        { "at_ms": 2500, "op": "equation", "parts": ["1", "+", "4", "=", "5"], "shown": 3 },
+        { "at_ms": 6000, "op": "equation", "parts": ["1", "+", "4", "=", "5"], "shown": 5 }
+      ]
+    },
+    {
+      "id": "your-pictures",
+      "kind": "your-turn",
+      "duration_ms": 12000,
+      "caption": "Two apples and two more. How many?",
+      "narration": {
+        "text": "Your turn. Two apples and two more. Tap how many in all.",
+        "clip_id": "aud.concept.add.turn-pictures"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "show", "id": "p1", "kind": "emoji", "emoji": "🍎", "x": 30, "y": 28 },
+        { "at_ms": 0, "op": "show", "id": "p2", "kind": "emoji", "emoji": "🍎", "x": 42, "y": 28 },
+        { "at_ms": 600, "op": "show", "id": "plus", "kind": "text", "text": "+", "x": 52, "y": 28 },
+        { "at_ms": 600, "op": "show", "id": "q1", "kind": "emoji", "emoji": "🍎", "x": 62, "y": 28 },
+        { "at_ms": 600, "op": "show", "id": "q2", "kind": "emoji", "emoji": "🍎", "x": 74, "y": 28 }
+      ],
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "2 apples + 2 apples = ?",
+        "choices": [
+          { "id": "3", "label": "3" },
+          { "id": "4", "label": "4" },
+          { "id": "5", "label": "5" }
+        ],
+        "correct_ids": ["4"],
+        "praise": "Yes! Two and two makes four.",
+        "gently": "Two and two makes four. Let's look together."
+      }
+    },
+    {
+      "id": "your-plain",
+      "kind": "your-turn",
+      "duration_ms": 12000,
+      "caption": "2 + 1 = ?",
+      "narration": {
+        "text": "No pictures this time. Two plus one. Type the number.",
+        "clip_id": "aud.concept.add.turn-plain"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "equation", "parts": ["2", "+", "1", "=", "?"], "shown": 5 }
+      ],
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "2 + 1 = ?",
+        "numeric_answer": 3,
+        "max_digits": 1,
+        "praise": "Yes! Two plus one is three.",
+        "gently": "Two plus one is three. You can try the games next."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 14000,
+      "caption": "Adding means putting groups together.",
+      "narration": {
+        "text": "You did it. Adding means putting groups together. Wonderful work.",
+        "clip_id": "aud.concept.add.wrap"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "show", "id": "star", "kind": "emoji", "emoji": "⭐", "x": 50, "y": 34, "scale": 1.4 },
+        { "at_ms": 800, "op": "equation", "parts": ["3", "+", "2", "=", "5"], "shown": 5 },
+        { "at_ms": 2000, "op": "show", "id": "done", "kind": "text", "text": "Wonderful", "x": 50, "y": 78, "scale": 1.2 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,799 @@
+{
+  "_note": "SAMPLE of the roughly 120-word consonant-vowel-consonant bank (not final; art is a placeholder choice and a build check must confirm each picture file exists). phonemes use one letter per sound with vowels short. unlock_group is computed from the letter groups, so a word never appears before its letters are taught. one_sound_neighbors is computed and feeds the minimal-pair distractor strategy and the \"change a sound\" items.",
+  "words": [
+    {
+      "word": "sat",
+      "phonemes": [
+        "s",
+        "a",
+        "t"
+      ],
+      "unlock_group": 1,
+      "art": null,
+      "audio": "aud.word.sat",
+      "one_sound_neighbors": [
+        "sit",
+        "sap",
+        "pat",
+        "cat",
+        "hat",
+        "rat",
+        "bat"
+      ]
+    },
+    {
+      "word": "sit",
+      "phonemes": [
+        "s",
+        "i",
+        "t"
+      ],
+      "unlock_group": 1,
+      "art": null,
+      "audio": "aud.word.sit",
+      "one_sound_neighbors": [
+        "sat",
+        "sip",
+        "pit"
+      ]
+    },
+    {
+      "word": "sip",
+      "phonemes": [
+        "s",
+        "i",
+        "p"
+      ],
+      "unlock_group": 1,
+      "art": null,
+      "audio": "aud.word.sip",
+      "one_sound_neighbors": [
+        "sit",
+        "sap",
+        "tip",
+        "nip"
+      ]
+    },
+    {
+      "word": "sap",
+      "phonemes": [
+        "s",
+        "a",
+        "p"
+      ],
+      "unlock_group": 1,
+      "art": null,
+      "audio": "aud.word.sap",
+      "one_sound_neighbors": [
+        "sat",
+        "sip",
+        "tap",
+        "nap",
+        "cap",
+        "map"
+      ]
+    },
+    {
+      "word": "tap",
+      "phonemes": [
+        "t",
+        "a",
+        "p"
+      ],
+      "unlock_group": 1,
+      "art": null,
+      "audio": "aud.word.tap",
+      "one_sound_neighbors": [
+        "sap",
+        "tip",
+        "tan",
+        "nap",
+        "cap",
+        "map"
+      ]
+    },
+    {
+      "word": "tip",
+      "phonemes": [
+        "t",
+        "i",
+        "p"
+      ],
+      "unlock_group": 1,
+      "art": null,
+      "audio": "aud.word.tip",
+      "one_sound_neighbors": [
+        "sip",
+        "tap",
+        "tin",
+        "nip"
+      ]
+    },
+    {
+      "word": "tin",
+      "phonemes": [
+        "t",
+        "i",
+        "n"
+      ],
+      "unlock_group": 1,
+      "art": null,
+      "audio": "aud.word.tin",
+      "one_sound_neighbors": [
+        "tip",
+        "tan",
+        "pin",
+        "ten"
+      ]
+    },
+    {
+      "word": "tan",
+      "phonemes": [
+        "t",
+        "a",
+        "n"
+      ],
+      "unlock_group": 1,
+      "art": null,
+      "audio": "aud.word.tan",
+      "one_sound_neighbors": [
+        "tap",
+        "tin",
+        "pan",
+        "can",
+        "ten",
+        "fan",
+        "van"
+      ]
+    },
+    {
+      "word": "pat",
+      "phonemes": [
+        "p",
+        "a",
+        "t"
+      ],
+      "unlock_group": 1,
+      "art": null,
+      "audio": "aud.word.pat",
+      "one_sound_neighbors": [
+        "sat",
+        "pit",
+        "pan",
+        "cat",
+        "hat",
+        "rat",
+        "bat"
+      ]
+    },
+    {
+      "word": "pit",
+      "phonemes": [
+        "p",
+        "i",
+        "t"
+      ],
+      "unlock_group": 1,
+      "art": null,
+      "audio": "aud.word.pit",
+      "one_sound_neighbors": [
+        "sit",
+        "pat",
+        "pin",
+        "pig"
+      ]
+    },
+    {
+      "word": "pin",
+      "phonemes": [
+        "p",
+        "i",
+        "n"
+      ],
+      "unlock_group": 1,
+      "art": {
+        "emoji": "📌"
+      },
+      "audio": "aud.word.pin",
+      "one_sound_neighbors": [
+        "tin",
+        "pit",
+        "pan",
+        "pen",
+        "pig"
+      ]
+    },
+    {
+      "word": "pan",
+      "phonemes": [
+        "p",
+        "a",
+        "n"
+      ],
+      "unlock_group": 1,
+      "art": {
+        "emoji": "🍳"
+      },
+      "audio": "aud.word.pan",
+      "one_sound_neighbors": [
+        "tan",
+        "pat",
+        "pin",
+        "can",
+        "pen",
+        "fan",
+        "van"
+      ]
+    },
+    {
+      "word": "nap",
+      "phonemes": [
+        "n",
+        "a",
+        "p"
+      ],
+      "unlock_group": 1,
+      "art": {
+        "emoji": "😴"
+      },
+      "audio": "aud.word.nap",
+      "one_sound_neighbors": [
+        "sap",
+        "tap",
+        "nip",
+        "cap",
+        "map"
+      ]
+    },
+    {
+      "word": "nip",
+      "phonemes": [
+        "n",
+        "i",
+        "p"
+      ],
+      "unlock_group": 1,
+      "art": null,
+      "audio": "aud.word.nip",
+      "one_sound_neighbors": [
+        "sip",
+        "tip",
+        "nap"
+      ]
+    },
+    {
+      "word": "ant",
+      "phonemes": [
+        "a",
+        "n",
+        "t"
+      ],
+      "unlock_group": 1,
+      "art": {
+        "emoji": "🐜"
+      },
+      "audio": "aud.word.ant",
+      "one_sound_neighbors": []
+    },
+    {
+      "word": "cat",
+      "phonemes": [
+        "c",
+        "a",
+        "t"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🐱"
+      },
+      "audio": "aud.word.cat",
+      "one_sound_neighbors": [
+        "sat",
+        "pat",
+        "cap",
+        "can",
+        "hat",
+        "rat",
+        "bat"
+      ]
+    },
+    {
+      "word": "cap",
+      "phonemes": [
+        "c",
+        "a",
+        "p"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🧢"
+      },
+      "audio": "aud.word.cap",
+      "one_sound_neighbors": [
+        "sap",
+        "tap",
+        "nap",
+        "cat",
+        "can",
+        "map"
+      ]
+    },
+    {
+      "word": "can",
+      "phonemes": [
+        "c",
+        "a",
+        "n"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🥫"
+      },
+      "audio": "aud.word.can",
+      "one_sound_neighbors": [
+        "tan",
+        "pan",
+        "cat",
+        "cap",
+        "fan",
+        "van"
+      ]
+    },
+    {
+      "word": "hat",
+      "phonemes": [
+        "h",
+        "a",
+        "t"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🎩"
+      },
+      "audio": "aud.word.hat",
+      "one_sound_neighbors": [
+        "sat",
+        "pat",
+        "cat",
+        "rat",
+        "bat"
+      ]
+    },
+    {
+      "word": "hen",
+      "phonemes": [
+        "h",
+        "e",
+        "n"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🐔"
+      },
+      "audio": "aud.word.hen",
+      "one_sound_neighbors": [
+        "pen",
+        "ten"
+      ]
+    },
+    {
+      "word": "pen",
+      "phonemes": [
+        "p",
+        "e",
+        "n"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🖊️"
+      },
+      "audio": "aud.word.pen",
+      "one_sound_neighbors": [
+        "pin",
+        "pan",
+        "hen",
+        "ten"
+      ]
+    },
+    {
+      "word": "ten",
+      "phonemes": [
+        "t",
+        "e",
+        "n"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🔟"
+      },
+      "audio": "aud.word.ten",
+      "one_sound_neighbors": [
+        "tin",
+        "tan",
+        "hen",
+        "pen"
+      ]
+    },
+    {
+      "word": "map",
+      "phonemes": [
+        "m",
+        "a",
+        "p"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🗺️"
+      },
+      "audio": "aud.word.map",
+      "one_sound_neighbors": [
+        "sap",
+        "tap",
+        "nap",
+        "cap"
+      ]
+    },
+    {
+      "word": "rat",
+      "phonemes": [
+        "r",
+        "a",
+        "t"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🐀"
+      },
+      "audio": "aud.word.rat",
+      "one_sound_neighbors": [
+        "sat",
+        "pat",
+        "cat",
+        "hat",
+        "ram",
+        "bat"
+      ]
+    },
+    {
+      "word": "ram",
+      "phonemes": [
+        "r",
+        "a",
+        "m"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🐏"
+      },
+      "audio": "aud.word.ram",
+      "one_sound_neighbors": [
+        "rat"
+      ]
+    },
+    {
+      "word": "kid",
+      "phonemes": [
+        "k",
+        "i",
+        "d"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🧒"
+      },
+      "audio": "aud.word.kid",
+      "one_sound_neighbors": [
+        "lid"
+      ]
+    },
+    {
+      "word": "red",
+      "phonemes": [
+        "r",
+        "e",
+        "d"
+      ],
+      "unlock_group": 2,
+      "art": {
+        "emoji": "🔴"
+      },
+      "audio": "aud.word.red",
+      "one_sound_neighbors": [
+        "bed"
+      ]
+    },
+    {
+      "word": "dim",
+      "phonemes": [
+        "d",
+        "i",
+        "m"
+      ],
+      "unlock_group": 2,
+      "art": null,
+      "audio": "aud.word.dim",
+      "one_sound_neighbors": []
+    },
+    {
+      "word": "sun",
+      "phonemes": [
+        "s",
+        "u",
+        "n"
+      ],
+      "unlock_group": 3,
+      "art": {
+        "emoji": "☀️"
+      },
+      "audio": "aud.word.sun",
+      "one_sound_neighbors": []
+    },
+    {
+      "word": "bug",
+      "phonemes": [
+        "b",
+        "u",
+        "g"
+      ],
+      "unlock_group": 3,
+      "art": {
+        "emoji": "🐛"
+      },
+      "audio": "aud.word.bug",
+      "one_sound_neighbors": [
+        "bus",
+        "bag"
+      ]
+    },
+    {
+      "word": "bus",
+      "phonemes": [
+        "b",
+        "u",
+        "s"
+      ],
+      "unlock_group": 3,
+      "art": {
+        "emoji": "🚌"
+      },
+      "audio": "aud.word.bus",
+      "one_sound_neighbors": [
+        "bug"
+      ]
+    },
+    {
+      "word": "bed",
+      "phonemes": [
+        "b",
+        "e",
+        "d"
+      ],
+      "unlock_group": 3,
+      "art": {
+        "emoji": "🛏️"
+      },
+      "audio": "aud.word.bed",
+      "one_sound_neighbors": [
+        "red"
+      ]
+    },
+    {
+      "word": "dog",
+      "phonemes": [
+        "d",
+        "o",
+        "g"
+      ],
+      "unlock_group": 3,
+      "art": {
+        "emoji": "🐶"
+      },
+      "audio": "aud.word.dog",
+      "one_sound_neighbors": [
+        "log",
+        "fog"
+      ]
+    },
+    {
+      "word": "log",
+      "phonemes": [
+        "l",
+        "o",
+        "g"
+      ],
+      "unlock_group": 3,
+      "art": {
+        "emoji": "🪵"
+      },
+      "audio": "aud.word.log",
+      "one_sound_neighbors": [
+        "dog",
+        "fog"
+      ]
+    },
+    {
+      "word": "pig",
+      "phonemes": [
+        "p",
+        "i",
+        "g"
+      ],
+      "unlock_group": 3,
+      "art": {
+        "emoji": "🐷"
+      },
+      "audio": "aud.word.pig",
+      "one_sound_neighbors": [
+        "pit",
+        "pin"
+      ]
+    },
+    {
+      "word": "bat",
+      "phonemes": [
+        "b",
+        "a",
+        "t"
+      ],
+      "unlock_group": 3,
+      "art": {
+        "emoji": "🦇"
+      },
+      "audio": "aud.word.bat",
+      "one_sound_neighbors": [
+        "sat",
+        "pat",
+        "cat",
+        "hat",
+        "rat",
+        "bag"
+      ]
+    },
+    {
+      "word": "bag",
+      "phonemes": [
+        "b",
+        "a",
+        "g"
+      ],
+      "unlock_group": 3,
+      "art": {
+        "emoji": "👜"
+      },
+      "audio": "aud.word.bag",
+      "one_sound_neighbors": [
+        "bug",
+        "bat"
+      ]
+    },
+    {
+      "word": "fog",
+      "phonemes": [
+        "f",
+        "o",
+        "g"
+      ],
+      "unlock_group": 3,
+      "art": {
+        "emoji": "🌫️"
+      },
+      "audio": "aud.word.fog",
+      "one_sound_neighbors": [
+        "dog",
+        "log",
+        "fox"
+      ]
+    },
+    {
+      "word": "fan",
+      "phonemes": [
+        "f",
+        "a",
+        "n"
+      ],
+      "unlock_group": 3,
+      "art": null,
+      "audio": "aud.word.fan",
+      "one_sound_neighbors": [
+        "tan",
+        "pan",
+        "can",
+        "van"
+      ]
+    },
+    {
+      "word": "lid",
+      "phonemes": [
+        "l",
+        "i",
+        "d"
+      ],
+      "unlock_group": 3,
+      "art": null,
+      "audio": "aud.word.lid",
+      "one_sound_neighbors": [
+        "kid"
+      ]
+    },
+    {
+      "word": "jet",
+      "phonemes": [
+        "j",
+        "e",
+        "t"
+      ],
+      "unlock_group": 4,
+      "art": {
+        "emoji": "✈️"
+      },
+      "audio": "aud.word.jet",
+      "one_sound_neighbors": []
+    },
+    {
+      "word": "web",
+      "phonemes": [
+        "w",
+        "e",
+        "b"
+      ],
+      "unlock_group": 4,
+      "art": {
+        "emoji": "🕸️"
+      },
+      "audio": "aud.word.web",
+      "one_sound_neighbors": []
+    },
+    {
+      "word": "van",
+      "phonemes": [
+        "v",
+        "a",
+        "n"
+      ],
+      "unlock_group": 4,
+      "art": {
+        "emoji": "🚐"
+      },
+      "audio": "aud.word.van",
+      "one_sound_neighbors": [
+        "tan",
+        "pan",
+        "can",
+        "fan"
+      ]
+    },
+    {
+      "word": "box",
+      "phonemes": [
+        "b",
+        "o",
+        "x"
+      ],
+      "unlock_group": 4,
+      "art": {
+        "emoji": "📦"
+      },
+      "audio": "aud.word.box",
+      "one_sound_neighbors": [
+        "fox"
+      ]
+    },
+    {
+      "word": "fox",
+      "phonemes": [
+        "f",
+        "o",
+        "x"
+      ],
+      "unlock_group": 4,
+      "art": {
+        "emoji": "🦊"
+      },
+      "audio": "aud.word.fox",
+      "one_sound_neighbors": [
+        "fog",
+        "box"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,615 @@
+{
+  "_note": "Logic and puzzles.",
+  "schema_version": 1,
+  "templates": [
+    {
+      "template_id": "logic/pattern-ab",
+      "family": "logic-puzzles",
+      "generator": "pattern",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.PAT.ab"
+      ],
+      "skill_params": {
+        "L.K.PAT.ab": {
+          "kind": "ab"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/pattern-abb",
+      "family": "logic-puzzles",
+      "generator": "pattern",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.PAT.abb"
+      ],
+      "skill_params": {
+        "L.K.PAT.abb": {
+          "kind": "abb"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/pattern-abc",
+      "family": "logic-puzzles",
+      "generator": "pattern",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.PAT.abc"
+      ],
+      "skill_params": {
+        "L.K.PAT.abc": {
+          "kind": "abc"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/pattern-growing",
+      "family": "logic-puzzles",
+      "generator": "pattern",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.PAT.growing"
+      ],
+      "skill_params": {
+        "L.K.PAT.growing": {
+          "kind": "growing"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/pattern-missing",
+      "family": "logic-puzzles",
+      "generator": "pattern",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.PAT.missing"
+      ],
+      "skill_params": {
+        "L.K.PAT.missing": {
+          "kind": "missing"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/sort-rule",
+      "family": "logic-puzzles",
+      "generator": "sort-rule",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.SRT.rule"
+      ],
+      "skill_params": {
+        "L.K.SRT.rule": {}
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/odd-one",
+      "family": "logic-puzzles",
+      "generator": "odd-one",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.SRT.odd"
+      ],
+      "skill_params": {
+        "L.K.SRT.odd": {}
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/same-different",
+      "family": "logic-puzzles",
+      "generator": "same-different",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.SRT.same"
+      ],
+      "skill_params": {
+        "L.K.SRT.same": {}
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/height",
+      "family": "logic-puzzles",
+      "generator": "height-order",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.ORD.height"
+      ],
+      "skill_params": {
+        "L.K.ORD.height": {}
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/order-events",
+      "family": "logic-puzzles",
+      "generator": "order-events",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.ORD.first"
+      ],
+      "skill_params": {
+        "L.K.ORD.first": {}
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/shape-fit",
+      "family": "logic-puzzles",
+      "generator": "shape-fit",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.SPA.fit"
+      ],
+      "skill_params": {
+        "L.K.SPA.fit": {}
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/turn-match",
+      "family": "logic-puzzles",
+      "generator": "turn-match",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.SPA.turn"
+      ],
+      "skill_params": {
+        "L.K.SPA.turn": {}
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/shadow",
+      "family": "logic-puzzles",
+      "generator": "shadow-match",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.SPA.shadow"
+      ],
+      "skill_params": {
+        "L.K.SPA.shadow": {}
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/grid-2",
+      "family": "logic-puzzles",
+      "generator": "grid-puzzle",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.SPA.grid2"
+      ],
+      "skill_params": {
+        "L.K.SPA.grid2": {
+          "kind": "2"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/grid-3",
+      "family": "logic-puzzles",
+      "generator": "grid-puzzle",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.SPA.grid3"
+      ],
+      "skill_params": {
+        "L.K.SPA.grid3": {
+          "kind": "3"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/arrows",
+      "family": "logic-puzzles",
+      "generator": "arrow-path",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.SPA.arrows"
+      ],
+      "skill_params": {
+        "L.K.SPA.arrows": {}
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "logic/if-then",
+      "family": "logic-puzzles",
+      "generator": "if-then",
+      "answer_type": "tap-choice",
+      "skills": [
+        "L.K.ORD.ifthen"
+      ],
+      "skill_params": {
+        "L.K.ORD.ifthen": {}
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    }
+  ]
+}

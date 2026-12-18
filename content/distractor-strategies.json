@@ -1,0 +1,84 @@
+{
+  "_note": "Named distractor strategies used by templates. All are design choices.",
+  "strategies": [
+    {
+      "id": "near-numbers",
+      "description": "Numbers one or two away from the answer, inside the allowed range, no duplicates.",
+      "params": [
+        "min",
+        "max"
+      ]
+    },
+    {
+      "id": "look-alike-numerals",
+      "description": "Numerals that look alike: 6/9, 2/5, 12/21, 13/31 and similar reversals.",
+      "params": [
+        "table"
+      ]
+    },
+    {
+      "id": "operation-confusion",
+      "description": "An addend, or the result of the other operation.",
+      "params": []
+    },
+    {
+      "id": "size-bias-trap",
+      "description": "For group comparisons: the smaller group uses larger or more spread-out objects.",
+      "params": [
+        "min_tier"
+      ]
+    },
+    {
+      "id": "look-alike-letters",
+      "description": "Visually similar letters (b/d, p/q, b/p, m/n, u/n, i/l), only from introduced letters plus the target group.",
+      "params": [
+        "introduced_groups"
+      ]
+    },
+    {
+      "id": "sound-confusables",
+      "description": "Letters whose sounds are easy to mix up (b/p, d/t, m/n, f/v), only from introduced letters.",
+      "params": [
+        "introduced_groups"
+      ]
+    },
+    {
+      "id": "same-onset-different-rime",
+      "description": "For rhyme items: non-rhyming words that start with the same sound.",
+      "params": []
+    },
+    {
+      "id": "minimal-pair-word",
+      "description": "Words from the bank that differ from the answer by exactly one phoneme (cat/cap/cup).",
+      "params": [
+        "bank",
+        "max_unlock_group"
+      ]
+    },
+    {
+      "id": "visually-similar-words",
+      "description": "Words from sets already introduced with small edit distance (was/saw, no/on, he/we).",
+      "params": [
+        "max_edit_distance",
+        "sets"
+      ]
+    },
+    {
+      "id": "shape-look-alike",
+      "description": "Shapes easy to confuse: square/rectangle, triangle variants, including rotated squares.",
+      "params": []
+    },
+    {
+      "id": "opposite-position-word",
+      "description": "Opposite or neighboring position word (above vs below, in front of vs behind).",
+      "params": []
+    },
+    {
+      "id": "plausible-other-picture",
+      "description": "Pictures from the same book or topic that are not the answer.",
+      "params": [
+        "source"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "_note": "Audio clip registry. Clips are bundled files that the service worker caches for offline use. Entries are examples; counts are estimates. status \"needs-recording\" means the file does not exist yet.",
+  "format": {
+    "default": "mp3 mono",
+    "note": "Chosen for wide support; other formats not tested."
+  },
+  "clips": [
+    {
+      "id": "aud.num.7",
+      "kind": "number",
+      "text": "seven",
+      "file": "audio/num/7.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.letter.m",
+      "kind": "letter-name",
+      "text": "em",
+      "file": "audio/letter/m.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.s",
+      "kind": "phoneme",
+      "phoneme": "/s/",
+      "continuous": true,
+      "file": "audio/phon/s.mp3",
+      "stretched_file": "audio/phon/s_stretched.mp3",
+      "record_note": "Say the sound alone with no vowel added (not \"suh\"). Hold about one second.",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.b",
+      "kind": "phoneme",
+      "phoneme": "/b/",
+      "continuous": false,
+      "file": "audio/phon/b.mp3",
+      "record_note": "Short and clipped, no vowel added where possible.",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phon.a_short",
+      "kind": "phoneme",
+      "phoneme": "short a (as in apple)",
+      "continuous": true,
+      "file": "audio/phon/a_short.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.word.the",
+      "kind": "word",
+      "text": "the",
+      "file": "audio/word/the.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.noun_plural.apple",
+      "kind": "noun-plural",
+      "text": "apples",
+      "file": "audio/noun/apples.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.phrase.how_many",
+      "kind": "phrase",
+      "text": "How many?",
+      "file": "audio/phrase/how_many.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.feedback.try_again",
+      "kind": "feedback",
+      "text": "Try again!",
+      "file": "audio/feedback/try_again.mp3",
+      "status": "needs-recording"
+    },
+    {
+      "id": "aud.story.kite",
+      "kind": "passage",
+      "text": "Mia has a red kite. ...",
+      "file": "audio/story/kite.mp3",
+      "sentence_marks_ms": null,
+      "status": "needs-recording",
+      "note": "One file per passage; sentence timing is optional and added later for highlighting."
+    }
+  ],
+  "sequences": {
+    "note": "Phoneme blending plays phoneme clips in order with a configurable gap, for example /s/ /u/ /n/ with 300 ms gaps. Math stories play short clips in sequence. Both avoid recording every new item.",
+    "example": {
+      "id": "seq.blend.sun",
+      "clips": [
+        "aud.phon.s",
+        "aud.phon.u_short",
+        "aud.phon.n"
+      ],
+      "gap_ms": 300,
+      "then": "aud.word.sun"
+    }
+  },
+  "estimated_clip_counts": {
+    "numbers 0-100": 101,
+    "letter names": 26,
+    "letter sounds incl. long vowels": 31,
+    "words (Dolch 92 + picture/CVC words, overlap removed)": 250,
+    "noun plurals and names for stories": 45,
+    "instruction and feedback phrases": 110,
+    "passages (stories and information texts)": 30,
+    "vocabulary definitions": 80
+  },
+  "fallback": "speechSynthesis for text with no clip (the nickname, anything new during development). Never used for isolated sounds."
+}

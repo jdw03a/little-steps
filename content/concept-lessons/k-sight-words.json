@@ -1,0 +1,268 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.sight-words",
+  "title": "Words we know by heart",
+  "grade": "K",
+  "subject": "Reading",
+  "summary": "Some words, like the and and, we learn by looking at the whole word.",
+  "covers": [
+    "skill:R.K.RF3.sight-set-1",
+    "skill:R.K.RF3.sight-set-2",
+    "skill:R.K.RF3.sight-set-3"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "Some words we remember whole.",
+      "narration": {
+        "text": "Some words show up all the time. We learn to read them quickly, as a whole word.",
+        "clip_id": "aud.concept.sight-words.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "the",
+          "x": 50,
+          "y": 48,
+          "scale": 1.8
+        }
+      ]
+    },
+    {
+      "id": "the",
+      "duration_ms": 16000,
+      "caption": "This word is the.",
+      "narration": {
+        "text": "Look at the whole shape. T, h, e. We say the. We meet this word again and again.",
+        "clip_id": "aud.concept.sight-words.the"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "t",
+            "h",
+            "e"
+          ],
+          "joined": true
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "s",
+          "kind": "text",
+          "text": "the",
+          "x": 50,
+          "y": 72,
+          "scale": 1.3
+        }
+      ]
+    },
+    {
+      "id": "and",
+      "duration_ms": 18000,
+      "caption": "This word is and.",
+      "narration": {
+        "text": "A, n, d. The word is and. It joins ideas. The cat and the dog.",
+        "clip_id": "aud.concept.sight-words.and"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "a",
+            "n",
+            "d"
+          ],
+          "joined": true
+        }
+      ]
+    },
+    {
+      "id": "see",
+      "duration_ms": 18000,
+      "caption": "This word is see.",
+      "narration": {
+        "text": "S, e, e. We say see. I see a cat.",
+        "clip_id": "aud.concept.sight-words.see"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "I see",
+          "lines": [
+            "I see a cat."
+          ],
+          "shown": 1
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "duration_ms": 18000,
+      "caption": "Look, say, spell, say.",
+      "narration": {
+        "text": "A way to learn one: look at the word, say it, name the letters, then say it again.",
+        "clip_id": "aud.concept.sight-words.practice"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "look",
+          "x": 22,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 2000,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "say",
+          "x": 42,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "c",
+          "kind": "text",
+          "text": "spell",
+          "x": 62,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 6000,
+          "op": "show",
+          "id": "d",
+          "kind": "text",
+          "text": "say",
+          "x": 82,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Which word is the?",
+      "narration": {
+        "text": "Your turn. Which word is the?",
+        "clip_id": "aud.concept.sight-words.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "q",
+          "kind": "text",
+          "text": "find the",
+          "x": 50,
+          "y": 40,
+          "scale": 1.2
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which word is the?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "the"
+          },
+          {
+            "id": "1",
+            "label": "and"
+          },
+          {
+            "id": "2",
+            "label": "see"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. That word is the.",
+        "gently": "The word is t, h, e. The."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Which word is and?",
+      "narration": {
+        "text": "Which word is and?",
+        "clip_id": "aud.concept.sight-words.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "and"
+          ],
+          "joined": true
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which word is and?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "see"
+          },
+          {
+            "id": "1",
+            "label": "and"
+          },
+          {
+            "id": "2",
+            "label": "to"
+          }
+        ],
+        "correct_ids": [
+          "1"
+        ],
+        "praise": "Yes. That word is and.",
+        "gently": "And is a, n, d."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Look at the whole word.",
+      "narration": {
+        "text": "Learn these words by heart. Look, say, and meet them again in books.",
+        "clip_id": "aud.concept.sight-words.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "the   and   see",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

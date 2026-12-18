@@ -1,0 +1,302 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.which-is-more",
+  "title": "Which has more?",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "Compare groups and numerals. One more is the next number.",
+  "covers": [
+    "skill:M.K.CC.compare-groups-match",
+    "skill:M.K.CC.compare-groups-count",
+    "skill:M.K.CC.compare-numerals-10",
+    "skill:M.K.CC.one-more"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "More means a bigger number.",
+      "narration": {
+        "text": "We can ask which has more. More means the bigger number of things.",
+        "clip_id": "aud.concept.which-is-more.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "compare",
+          "left": [
+            "3 apples"
+          ],
+          "right": [
+            "5 apples"
+          ],
+          "mark": ""
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "duration_ms": 16000,
+      "caption": "Five is more than three.",
+      "narration": {
+        "text": "Match them in lines. Two apples have no partner. Five is more than three.",
+        "clip_id": "aud.concept.which-is-more.match"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 18,
+          "y": 36
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 32,
+          "y": 36
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 46,
+          "y": 36
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "d",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 18,
+          "y": 62
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "e",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 32,
+          "y": 62
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "f",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 46,
+          "y": 62
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "g",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 60,
+          "y": 62
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "h",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 74,
+          "y": 62
+        }
+      ]
+    },
+    {
+      "id": "numerals",
+      "duration_ms": 18000,
+      "caption": "8 is more than 5.",
+      "narration": {
+        "text": "We can compare numerals too. Eight is more than five, because eight comes later when we count.",
+        "clip_id": "aud.concept.which-is-more.numerals"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "5",
+          "x": 30,
+          "y": 48,
+          "scale": 1.8
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "8",
+          "x": 70,
+          "y": 48,
+          "scale": 1.8
+        },
+        {
+          "at_ms": 6000,
+          "op": "show",
+          "id": "m",
+          "kind": "text",
+          "text": "8 is more",
+          "x": 50,
+          "y": 70,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "one-more",
+      "duration_ms": 18000,
+      "caption": "One more than 6 is 7.",
+      "narration": {
+        "text": "One more means the next number. One more than six is seven.",
+        "clip_id": "aud.concept.which-is-more.one-more"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "number-line",
+          "min": 0,
+          "max": 10,
+          "marker": 6
+        },
+        {
+          "at_ms": 8000,
+          "op": "number-line",
+          "min": 0,
+          "max": 10,
+          "marker": 7
+        }
+      ]
+    },
+    {
+      "id": "less",
+      "duration_ms": 18000,
+      "caption": "Less means the smaller number.",
+      "narration": {
+        "text": "The other group has less. Three is less than five. Both words compare.",
+        "clip_id": "aud.concept.which-is-more.less"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "compare",
+          "left": [
+            "3"
+          ],
+          "right": [
+            "5"
+          ],
+          "mark": "right"
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Which is more, 4 or 7?",
+      "narration": {
+        "text": "Your turn. Which numeral is more, four or seven?",
+        "clip_id": "aud.concept.which-is-more.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "q",
+          "kind": "text",
+          "text": "4   or   7",
+          "x": 50,
+          "y": 48,
+          "scale": 1.6
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which is more?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "4"
+          },
+          {
+            "id": "1",
+            "label": "7"
+          },
+          {
+            "id": "2",
+            "label": "they are the same"
+          }
+        ],
+        "correct_ids": [
+          "1"
+        ],
+        "praise": "Yes. Seven is more than four.",
+        "gently": "Seven is more than four."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "What is one more than 5?",
+      "narration": {
+        "text": "What is one more than five? Type the number.",
+        "clip_id": "aud.concept.which-is-more.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "number-line",
+          "min": 0,
+          "max": 10,
+          "marker": 5
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "One more than 5",
+        "numeric_answer": 6,
+        "max_digits": 1,
+        "praise": "Yes. One more than five is six.",
+        "gently": "One more than five is six."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "More, less, or one more.",
+      "narration": {
+        "text": "More is the bigger number. One more is the next number.",
+        "clip_id": "aud.concept.which-is-more.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "More means bigger",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

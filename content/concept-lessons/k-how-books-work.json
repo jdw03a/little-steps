@@ -1,0 +1,225 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.how-books-work",
+  "title": "How books work",
+  "grade": "K",
+  "subject": "Reading",
+  "summary": "Print goes left to right, words have spaces, and a book has a front and a title.",
+  "covers": [
+    "skill:R.K.RF1.print-direction",
+    "skill:R.K.RF1.speech-to-print",
+    "skill:R.K.RF1.word-spaces",
+    "skill:R.K.RI.book-parts"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "Print carries the words we say.",
+      "narration": {
+        "text": "The marks on a page are the words we say. We start at the top left.",
+        "clip_id": "aud.concept.how-books-work.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "My Cat",
+          "lines": [
+            "The cat sat."
+          ],
+          "shown": 0
+        }
+      ]
+    },
+    {
+      "id": "direction",
+      "duration_ms": 16000,
+      "caption": "Read left to right, top to bottom.",
+      "narration": {
+        "text": "We read the first word on the left, then move right. The next line is under that.",
+        "clip_id": "aud.concept.how-books-work.direction"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "My Cat",
+          "lines": [
+            "The cat sat.",
+            "It ran."
+          ],
+          "shown": 1
+        },
+        {
+          "at_ms": 6000,
+          "op": "book",
+          "title": "My Cat",
+          "lines": [
+            "The cat sat.",
+            "It ran."
+          ],
+          "shown": 2
+        }
+      ]
+    },
+    {
+      "id": "spaces",
+      "duration_ms": 18000,
+      "caption": "Spaces show where words stop.",
+      "narration": {
+        "text": "The cat sat. There are three words. The spaces split them.",
+        "clip_id": "aud.concept.how-books-work.spaces"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "The  cat  sat",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "cover",
+      "duration_ms": 18000,
+      "caption": "The front cover tells the title.",
+      "narration": {
+        "text": "The front cover is the outside we see first. The title is the name of the book. The back cover is the other side.",
+        "clip_id": "aud.concept.how-books-work.cover"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "My Cat",
+          "lines": [
+            "front cover",
+            "title: My Cat"
+          ],
+          "shown": 2
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "duration_ms": 18000,
+      "caption": "One spoken word, one written word.",
+      "narration": {
+        "text": "When I say cat, I point to the written word cat. Speech and print match.",
+        "clip_id": "aud.concept.how-books-work.match"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "cat",
+          "x": 50,
+          "y": 48,
+          "scale": 1.6
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Which word do we read first?",
+      "narration": {
+        "text": "Your turn. We start on the left. Which word comes first?",
+        "clip_id": "aud.concept.how-books-work.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "The   cat   sat",
+          "x": 50,
+          "y": 46,
+          "scale": 1.2
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which word do we read first?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "sat"
+          },
+          {
+            "id": "1",
+            "label": "The"
+          },
+          {
+            "id": "2",
+            "label": "cat"
+          }
+        ],
+        "correct_ids": [
+          "1"
+        ],
+        "praise": "Yes. We start at the left. The comes first.",
+        "gently": "We start at the left. The comes first."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "How many words?",
+      "narration": {
+        "text": "How many words are in: I see. Type the number.",
+        "clip_id": "aud.concept.how-books-work.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "I  see",
+          "x": 50,
+          "y": 48,
+          "scale": 1.4
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "How many words in: I see",
+        "numeric_answer": 2,
+        "max_digits": 1,
+        "praise": "Yes. I and see are two words.",
+        "gently": "I and see are two words."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Left to right. Spaces make words.",
+      "narration": {
+        "text": "Start at the top left. Move right. Spaces show the words.",
+        "clip_id": "aud.concept.how-books-work.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "Remember",
+          "lines": [
+            "Left to right."
+          ],
+          "shown": 1
+        }
+      ]
+    }
+  ]
+}

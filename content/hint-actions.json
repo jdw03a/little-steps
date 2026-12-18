@@ -1,0 +1,53 @@
+{
+  "_note": "Scaffold actions a template can name. Every item has hint level 1 and level 2; level 2 always ends by showing and saying the answer.",
+  "actions": [
+    {
+      "id": "replay-audio",
+      "description": "Play the prompt again."
+    },
+    {
+      "id": "replay-slow",
+      "description": "Play the prompt slowly; continuous sounds are stretched using the stretched clip variant."
+    },
+    {
+      "id": "count-along-animation",
+      "description": "Highlight each object and say its number."
+    },
+    {
+      "id": "highlight-target",
+      "description": "Pulse the correct object or the reference object."
+    },
+    {
+      "id": "reveal-picture-support",
+      "description": "Show a picture for a word or number."
+    },
+    {
+      "id": "reduce-choices",
+      "description": "Remove one wrong choice (3 becomes 2)."
+    },
+    {
+      "id": "auto-pair-lines",
+      "description": "Draw the pairing lines for a comparison."
+    },
+    {
+      "id": "stroke-animation",
+      "description": "Animated pen shows stroke order."
+    },
+    {
+      "id": "snap-guides",
+      "description": "Show snap points or ghost slots."
+    },
+    {
+      "id": "sound-by-sound",
+      "description": "Play each letter sound in order, then the blended word."
+    },
+    {
+      "id": "replay-evidence-sentence",
+      "description": "Replay the sentence that contains the answer (stories and informational texts)."
+    },
+    {
+      "id": "show-answer-with-audio",
+      "description": "Show and say the correct answer; item may return later."
+    }
+  ]
+}

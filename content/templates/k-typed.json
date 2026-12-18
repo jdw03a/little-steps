@@ -1,0 +1,932 @@
+{
+  "_note": "Harder typed-answer modules. Picture flavor comes before the straight equation. Answers stay within 2 digits.",
+  "schema_version": 1,
+  "templates": [
+    {
+      "template_id": "typed/count-next-picture",
+      "family": "count-sequence",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.CC.count-10",
+        "M.K.CC.count-20",
+        "M.K.CC.count-on-10",
+        "M.K.CC.count-on-20",
+        "M.K.CC.skip-2",
+        "M.K.CC.skip-5"
+      ],
+      "skill_params": {
+        "M.K.CC.count-10": {
+          "flavor": "picture",
+          "kind": "next",
+          "min": 1,
+          "max": 10,
+          "from": "sequence"
+        },
+        "M.K.CC.count-20": {
+          "flavor": "picture",
+          "kind": "next",
+          "min": 1,
+          "max": 20,
+          "from": "sequence"
+        },
+        "M.K.CC.count-on-10": {
+          "flavor": "picture",
+          "kind": "next",
+          "min": 1,
+          "max": 10,
+          "from": "count-on"
+        },
+        "M.K.CC.count-on-20": {
+          "flavor": "picture",
+          "kind": "next",
+          "min": 1,
+          "max": 20,
+          "from": "count-on"
+        },
+        "M.K.CC.skip-2": {
+          "flavor": "picture",
+          "kind": "next",
+          "min": 2,
+          "max": 20,
+          "step": 2,
+          "from": "sequence",
+          "max_digits": 2
+        },
+        "M.K.CC.skip-5": {
+          "flavor": "picture",
+          "kind": "next",
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "from": "sequence",
+          "max_digits": 3
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/count-next-equation",
+      "family": "count-sequence",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.CC.count-10",
+        "M.K.CC.count-20",
+        "M.K.CC.count-on-10",
+        "M.K.CC.count-on-20",
+        "M.K.CC.skip-2",
+        "M.K.CC.skip-5"
+      ],
+      "skill_params": {
+        "M.K.CC.count-10": {
+          "flavor": "equation",
+          "kind": "next",
+          "min": 1,
+          "max": 10,
+          "from": "sequence"
+        },
+        "M.K.CC.count-20": {
+          "flavor": "equation",
+          "kind": "next",
+          "min": 1,
+          "max": 20,
+          "from": "sequence"
+        },
+        "M.K.CC.count-on-10": {
+          "flavor": "equation",
+          "kind": "next",
+          "min": 1,
+          "max": 10,
+          "from": "count-on"
+        },
+        "M.K.CC.count-on-20": {
+          "flavor": "equation",
+          "kind": "next",
+          "min": 1,
+          "max": 20,
+          "from": "count-on"
+        },
+        "M.K.CC.skip-2": {
+          "flavor": "equation",
+          "kind": "next",
+          "min": 2,
+          "max": 20,
+          "step": 2,
+          "from": "sequence",
+          "max_digits": 2
+        },
+        "M.K.CC.skip-5": {
+          "flavor": "equation",
+          "kind": "next",
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "from": "sequence",
+          "max_digits": 3
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/count-picture",
+      "family": "object-counting",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.CC.how-many-10",
+        "M.K.CC.how-many-20-line",
+        "M.K.CC.subitize-5"
+      ],
+      "skill_params": {
+        "M.K.CC.how-many-10": {
+          "flavor": "picture",
+          "kind": "count",
+          "min": 1,
+          "max": 10
+        },
+        "M.K.CC.how-many-20-line": {
+          "flavor": "picture",
+          "kind": "count",
+          "min": 8,
+          "max": 20
+        },
+        "M.K.CC.subitize-5": {
+          "flavor": "picture",
+          "kind": "count",
+          "min": 1,
+          "max": 5
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/one-more-picture",
+      "family": "object-counting",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.CC.one-more"
+      ],
+      "skill_params": {
+        "M.K.CC.one-more": {
+          "flavor": "picture",
+          "kind": "one-more",
+          "min": 1,
+          "max": 9
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/one-more-equation",
+      "family": "object-counting",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.CC.one-more"
+      ],
+      "skill_params": {
+        "M.K.CC.one-more": {
+          "flavor": "equation",
+          "kind": "one-more",
+          "min": 1,
+          "max": 9
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/add-picture",
+      "family": "add-subtract-stories",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.OA.join-act-out",
+        "M.K.OA.add-5-objects",
+        "M.K.OA.word-add-5",
+        "M.K.OA.fluent-add-5",
+        "M.K.OA.add-10",
+        "M.K.OA.word-10"
+      ],
+      "skill_params": {
+        "M.K.OA.join-act-out": {
+          "flavor": "picture",
+          "kind": "add",
+          "max_sum": 5
+        },
+        "M.K.OA.add-5-objects": {
+          "flavor": "picture",
+          "kind": "add",
+          "max_sum": 5
+        },
+        "M.K.OA.word-add-5": {
+          "flavor": "picture",
+          "kind": "add",
+          "max_sum": 5
+        },
+        "M.K.OA.fluent-add-5": {
+          "flavor": "picture",
+          "kind": "add",
+          "max_sum": 5
+        },
+        "M.K.OA.add-10": {
+          "flavor": "picture",
+          "kind": "add",
+          "max_sum": 10
+        },
+        "M.K.OA.word-10": {
+          "flavor": "picture",
+          "kind": "add",
+          "max_sum": 10
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/add-equation",
+      "family": "add-subtract-stories",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.OA.join-act-out",
+        "M.K.OA.add-5-objects",
+        "M.K.OA.word-add-5",
+        "M.K.OA.fluent-add-5",
+        "M.K.OA.add-10",
+        "M.K.OA.word-10"
+      ],
+      "skill_params": {
+        "M.K.OA.join-act-out": {
+          "flavor": "equation",
+          "kind": "add",
+          "max_sum": 5
+        },
+        "M.K.OA.add-5-objects": {
+          "flavor": "equation",
+          "kind": "add",
+          "max_sum": 5
+        },
+        "M.K.OA.word-add-5": {
+          "flavor": "equation",
+          "kind": "add",
+          "max_sum": 5
+        },
+        "M.K.OA.fluent-add-5": {
+          "flavor": "equation",
+          "kind": "add",
+          "max_sum": 5
+        },
+        "M.K.OA.add-10": {
+          "flavor": "equation",
+          "kind": "add",
+          "max_sum": 10
+        },
+        "M.K.OA.word-10": {
+          "flavor": "equation",
+          "kind": "add",
+          "max_sum": 10
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/sub-picture",
+      "family": "add-subtract-stories",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.OA.separate-act-out",
+        "M.K.OA.subtract-5-objects",
+        "M.K.OA.word-sub-5",
+        "M.K.OA.fluent-sub-5",
+        "M.K.OA.subtract-10",
+        "M.K.OA.word-10"
+      ],
+      "skill_params": {
+        "M.K.OA.separate-act-out": {
+          "flavor": "picture",
+          "kind": "sub",
+          "max_start": 5
+        },
+        "M.K.OA.subtract-5-objects": {
+          "flavor": "picture",
+          "kind": "sub",
+          "max_start": 5
+        },
+        "M.K.OA.word-sub-5": {
+          "flavor": "picture",
+          "kind": "sub",
+          "max_start": 5
+        },
+        "M.K.OA.fluent-sub-5": {
+          "flavor": "picture",
+          "kind": "sub",
+          "max_start": 5
+        },
+        "M.K.OA.subtract-10": {
+          "flavor": "picture",
+          "kind": "sub",
+          "max_start": 10
+        },
+        "M.K.OA.word-10": {
+          "flavor": "picture",
+          "kind": "sub",
+          "max_start": 10
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/sub-equation",
+      "family": "add-subtract-stories",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.OA.separate-act-out",
+        "M.K.OA.subtract-5-objects",
+        "M.K.OA.word-sub-5",
+        "M.K.OA.fluent-sub-5",
+        "M.K.OA.subtract-10",
+        "M.K.OA.word-10"
+      ],
+      "skill_params": {
+        "M.K.OA.separate-act-out": {
+          "flavor": "equation",
+          "kind": "sub",
+          "max_start": 5
+        },
+        "M.K.OA.subtract-5-objects": {
+          "flavor": "equation",
+          "kind": "sub",
+          "max_start": 5
+        },
+        "M.K.OA.word-sub-5": {
+          "flavor": "equation",
+          "kind": "sub",
+          "max_start": 5
+        },
+        "M.K.OA.fluent-sub-5": {
+          "flavor": "equation",
+          "kind": "sub",
+          "max_start": 5
+        },
+        "M.K.OA.subtract-10": {
+          "flavor": "equation",
+          "kind": "sub",
+          "max_start": 10
+        },
+        "M.K.OA.word-10": {
+          "flavor": "equation",
+          "kind": "sub",
+          "max_start": 10
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/missing-picture",
+      "family": "decompose-make-ten",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.OA.decompose-5",
+        "M.K.OA.decompose-10"
+      ],
+      "skill_params": {
+        "M.K.OA.decompose-5": {
+          "flavor": "picture",
+          "kind": "missing",
+          "max_total": 5
+        },
+        "M.K.OA.decompose-10": {
+          "flavor": "picture",
+          "kind": "missing",
+          "max_total": 10
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/missing-equation",
+      "family": "decompose-make-ten",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.OA.decompose-5",
+        "M.K.OA.decompose-10"
+      ],
+      "skill_params": {
+        "M.K.OA.decompose-5": {
+          "flavor": "equation",
+          "kind": "missing",
+          "max_total": 5
+        },
+        "M.K.OA.decompose-10": {
+          "flavor": "equation",
+          "kind": "missing",
+          "max_total": 10
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/make10-picture",
+      "family": "decompose-make-ten",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.OA.make-10"
+      ],
+      "skill_params": {
+        "M.K.OA.make-10": {
+          "flavor": "picture",
+          "kind": "make10"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/make10-equation",
+      "family": "decompose-make-ten",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.OA.make-10"
+      ],
+      "skill_params": {
+        "M.K.OA.make-10": {
+          "flavor": "equation",
+          "kind": "make10"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/teen-picture",
+      "family": "teens-ten-and-ones",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.NBT.teens-build",
+        "M.K.NBT.teens-numeral",
+        "M.K.NBT.teens-equation"
+      ],
+      "skill_params": {
+        "M.K.NBT.teens-build": {
+          "flavor": "picture",
+          "kind": "teen",
+          "min": 11,
+          "max": 19
+        },
+        "M.K.NBT.teens-numeral": {
+          "flavor": "picture",
+          "kind": "teen",
+          "min": 11,
+          "max": 19
+        },
+        "M.K.NBT.teens-equation": {
+          "flavor": "picture",
+          "kind": "teen",
+          "min": 11,
+          "max": 19
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "typed/teen-equation",
+      "family": "teens-ten-and-ones",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.NBT.teens-build",
+        "M.K.NBT.teens-numeral",
+        "M.K.NBT.teens-equation"
+      ],
+      "skill_params": {
+        "M.K.NBT.teens-build": {
+          "flavor": "equation",
+          "kind": "teen",
+          "min": 11,
+          "max": 19
+        },
+        "M.K.NBT.teens-numeral": {
+          "flavor": "equation",
+          "kind": "teen",
+          "min": 11,
+          "max": 19
+        },
+        "M.K.NBT.teens-equation": {
+          "flavor": "equation",
+          "kind": "teen",
+          "min": 11,
+          "max": 19
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "family": "count-sequence",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.CC.skip-2",
+        "M.K.CC.skip-5"
+      ],
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      },
+      "template_id": "typed/count-gap-picture",
+      "skill_params": {
+        "M.K.CC.skip-2": {
+          "flavor": "picture",
+          "kind": "gap",
+          "min": 2,
+          "max": 20,
+          "step": 2,
+          "from": "sequence",
+          "max_digits": 2
+        },
+        "M.K.CC.skip-5": {
+          "flavor": "picture",
+          "kind": "gap",
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "from": "sequence",
+          "max_digits": 3
+        }
+      },
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ]
+    },
+    {
+      "family": "count-sequence",
+      "generator": "number-pad",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.CC.skip-2",
+        "M.K.CC.skip-5"
+      ],
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      },
+      "template_id": "typed/count-gap-equation",
+      "skill_params": {
+        "M.K.CC.skip-2": {
+          "flavor": "equation",
+          "kind": "gap",
+          "min": 2,
+          "max": 20,
+          "step": 2,
+          "from": "sequence",
+          "max_digits": 2
+        },
+        "M.K.CC.skip-5": {
+          "flavor": "equation",
+          "kind": "gap",
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "from": "sequence",
+          "max_digits": 3
+        }
+      },
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ]
+    }
+  ]
+}

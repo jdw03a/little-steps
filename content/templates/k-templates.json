@@ -1,0 +1,3248 @@
+{
+  "_note": "Playable K templates. One generator name per activity. Skill ranges live in skill_params so new grades are data.",
+  "schema_version": 1,
+  "templates": [
+    {
+      "template_id": "count-sequence/next-number",
+      "family": "count-sequence",
+      "generator": "next-number",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.CC.count-10",
+        "M.K.CC.count-20",
+        "M.K.CC.count-100-ones",
+        "M.K.CC.count-100-tens",
+        "M.K.CC.count-on-10",
+        "M.K.CC.count-on-20",
+        "M.K.CC.count-on-100",
+        "M.K.CC.skip-2",
+        "M.K.CC.skip-5"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.count-10": {
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "from": "sequence"
+        },
+        "M.K.CC.count-20": {
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "from": "sequence"
+        },
+        "M.K.CC.count-100-ones": {
+          "min": 20,
+          "max": 100,
+          "step": 1,
+          "from": "count-on"
+        },
+        "M.K.CC.count-100-tens": {
+          "min": 10,
+          "max": 100,
+          "step": 10,
+          "from": "sequence"
+        },
+        "M.K.CC.count-on-10": {
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "from": "count-on"
+        },
+        "M.K.CC.count-on-20": {
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "from": "count-on"
+        },
+        "M.K.CC.count-on-100": {
+          "min": 20,
+          "max": 100,
+          "step": 1,
+          "from": "count-on"
+        },
+        "M.K.CC.skip-2": {
+          "min": 2,
+          "max": 20,
+          "step": 2,
+          "from": "sequence"
+        },
+        "M.K.CC.skip-5": {
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "from": "sequence"
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$answer"
+      }
+    },
+    {
+      "template_id": "count-sequence/missing-number",
+      "family": "count-sequence",
+      "generator": "missing-number",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.CC.count-10",
+        "M.K.CC.count-20",
+        "M.K.CC.count-100-ones",
+        "M.K.CC.count-100-tens",
+        "M.K.CC.count-on-10",
+        "M.K.CC.count-on-20",
+        "M.K.CC.count-on-100",
+        "M.K.CC.skip-2",
+        "M.K.CC.skip-5"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.count-10": {
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "from": "sequence"
+        },
+        "M.K.CC.count-20": {
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "from": "sequence"
+        },
+        "M.K.CC.count-100-ones": {
+          "min": 20,
+          "max": 100,
+          "step": 1,
+          "from": "count-on"
+        },
+        "M.K.CC.count-100-tens": {
+          "min": 10,
+          "max": 100,
+          "step": 10,
+          "from": "sequence"
+        },
+        "M.K.CC.count-on-10": {
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "from": "count-on"
+        },
+        "M.K.CC.count-on-20": {
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "from": "count-on"
+        },
+        "M.K.CC.count-on-100": {
+          "min": 20,
+          "max": 100,
+          "step": 1,
+          "from": "count-on"
+        },
+        "M.K.CC.skip-2": {
+          "min": 2,
+          "max": 20,
+          "step": 2,
+          "from": "sequence"
+        },
+        "M.K.CC.skip-5": {
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "from": "sequence"
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$answer"
+      }
+    },
+    {
+      "template_id": "count-sequence/order-cards",
+      "family": "count-sequence",
+      "generator": "order-numbers",
+      "answer_type": "drag-order",
+      "skills": [
+        "M.K.CC.count-10",
+        "M.K.CC.count-20",
+        "M.K.CC.count-100-ones",
+        "M.K.CC.count-100-tens",
+        "M.K.CC.count-on-10",
+        "M.K.CC.count-on-20",
+        "M.K.CC.count-on-100"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.count-10": {
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "from": "sequence"
+        },
+        "M.K.CC.count-20": {
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "from": "sequence"
+        },
+        "M.K.CC.count-100-ones": {
+          "min": 20,
+          "max": 100,
+          "step": 1,
+          "from": "count-on"
+        },
+        "M.K.CC.count-100-tens": {
+          "min": 10,
+          "max": 100,
+          "step": 10,
+          "from": "sequence"
+        },
+        "M.K.CC.count-on-10": {
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "from": "count-on"
+        },
+        "M.K.CC.count-on-20": {
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "from": "count-on"
+        },
+        "M.K.CC.count-on-100": {
+          "min": 20,
+          "max": 100,
+          "step": 1,
+          "from": "count-on"
+        }
+      }
+    },
+    {
+      "template_id": "count-sequence/count-along",
+      "family": "count-sequence",
+      "generator": "count-along",
+      "answer_type": "tap-each",
+      "skills": [
+        "M.K.CC.count-10",
+        "M.K.CC.count-20",
+        "M.K.CC.count-100-tens"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 4
+        },
+        {
+          "tier": 2,
+          "choices": 5
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.count-10": {
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "from": "sequence"
+        },
+        "M.K.CC.count-20": {
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "from": "sequence"
+        },
+        "M.K.CC.count-100-tens": {
+          "min": 10,
+          "max": 100,
+          "step": 10,
+          "from": "sequence"
+        }
+      }
+    },
+    {
+      "template_id": "object-counting/tap-each",
+      "family": "object-counting",
+      "generator": "tap-objects",
+      "answer_type": "tap-each",
+      "skills": [
+        "M.K.CC.one-to-one-5"
+      ],
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.one-to-one-5": {
+          "min": 1,
+          "max": 5
+        }
+      }
+    },
+    {
+      "template_id": "object-counting/subitize",
+      "family": "object-counting",
+      "generator": "subitize",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.CC.subitize-5"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.subitize-5": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$n"
+      }
+    },
+    {
+      "template_id": "object-counting/how-many",
+      "family": "object-counting",
+      "generator": "how-many",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.CC.how-many-10",
+        "M.K.CC.how-many-20-line"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.how-many-10": {
+          "min": 1,
+          "max": 10
+        },
+        "M.K.CC.how-many-20-line": {
+          "min": 8,
+          "max": 20
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$n"
+      }
+    },
+    {
+      "template_id": "object-counting/same",
+      "family": "object-counting",
+      "generator": "same-or-different",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.CC.arrangement-same"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.arrangement-same": {
+          "min": 1,
+          "max": 8
+        }
+      }
+    },
+    {
+      "template_id": "object-counting/one-more",
+      "family": "object-counting",
+      "generator": "one-more",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.CC.one-more"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.one-more": {
+          "min": 1,
+          "max": 9
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$n"
+      }
+    },
+    {
+      "template_id": "object-counting/count-out",
+      "family": "object-counting",
+      "generator": "count-out",
+      "answer_type": "drag-count",
+      "skills": [
+        "M.K.CC.count-out-10",
+        "M.K.CC.count-out-20"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "snap-guides"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.count-out-10": {
+          "min": 1,
+          "max": 10
+        },
+        "M.K.CC.count-out-20": {
+          "min": 8,
+          "max": 16
+        }
+      }
+    },
+    {
+      "template_id": "numeral-skills/find",
+      "family": "numeral-skills",
+      "generator": "find-numeral",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.CC.numeral-id-10",
+        "M.K.CC.numeral-id-20"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.numeral-id-10": {
+          "min": 0,
+          "max": 10
+        },
+        "M.K.CC.numeral-id-20": {
+          "min": 11,
+          "max": 20
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$n"
+      }
+    },
+    {
+      "template_id": "numeral-skills/to-group",
+      "family": "numeral-skills",
+      "generator": "numeral-to-group",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.CC.match-qty-10",
+        "M.K.CC.match-qty-20"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.match-qty-10": {
+          "min": 1,
+          "max": 10
+        },
+        "M.K.CC.match-qty-20": {
+          "min": 11,
+          "max": 20
+        }
+      }
+    },
+    {
+      "template_id": "numeral-skills/zero",
+      "family": "numeral-skills",
+      "generator": "zero-which",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.CC.zero"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "numeral-skills/compare",
+      "family": "numeral-skills",
+      "generator": "compare-numerals",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.CC.compare-numerals-10"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.compare-numerals-10": {
+          "min": 0,
+          "max": 10
+        }
+      }
+    },
+    {
+      "template_id": "numeral-writing/trace",
+      "family": "numeral-writing",
+      "generator": "trace-numeral",
+      "answer_type": "trace",
+      "skills": [
+        "M.K.CC.write-10",
+        "M.K.CC.write-20"
+      ],
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "stroke-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.write-10": {
+          "min": 0,
+          "max": 9
+        },
+        "M.K.CC.write-20": {
+          "min": 10,
+          "max": 20
+        }
+      }
+    },
+    {
+      "template_id": "compare-groups/which-more",
+      "family": "compare-groups",
+      "generator": "which-more",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.CC.compare-groups-count"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.compare-groups-count": {
+          "min": 1,
+          "max": 9
+        }
+      }
+    },
+    {
+      "template_id": "compare-groups/match",
+      "family": "compare-groups",
+      "generator": "match-groups",
+      "answer_type": "match-pairs",
+      "skills": [
+        "M.K.CC.compare-groups-match"
+      ],
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "auto-pair-lines"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.CC.compare-groups-match": {
+          "min": 2,
+          "max": 5
+        }
+      }
+    },
+    {
+      "template_id": "add-subtract/join",
+      "family": "add-subtract-stories",
+      "generator": "join",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.OA.join-act-out",
+        "M.K.OA.add-5-objects",
+        "M.K.OA.word-add-5",
+        "M.K.OA.add-10",
+        "M.K.OA.word-10"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.OA.join-act-out": {
+          "max_sum": 5
+        },
+        "M.K.OA.add-5-objects": {
+          "max_sum": 5
+        },
+        "M.K.OA.word-add-5": {
+          "max_sum": 5
+        },
+        "M.K.OA.add-10": {
+          "max_sum": 10
+        },
+        "M.K.OA.word-10": {
+          "max_sum": 10
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$sum"
+      }
+    },
+    {
+      "template_id": "add-subtract/take",
+      "family": "add-subtract-stories",
+      "generator": "take-away",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.OA.separate-act-out",
+        "M.K.OA.subtract-5-objects",
+        "M.K.OA.word-sub-5",
+        "M.K.OA.subtract-10",
+        "M.K.OA.word-10"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.OA.separate-act-out": {
+          "max_start": 5
+        },
+        "M.K.OA.subtract-5-objects": {
+          "max_start": 5
+        },
+        "M.K.OA.word-sub-5": {
+          "max_start": 5
+        },
+        "M.K.OA.subtract-10": {
+          "max_start": 10
+        },
+        "M.K.OA.word-10": {
+          "max_start": 10
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$left"
+      }
+    },
+    {
+      "template_id": "equation-symbols/pick",
+      "family": "equation-symbols",
+      "generator": "equation",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.OA.equation-symbols"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.OA.equation-symbols": {
+          "max_sum": 5
+        }
+      }
+    },
+    {
+      "template_id": "number-facts/fact",
+      "family": "number-facts",
+      "generator": "fact",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.OA.fluent-add-5",
+        "M.K.OA.fluent-sub-5"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.OA.fluent-add-5": {
+          "op": "add",
+          "max_sum": 5
+        },
+        "M.K.OA.fluent-sub-5": {
+          "op": "sub",
+          "max_start": 5
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$answer"
+      }
+    },
+    {
+      "template_id": "decompose/split",
+      "family": "decompose-make-ten",
+      "generator": "split",
+      "answer_type": "drag-count",
+      "skills": [
+        "M.K.OA.decompose-5",
+        "M.K.OA.decompose-10"
+      ],
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "snap-guides"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.OA.decompose-5": {
+          "total": 5
+        },
+        "M.K.OA.decompose-10": {
+          "min": 6,
+          "max": 10
+        }
+      }
+    },
+    {
+      "template_id": "decompose/missing",
+      "family": "decompose-make-ten",
+      "generator": "missing-part",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.OA.decompose-5",
+        "M.K.OA.decompose-10"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.OA.decompose-5": {
+          "max_total": 5
+        },
+        "M.K.OA.decompose-10": {
+          "max_total": 10
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$missing"
+      }
+    },
+    {
+      "template_id": "decompose/make-10",
+      "family": "decompose-make-ten",
+      "generator": "ten-partner",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.OA.make-10"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$need"
+      }
+    },
+    {
+      "template_id": "teens/build-ten",
+      "family": "teens-ten-and-ones",
+      "generator": "build-ten",
+      "answer_type": "drag-count",
+      "skills": [
+        "M.K.NBT.ten-frame"
+      ],
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "snap-guides"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "teens/build",
+      "family": "teens-ten-and-ones",
+      "generator": "teen-build",
+      "answer_type": "drag-count",
+      "skills": [
+        "M.K.NBT.teens-build"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "snap-guides"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.NBT.teens-build": {
+          "min": 11,
+          "max": 19
+        }
+      }
+    },
+    {
+      "template_id": "teens/numeral",
+      "family": "teens-ten-and-ones",
+      "generator": "teen-numeral",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.NBT.teens-numeral"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.NBT.teens-numeral": {
+          "min": 11,
+          "max": 19
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$n"
+      }
+    },
+    {
+      "template_id": "teens/equation",
+      "family": "teens-ten-and-ones",
+      "generator": "teen-equation",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.NBT.teens-equation"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.NBT.teens-equation": {
+          "min": 11,
+          "max": 19
+        }
+      }
+    },
+    {
+      "template_id": "measure/attribute",
+      "family": "measure-attributes",
+      "generator": "attribute",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.MD.attribute-names"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "measure/several",
+      "family": "measure-attributes",
+      "generator": "attribute-multi",
+      "answer_type": "tap-multi",
+      "skills": [
+        "M.K.MD.attribute-several"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "measure/length",
+      "family": "measure-attributes",
+      "generator": "bars",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.MD.compare-length"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.MD.compare-length": {
+          "mode": "length"
+        }
+      }
+    },
+    {
+      "template_id": "measure/weight",
+      "family": "measure-attributes",
+      "generator": "bars",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.MD.compare-weight"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.MD.compare-weight": {
+          "mode": "weight"
+        }
+      }
+    },
+    {
+      "template_id": "measure/differ",
+      "family": "measure-attributes",
+      "generator": "compare-sentence",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.MD.describe-difference"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "sort/by-shape",
+      "family": "sort-count-order",
+      "generator": "sort-shapes",
+      "answer_type": "drag-to-slot",
+      "skills": [
+        "M.K.MD.sort-categories"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "snap-guides"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "sort/count",
+      "family": "sort-count-order",
+      "generator": "category-count",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.MD.count-categories"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$n"
+      }
+    },
+    {
+      "template_id": "sort/order",
+      "family": "sort-count-order",
+      "generator": "order-counts",
+      "answer_type": "drag-order",
+      "skills": [
+        "M.K.MD.order-by-count"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "position/tap",
+      "family": "position-words",
+      "generator": "position",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.G.position-words"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "shapes/find",
+      "family": "shape-recognition",
+      "generator": "find-shape",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.G.name-2d-basic",
+        "M.K.G.name-2d-more",
+        "M.K.G.shapes-any-orientation",
+        "M.K.G.name-3d-basic",
+        "M.K.G.name-3d-more"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.G.name-2d-basic": {
+          "shapes": "circle,square,triangle"
+        },
+        "M.K.G.name-2d-more": {
+          "shapes": "rectangle,hexagon,triangle"
+        },
+        "M.K.G.shapes-any-orientation": {
+          "shapes": "square,triangle,rectangle",
+          "rotate": 1
+        },
+        "M.K.G.name-3d-basic": {
+          "shapes": "cube,sphere"
+        },
+        "M.K.G.name-3d-more": {
+          "shapes": "cone,cylinder,cube,sphere"
+        }
+      }
+    },
+    {
+      "template_id": "shapes/all",
+      "family": "shape-recognition",
+      "generator": "shape-multi",
+      "answer_type": "tap-multi",
+      "skills": [
+        "M.K.G.name-2d-basic",
+        "M.K.G.shapes-any-orientation"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "M.K.G.name-2d-basic": {
+          "shapes": "circle,square,triangle"
+        },
+        "M.K.G.shapes-any-orientation": {
+          "shapes": "triangle,square,circle",
+          "rotate": 1
+        }
+      }
+    },
+    {
+      "template_id": "shapes/flat-solid",
+      "family": "shape-recognition",
+      "generator": "flat-solid",
+      "answer_type": "drag-to-slot",
+      "skills": [
+        "M.K.G.flat-or-solid"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "shapes/world",
+      "family": "shape-recognition",
+      "generator": "shape-world",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.G.shapes-in-world"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "shape-properties/sides",
+      "family": "shape-properties",
+      "generator": "count-sides",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.G.sides-corners"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "count-along-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$n"
+      }
+    },
+    {
+      "template_id": "shape-properties/compare",
+      "family": "shape-properties",
+      "generator": "shape-compare",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.G.compare-shapes"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "shape-properties/build",
+      "family": "shape-properties",
+      "generator": "build-sticks",
+      "answer_type": "drag-count",
+      "skills": [
+        "M.K.G.build-shapes"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "snap-guides"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "shape-properties/draw",
+      "family": "shape-properties",
+      "generator": "trace-shape",
+      "answer_type": "trace",
+      "skills": [
+        "M.K.G.draw-shapes"
+      ],
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "stroke-animation"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "shape-properties/compose",
+      "family": "shape-properties",
+      "generator": "compose",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.G.compose-shapes"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "print/first-word",
+      "family": "print-concepts",
+      "generator": "first-word",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF1.print-direction"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "print/follow",
+      "family": "print-concepts",
+      "generator": "follow-words",
+      "answer_type": "build-sentence",
+      "skills": [
+        "R.K.RF1.speech-to-print"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "print/count-words",
+      "family": "print-concepts",
+      "generator": "count-words",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF1.word-spaces"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$n"
+      }
+    },
+    {
+      "template_id": "letters/find",
+      "family": "letter-names",
+      "generator": "find-letter",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF1.letter-names-1",
+        "R.K.RF1.letter-names-2",
+        "R.K.RF1.letter-names-3",
+        "R.K.RF1.letter-names-4",
+        "R.K.RF1.letters-all"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "R.K.RF1.letter-names-1": {
+          "group": 1
+        },
+        "R.K.RF1.letter-names-2": {
+          "group": 2
+        },
+        "R.K.RF1.letter-names-3": {
+          "group": 3
+        },
+        "R.K.RF1.letter-names-4": {
+          "group": 4
+        },
+        "R.K.RF1.letters-all": {
+          "group": 4,
+          "any_group": 1
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$letter"
+      }
+    },
+    {
+      "template_id": "letters/match-case",
+      "family": "letter-names",
+      "generator": "match-case",
+      "answer_type": "match-pairs",
+      "skills": [
+        "R.K.RF1.letters-all"
+      ],
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "R.K.RF1.letters-all": {
+          "group": 4
+        }
+      }
+    },
+    {
+      "template_id": "phon/rhyme-yn",
+      "family": "phonological-awareness",
+      "generator": "rhyme-yn",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF2.rhyme-recognize"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "phon/rhyme-pick",
+      "family": "phonological-awareness",
+      "generator": "pick-rhyme",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF2.rhyme-produce"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "phon/spoken",
+      "family": "phonological-awareness",
+      "generator": "spoken",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF2.syllable-count",
+        "R.K.RF2.syllable-blend-segment",
+        "R.K.RF2.onset-rime-blend",
+        "R.K.RF2.onset-rime-segment",
+        "R.K.RF2.initial-sound",
+        "R.K.RF2.final-sound",
+        "R.K.RF2.phoneme-blend",
+        "R.K.RF2.medial-vowel",
+        "R.K.RF2.sound-add-substitute",
+        "R.K.RF2.phoneme-segment"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "sound-by-sound"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "R.K.RF2.syllable-count": {
+          "task": "syllables"
+        },
+        "R.K.RF2.syllable-blend-segment": {
+          "task": "syllable-blend"
+        },
+        "R.K.RF2.onset-rime-blend": {
+          "task": "onset-blend"
+        },
+        "R.K.RF2.onset-rime-segment": {
+          "task": "initial"
+        },
+        "R.K.RF2.initial-sound": {
+          "task": "initial"
+        },
+        "R.K.RF2.final-sound": {
+          "task": "final"
+        },
+        "R.K.RF2.phoneme-blend": {
+          "task": "blend"
+        },
+        "R.K.RF2.medial-vowel": {
+          "task": "medial"
+        },
+        "R.K.RF2.sound-add-substitute": {
+          "task": "change"
+        },
+        "R.K.RF2.phoneme-segment": {
+          "task": "segment"
+        }
+      }
+    },
+    {
+      "template_id": "sounds/letter",
+      "family": "letter-sounds",
+      "generator": "letter-sound",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF3.sound-g1",
+        "R.K.RF3.sound-g2",
+        "R.K.RF3.sound-g3",
+        "R.K.RF3.sound-g4",
+        "R.K.RF3.short-vowels",
+        "R.K.RF3.consonant-sounds",
+        "R.K.RF3.long-vowels"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "R.K.RF3.sound-g1": {
+          "group": 1,
+          "kind": "any"
+        },
+        "R.K.RF3.sound-g2": {
+          "group": 2,
+          "kind": "any"
+        },
+        "R.K.RF3.sound-g3": {
+          "group": 3,
+          "kind": "any"
+        },
+        "R.K.RF3.sound-g4": {
+          "group": 4,
+          "kind": "any"
+        },
+        "R.K.RF3.short-vowels": {
+          "group": 3,
+          "kind": "vowel-short"
+        },
+        "R.K.RF3.consonant-sounds": {
+          "group": 4,
+          "kind": "consonant"
+        },
+        "R.K.RF3.long-vowels": {
+          "group": 3,
+          "kind": "vowel-long"
+        }
+      }
+    },
+    {
+      "template_id": "sounds/picture",
+      "family": "letter-sounds",
+      "generator": "picture-letter",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF3.sound-g1",
+        "R.K.RF3.sound-g2",
+        "R.K.RF3.sound-g3",
+        "R.K.RF3.short-vowels"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "R.K.RF3.sound-g1": {
+          "group": 1,
+          "kind": "any"
+        },
+        "R.K.RF3.sound-g2": {
+          "group": 2,
+          "kind": "any"
+        },
+        "R.K.RF3.sound-g3": {
+          "group": 3,
+          "kind": "any"
+        },
+        "R.K.RF3.short-vowels": {
+          "group": 3,
+          "kind": "vowel-short"
+        }
+      }
+    },
+    {
+      "template_id": "sight/set-1",
+      "family": "sight-words",
+      "generator": "sight-word",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF3.sight-set-1"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "R.K.RF3.sight-set-1": {
+          "set": 1
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$word"
+      },
+      "word_mastery_set": 1
+    },
+    {
+      "template_id": "sight/set-2",
+      "family": "sight-words",
+      "generator": "sight-word",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF3.sight-set-2"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "R.K.RF3.sight-set-2": {
+          "set": 2
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$word"
+      },
+      "word_mastery_set": 2
+    },
+    {
+      "template_id": "sight/set-3",
+      "family": "sight-words",
+      "generator": "sight-word",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF3.sight-set-3"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "R.K.RF3.sight-set-3": {
+          "set": 3
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$word"
+      },
+      "word_mastery_set": 3
+    },
+    {
+      "template_id": "decoding/which-word",
+      "family": "decoding",
+      "generator": "decode-word",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF3.blend-vc",
+        "R.K.RF3.read-cvc-a",
+        "R.K.RF3.minimal-pairs",
+        "R.K.RF3.cvc-mixed"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "sound-by-sound"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "R.K.RF3.blend-vc": {
+          "pattern": "vc",
+          "max_group": 1
+        },
+        "R.K.RF3.read-cvc-a": {
+          "pattern": "cvc",
+          "vowel": "a",
+          "max_group": 4
+        },
+        "R.K.RF3.minimal-pairs": {
+          "pattern": "minimal",
+          "max_group": 4
+        },
+        "R.K.RF3.cvc-mixed": {
+          "pattern": "cvc",
+          "max_group": 4
+        }
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$word"
+      }
+    },
+    {
+      "template_id": "decoding/build",
+      "family": "decoding",
+      "generator": "build-word",
+      "answer_type": "drag-to-slot",
+      "skills": [
+        "R.K.RF3.read-cvc-a",
+        "R.K.RF3.cvc-mixed",
+        "R.K.RF3.minimal-pairs"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "sound-by-sound"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "skill_params": {
+        "R.K.RF3.read-cvc-a": {
+          "pattern": "cvc",
+          "vowel": "a",
+          "max_group": 4
+        },
+        "R.K.RF3.cvc-mixed": {
+          "pattern": "cvc",
+          "max_group": 4
+        },
+        "R.K.RF3.minimal-pairs": {
+          "pattern": "minimal",
+          "max_group": 4
+        }
+      }
+    },
+    {
+      "template_id": "emergent/sentence",
+      "family": "emergent-reading",
+      "generator": "sentence",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF4.read-simple-sentence",
+        "R.K.RF4.emergent-reader-1",
+        "R.K.RF4.emergent-reader-2"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-slow"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "comprehension/question",
+      "family": "literature-comprehension",
+      "generator": "passage",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RF4.reread-and-answer",
+        "R.K.RL.answer-details",
+        "R.K.RL.text-types",
+        "R.K.RL.author-illustrator-story",
+        "R.K.RL.read-along-lit",
+        "R.K.RL.retell-familiar",
+        "R.K.RL.identify-characters",
+        "R.K.RL.unknown-words-story",
+        "R.K.RL.illustrations-story",
+        "R.K.RL.identify-setting",
+        "R.K.RL.identify-events",
+        "R.K.RL.compare-characters",
+        "R.K.RI.answer-details-info",
+        "R.K.RI.read-along-info",
+        "R.K.RI.author-illustrator-info",
+        "R.K.RI.main-topic",
+        "R.K.RI.connect-ideas",
+        "R.K.RI.unknown-words-info",
+        "R.K.RI.picture-text-info",
+        "R.K.RI.retell-details-info",
+        "R.K.RI.compare-two-texts",
+        "R.K.RI.author-reasons",
+        "R.K.L.multiple-meaning",
+        "R.K.L.affix-clues",
+        "R.K.L.real-life-connections",
+        "R.K.L.verb-shades",
+        "R.K.L.use-new-words"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-evidence-sentence"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "info/book-parts",
+      "family": "informational-comprehension",
+      "generator": "book-parts",
+      "answer_type": "tap-choice",
+      "skills": [
+        "R.K.RI.book-parts"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "vocab/sort",
+      "family": "vocabulary",
+      "generator": "sort-category",
+      "answer_type": "drag-to-slot",
+      "skills": [
+        "R.K.L.sort-concepts"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 2
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        },
+        {
+          "tier": 3,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "snap-guides"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    },
+    {
+      "template_id": "vocab/opposites",
+      "family": "vocabulary",
+      "generator": "opposites",
+      "answer_type": "match-pairs",
+      "skills": [
+        "R.K.L.opposites"
+      ],
+      "tiers": [
+        {
+          "tier": 1
+        },
+        {
+          "tier": 2
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "highlight-target"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1,
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    }
+  ]
+}

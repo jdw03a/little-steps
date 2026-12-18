@@ -1,0 +1,107 @@
+{
+  "_note": "Pictures of things are bundled OpenMoji SVGs (CC BY-SA 4.0). Shapes, ten frames, counters, and books are drawn by the app.",
+  "schema_version": 1,
+  "sets": [
+    {
+      "id": "openmoji",
+      "license": "CC BY-SA 4.0",
+      "attribution": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0",
+      "source": "https://openmoji.org",
+      "file_pattern": "art/openmoji/{HEX}.svg",
+      "map": "emoji-map.json"
+    },
+    {
+      "id": "custom",
+      "use": "shapes, ten frames, number strips, bars, balance, books, stroke guides",
+      "generated": true
+    }
+  ],
+  "lists": {
+    "countables": [
+      {
+        "id": "apple",
+        "emoji": "🍎",
+        "singular": "apple",
+        "plural": "apples"
+      },
+      {
+        "id": "star",
+        "emoji": "⭐",
+        "singular": "star",
+        "plural": "stars"
+      },
+      {
+        "id": "fish",
+        "emoji": "🐟",
+        "singular": "fish",
+        "plural": "fish"
+      },
+      {
+        "id": "ball",
+        "emoji": "⚽",
+        "singular": "ball",
+        "plural": "balls"
+      },
+      {
+        "id": "bird",
+        "emoji": "🐦",
+        "singular": "bird",
+        "plural": "birds"
+      },
+      {
+        "id": "flower",
+        "emoji": "🌸",
+        "singular": "flower",
+        "plural": "flowers"
+      },
+      {
+        "id": "car",
+        "emoji": "🚗",
+        "singular": "car",
+        "plural": "cars"
+      },
+      {
+        "id": "cookie",
+        "emoji": "🍪",
+        "singular": "cookie",
+        "plural": "cookies"
+      },
+      {
+        "id": "duck",
+        "emoji": "🦆",
+        "singular": "duck",
+        "plural": "ducks"
+      },
+      {
+        "id": "bug",
+        "emoji": "🐞",
+        "singular": "bug",
+        "plural": "bugs"
+      },
+      {
+        "id": "balloon",
+        "emoji": "🎈",
+        "singular": "balloon",
+        "plural": "balloons"
+      },
+      {
+        "id": "shell",
+        "emoji": "🐚",
+        "singular": "shell",
+        "plural": "shells"
+      },
+      {
+        "id": "leaf",
+        "emoji": "🍃",
+        "singular": "leaf",
+        "plural": "leaves"
+      },
+      {
+        "id": "heart",
+        "emoji": "❤️",
+        "singular": "heart",
+        "plural": "hearts"
+      }
+    ]
+  }
+}

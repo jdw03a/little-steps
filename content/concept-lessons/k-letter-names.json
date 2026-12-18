@@ -1,0 +1,247 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.letter-names",
+  "title": "Letter names",
+  "grade": "K",
+  "subject": "Reading",
+  "summary": "Each letter has a name. S is named ess. We meet s, a, t, i, p, n first.",
+  "covers": [
+    "skill:R.K.RF1.letter-names-1",
+    "skill:R.K.RF1.letter-names-2",
+    "skill:R.K.RF1.letter-names-3",
+    "skill:R.K.RF1.letter-names-4",
+    "skill:R.K.RF1.letters-all"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "A letter has a name.",
+      "narration": {
+        "text": "Every letter has a name. The name of S is ess. That is different from its sound.",
+        "clip_id": "aud.concept.letter-names.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "S"
+          ],
+          "joined": false
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "duration_ms": 16000,
+      "caption": "S, A, T, I, P, N.",
+      "narration": {
+        "text": "We learn these names first. Ess, ay, tee, eye, pee, en. S, A, T, I, P, N.",
+        "clip_id": "aud.concept.letter-names.first"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "a",
+            "t"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 6000,
+          "op": "tiles",
+          "letters": [
+            "i",
+            "p",
+            "n"
+          ],
+          "joined": false
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "duration_ms": 18000,
+      "caption": "S and s are the same letter.",
+      "narration": {
+        "text": "A big S and a small s have the same name. Big letters are uppercase. Small letters are lowercase.",
+        "clip_id": "aud.concept.letter-names.case"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "A",
+          "kind": "text",
+          "text": "S",
+          "x": 35,
+          "y": 48,
+          "scale": 1.8
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "s",
+          "x": 65,
+          "y": 48,
+          "scale": 1.8
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "duration_ms": 18000,
+      "caption": "More letters come next.",
+      "narration": {
+        "text": "Next names include C, K, E, H, R, M, D, and later the rest of the alphabet. There are 26 letters.",
+        "clip_id": "aud.concept.letter-names.more"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "n",
+          "kind": "text",
+          "text": "26 letters",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "duration_ms": 18000,
+      "caption": "The shape tells the name.",
+      "narration": {
+        "text": "Look at the shape. A round letter with a tail can be a lowercase a. We say its name: ay.",
+        "clip_id": "aud.concept.letter-names.look"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "a"
+          ],
+          "joined": false
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "What is the name of this letter?",
+      "narration": {
+        "text": "Your turn. This letter is tee. Which one is it?",
+        "clip_id": "aud.concept.letter-names.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "t"
+          ],
+          "joined": false
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which letter is named tee?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "s"
+          },
+          {
+            "id": "1",
+            "label": "t"
+          },
+          {
+            "id": "2",
+            "label": "n"
+          }
+        ],
+        "correct_ids": [
+          "1"
+        ],
+        "praise": "Yes. Tee is the name of t.",
+        "gently": "Tee is the name of t. Ess is the name of s."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Which is uppercase S?",
+      "narration": {
+        "text": "Which one is the big, uppercase S?",
+        "clip_id": "aud.concept.letter-names.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "q",
+          "kind": "text",
+          "text": "S    s    a",
+          "x": 50,
+          "y": 48,
+          "scale": 1.6
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which is uppercase S?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "s"
+          },
+          {
+            "id": "1",
+            "label": "S"
+          },
+          {
+            "id": "2",
+            "label": "a"
+          }
+        ],
+        "correct_ids": [
+          "1"
+        ],
+        "praise": "Yes. The big S is uppercase.",
+        "gently": "The big S is uppercase. The small s is lowercase."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "The name is not the sound.",
+      "narration": {
+        "text": "Letter names are ess, ay, tee, and the rest. The sound comes next, and it is not always the name.",
+        "clip_id": "aud.concept.letter-names.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "a",
+            "t"
+          ],
+          "joined": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3102 @@
+{
+  "schema_version": 1,
+  "lessons": [
+    {
+      "module_id": "M.K.CC.count-10::count-sequence/next-number",
+      "title": "Count to 10: tap the next number",
+      "lines": [
+        {
+          "text": "Let's learn Count to 10. Say the numbers 1 to 10 in order, with the app counting along first.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.count-sequence.next-number.intro"
+        },
+        {
+          "text": "In this game you tap the next number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.count-sequence.next-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-10::count-sequence/missing-number",
+      "title": "Count to 10: find the missing number",
+      "lines": [
+        {
+          "text": "Let's learn Count to 10. Say the numbers 1 to 10 in order, with the app counting along first.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.count-sequence.missing-number.intro"
+        },
+        {
+          "text": "In this game you find the missing number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.count-sequence.missing-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-10::count-sequence/order-cards",
+      "title": "Count to 10: put the numbers in order",
+      "lines": [
+        {
+          "text": "Let's learn Count to 10. Say the numbers 1 to 10 in order, with the app counting along first.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.count-sequence.order-cards.intro"
+        },
+        {
+          "text": "In this game you put the numbers in order. Slide the cards until they are in the right order, then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.count-sequence.order-cards.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Slide the cards until they are in the right order, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-10::count-sequence/count-along",
+      "title": "Count to 10: tap along as we count",
+      "lines": [
+        {
+          "text": "Let's learn Count to 10. Say the numbers 1 to 10 in order, with the app counting along first.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.count-sequence.count-along.intro"
+        },
+        {
+          "text": "In this game you tap along as we count. Touch each one, one time. Then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.count-sequence.count-along.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Touch each one, one time. Then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-10::typed/count-next-picture",
+      "title": "Count to 10: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Count to 10. Say the numbers 1 to 10 in order, with the app counting along first.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.typed.count-next-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.typed.count-next-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-10::typed/count-next-equation",
+      "title": "Count to 10: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Count to 10. Say the numbers 1 to 10 in order, with the app counting along first.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.typed.count-next-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.count-10.typed.count-next-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-20::count-sequence/next-number",
+      "title": "Count to 20: tap the next number",
+      "lines": [
+        {
+          "text": "Let's learn Count to 20. Say the numbers 1 to 20 in order.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.count-sequence.next-number.intro"
+        },
+        {
+          "text": "In this game you tap the next number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.count-sequence.next-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-20::count-sequence/missing-number",
+      "title": "Count to 20: find the missing number",
+      "lines": [
+        {
+          "text": "Let's learn Count to 20. Say the numbers 1 to 20 in order.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.count-sequence.missing-number.intro"
+        },
+        {
+          "text": "In this game you find the missing number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.count-sequence.missing-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-20::count-sequence/order-cards",
+      "title": "Count to 20: put the numbers in order",
+      "lines": [
+        {
+          "text": "Let's learn Count to 20. Say the numbers 1 to 20 in order.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.count-sequence.order-cards.intro"
+        },
+        {
+          "text": "In this game you put the numbers in order. Slide the cards until they are in the right order, then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.count-sequence.order-cards.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Slide the cards until they are in the right order, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-20::count-sequence/count-along",
+      "title": "Count to 20: tap along as we count",
+      "lines": [
+        {
+          "text": "Let's learn Count to 20. Say the numbers 1 to 20 in order.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.count-sequence.count-along.intro"
+        },
+        {
+          "text": "In this game you tap along as we count. Touch each one, one time. Then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.count-sequence.count-along.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Touch each one, one time. Then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-20::typed/count-next-picture",
+      "title": "Count to 20: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Count to 20. Say the numbers 1 to 20 in order.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.typed.count-next-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.typed.count-next-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-20::typed/count-next-equation",
+      "title": "Count to 20: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Count to 20. Say the numbers 1 to 20 in order.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.typed.count-next-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.count-20.typed.count-next-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-10::count-sequence/next-number",
+      "title": "Count on from a number (to 10): tap the next number",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 10). Start counting at a given number like 4 instead of at 1.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-10.count-sequence.next-number.intro"
+        },
+        {
+          "text": "In this game you tap the next number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-10.count-sequence.next-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-10::count-sequence/missing-number",
+      "title": "Count on from a number (to 10): find the missing number",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 10). Start counting at a given number like 4 instead of at 1.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-10.count-sequence.missing-number.intro"
+        },
+        {
+          "text": "In this game you find the missing number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-10.count-sequence.missing-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-10::count-sequence/order-cards",
+      "title": "Count on from a number (to 10): put the numbers in order",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 10). Start counting at a given number like 4 instead of at 1.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-10.count-sequence.order-cards.intro"
+        },
+        {
+          "text": "In this game you put the numbers in order. Slide the cards until they are in the right order, then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-10.count-sequence.order-cards.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Slide the cards until they are in the right order, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-10::typed/count-next-picture",
+      "title": "Count on from a number (to 10): type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 10). Start counting at a given number like 4 instead of at 1.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-10.typed.count-next-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-10.typed.count-next-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-10::typed/count-next-equation",
+      "title": "Count on from a number (to 10): type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 10). Start counting at a given number like 4 instead of at 1.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-10.typed.count-next-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-10.typed.count-next-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.one-to-one-5::object-counting/tap-each",
+      "title": "Count up to 5 objects, one touch each",
+      "lines": [
+        {
+          "text": "Let's learn Count up to 5 objects, one touch each. Touch each object once while saying one number per object.",
+          "clip_id": "aud.lesson.M.K.CC.one-to-one-5.object-counting.tap-each.intro"
+        },
+        {
+          "text": "In this game you tap each object. Touch each one, one time. Then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.one-to-one-5.object-counting.tap-each.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Touch each one, one time. Then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.numeral-id-10::numeral-skills/find",
+      "title": "Know the numerals 0 to 10",
+      "lines": [
+        {
+          "text": "Let's learn Know the numerals 0 to 10. Recognize the written numbers 0 to 10.",
+          "clip_id": "aud.lesson.M.K.CC.numeral-id-10.numeral-skills.find.intro"
+        },
+        {
+          "text": "In this game you find the numeral. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.numeral-id-10.numeral-skills.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-100-ones::count-sequence/next-number",
+      "title": "Count to 100 by ones: tap the next number",
+      "lines": [
+        {
+          "text": "Let's learn Count to 100 by ones. Count all the way to 100, one number at a time.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-ones.count-sequence.next-number.intro"
+        },
+        {
+          "text": "In this game you tap the next number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-ones.count-sequence.next-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-100-ones::count-sequence/missing-number",
+      "title": "Count to 100 by ones: find the missing number",
+      "lines": [
+        {
+          "text": "Let's learn Count to 100 by ones. Count all the way to 100, one number at a time.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-ones.count-sequence.missing-number.intro"
+        },
+        {
+          "text": "In this game you find the missing number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-ones.count-sequence.missing-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-100-ones::count-sequence/order-cards",
+      "title": "Count to 100 by ones: put the numbers in order",
+      "lines": [
+        {
+          "text": "Let's learn Count to 100 by ones. Count all the way to 100, one number at a time.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-ones.count-sequence.order-cards.intro"
+        },
+        {
+          "text": "In this game you put the numbers in order. Slide the cards until they are in the right order, then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-ones.count-sequence.order-cards.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Slide the cards until they are in the right order, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-100-tens::count-sequence/next-number",
+      "title": "Count by tens to 100: tap the next number",
+      "lines": [
+        {
+          "text": "Let's learn Count by tens to 100. Count 10, 20, 30 ... 100.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-tens.count-sequence.next-number.intro"
+        },
+        {
+          "text": "In this game you tap the next number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-tens.count-sequence.next-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-100-tens::count-sequence/missing-number",
+      "title": "Count by tens to 100: find the missing number",
+      "lines": [
+        {
+          "text": "Let's learn Count by tens to 100. Count 10, 20, 30 ... 100.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-tens.count-sequence.missing-number.intro"
+        },
+        {
+          "text": "In this game you find the missing number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-tens.count-sequence.missing-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-100-tens::count-sequence/order-cards",
+      "title": "Count by tens to 100: put the numbers in order",
+      "lines": [
+        {
+          "text": "Let's learn Count by tens to 100. Count 10, 20, 30 ... 100.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-tens.count-sequence.order-cards.intro"
+        },
+        {
+          "text": "In this game you put the numbers in order. Slide the cards until they are in the right order, then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-tens.count-sequence.order-cards.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Slide the cards until they are in the right order, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-100-tens::count-sequence/count-along",
+      "title": "Count by tens to 100: tap along as we count",
+      "lines": [
+        {
+          "text": "Let's learn Count by tens to 100. Count 10, 20, 30 ... 100.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-tens.count-sequence.count-along.intro"
+        },
+        {
+          "text": "In this game you tap along as we count. Touch each one, one time. Then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-100-tens.count-sequence.count-along.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Touch each one, one time. Then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-20::count-sequence/next-number",
+      "title": "Count on from a number (to 20): tap the next number",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 20). Start counting at a given number up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-20.count-sequence.next-number.intro"
+        },
+        {
+          "text": "In this game you tap the next number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-20.count-sequence.next-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-20::count-sequence/missing-number",
+      "title": "Count on from a number (to 20): find the missing number",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 20). Start counting at a given number up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-20.count-sequence.missing-number.intro"
+        },
+        {
+          "text": "In this game you find the missing number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-20.count-sequence.missing-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-20::count-sequence/order-cards",
+      "title": "Count on from a number (to 20): put the numbers in order",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 20). Start counting at a given number up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-20.count-sequence.order-cards.intro"
+        },
+        {
+          "text": "In this game you put the numbers in order. Slide the cards until they are in the right order, then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-20.count-sequence.order-cards.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Slide the cards until they are in the right order, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-20::typed/count-next-picture",
+      "title": "Count on from a number (to 20): type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 20). Start counting at a given number up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-20.typed.count-next-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-20.typed.count-next-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-20::typed/count-next-equation",
+      "title": "Count on from a number (to 20): type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 20). Start counting at a given number up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-20.typed.count-next-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-20.typed.count-next-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.subitize-5::object-counting/subitize",
+      "title": "See 1 to 5 at a glance: say how many you see",
+      "lines": [
+        {
+          "text": "Let's learn See 1 to 5 at a glance. Know \"3\" from a quick look at dots, without counting.",
+          "clip_id": "aud.lesson.M.K.CC.subitize-5.object-counting.subitize.intro"
+        },
+        {
+          "text": "In this game you say how many you see. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.subitize-5.object-counting.subitize.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.subitize-5::typed/count-picture",
+      "title": "See 1 to 5 at a glance: type how many",
+      "lines": [
+        {
+          "text": "Let's learn See 1 to 5 at a glance. Know \"3\" from a quick look at dots, without counting.",
+          "clip_id": "aud.lesson.M.K.CC.subitize-5.typed.count-picture.intro"
+        },
+        {
+          "text": "In this game you type how many. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.subitize-5.typed.count-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.how-many-10::object-counting/how-many",
+      "title": "Count a group to 10 and say how many: tap the number",
+      "lines": [
+        {
+          "text": "Let's learn Count a group to 10 and say how many. Count up to 10 things and know the last number said is the total.",
+          "clip_id": "aud.lesson.M.K.CC.how-many-10.object-counting.how-many.intro"
+        },
+        {
+          "text": "In this game you tap the number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.how-many-10.object-counting.how-many.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.how-many-10::typed/count-picture",
+      "title": "Count a group to 10 and say how many: type how many",
+      "lines": [
+        {
+          "text": "Let's learn Count a group to 10 and say how many. Count up to 10 things and know the last number said is the total.",
+          "clip_id": "aud.lesson.M.K.CC.how-many-10.typed.count-picture.intro"
+        },
+        {
+          "text": "In this game you type how many. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.how-many-10.typed.count-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.numeral-id-20::numeral-skills/find",
+      "title": "Know the numerals 11 to 20",
+      "lines": [
+        {
+          "text": "Let's learn Know the numerals 11 to 20. Recognize the written numbers 11 to 20.",
+          "clip_id": "aud.lesson.M.K.CC.numeral-id-20.numeral-skills.find.intro"
+        },
+        {
+          "text": "In this game you find the numeral. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.numeral-id-20.numeral-skills.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.write-10::numeral-writing/trace",
+      "title": "Write the numerals 0 to 10",
+      "lines": [
+        {
+          "text": "Let's learn Write the numerals 0 to 10. Write the numbers 0 to 10 by tracing, then from memory.",
+          "clip_id": "aud.lesson.M.K.CC.write-10.numeral-writing.trace.intro"
+        },
+        {
+          "text": "In this game you trace the number. Follow the line with your finger. Then tap Check.",
+          "clip_id": "aud.lesson.M.K.CC.write-10.numeral-writing.trace.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Follow the line with your finger. Then tap Check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.compare-groups-match::compare-groups/match",
+      "title": "Compare two groups by matching",
+      "lines": [
+        {
+          "text": "Let's learn Compare two groups by matching. Line up objects in pairs to see which group has more, fewer or the same.",
+          "clip_id": "aud.lesson.M.K.CC.compare-groups-match.compare-groups.match.intro"
+        },
+        {
+          "text": "In this game you match the groups. The glowing one is the one to match. Tap its partner and it pops into the box.",
+          "clip_id": "aud.lesson.M.K.CC.compare-groups-match.compare-groups.match.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. The glowing one is the one to match. Tap its partner and it pops into the box.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-100::count-sequence/next-number",
+      "title": "Count on from a number (to 100): tap the next number",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 100). Start counting at any number within the count to 100.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-100.count-sequence.next-number.intro"
+        },
+        {
+          "text": "In this game you tap the next number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-100.count-sequence.next-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-100::count-sequence/missing-number",
+      "title": "Count on from a number (to 100): find the missing number",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 100). Start counting at any number within the count to 100.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-100.count-sequence.missing-number.intro"
+        },
+        {
+          "text": "In this game you find the missing number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-100.count-sequence.missing-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-on-100::count-sequence/order-cards",
+      "title": "Count on from a number (to 100): put the numbers in order",
+      "lines": [
+        {
+          "text": "Let's learn Count on from a number (to 100). Start counting at any number within the count to 100.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-100.count-sequence.order-cards.intro"
+        },
+        {
+          "text": "In this game you put the numbers in order. Slide the cards until they are in the right order, then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-on-100.count-sequence.order-cards.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Slide the cards until they are in the right order, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.arrangement-same::object-counting/same",
+      "title": "Same number in any arrangement",
+      "lines": [
+        {
+          "text": "Let's learn Same number in any arrangement. A group has the same number when it is moved around or counted in a different order.",
+          "clip_id": "aud.lesson.M.K.CC.arrangement-same.object-counting.same.intro"
+        },
+        {
+          "text": "In this game you same or not the same. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.arrangement-same.object-counting.same.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.how-many-20-line::object-counting/how-many",
+      "title": "Count up to 20 in a line, array or circle: tap the number",
+      "lines": [
+        {
+          "text": "Let's learn Count up to 20 in a line, array or circle. Count up to 20 objects that are neatly arranged and say how many.",
+          "clip_id": "aud.lesson.M.K.CC.how-many-20-line.object-counting.how-many.intro"
+        },
+        {
+          "text": "In this game you tap the number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.how-many-20-line.object-counting.how-many.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.how-many-20-line::typed/count-picture",
+      "title": "Count up to 20 in a line, array or circle: type how many",
+      "lines": [
+        {
+          "text": "Let's learn Count up to 20 in a line, array or circle. Count up to 20 objects that are neatly arranged and say how many.",
+          "clip_id": "aud.lesson.M.K.CC.how-many-20-line.typed.count-picture.intro"
+        },
+        {
+          "text": "In this game you type how many. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.how-many-20-line.typed.count-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.one-more::object-counting/one-more",
+      "title": "One more: tap the one with one more",
+      "lines": [
+        {
+          "text": "Let's learn One more. Know that the next number means one more object.",
+          "clip_id": "aud.lesson.M.K.CC.one-more.object-counting.one-more.intro"
+        },
+        {
+          "text": "In this game you tap the one with one more. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.one-more.object-counting.one-more.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.one-more::typed/one-more-picture",
+      "title": "One more: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn One more. Know that the next number means one more object.",
+          "clip_id": "aud.lesson.M.K.CC.one-more.typed.one-more-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.one-more.typed.one-more-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.one-more::typed/one-more-equation",
+      "title": "One more: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn One more. Know that the next number means one more object.",
+          "clip_id": "aud.lesson.M.K.CC.one-more.typed.one-more-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.CC.one-more.typed.one-more-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-out-10::object-counting/count-out",
+      "title": "Count out a group of 1 to 10",
+      "lines": [
+        {
+          "text": "Let's learn Count out a group of 1 to 10. \"Give me 7 apples\": build a group of the number asked for.",
+          "clip_id": "aud.lesson.M.K.CC.count-out-10.object-counting.count-out.intro"
+        },
+        {
+          "text": "In this game you put them on the plate. Move the counters until the number is right, then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-out-10.object-counting.count-out.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Move the counters until the number is right, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.match-qty-10::numeral-skills/to-group",
+      "title": "Match numerals to groups (to 10)",
+      "lines": [
+        {
+          "text": "Let's learn Match numerals to groups (to 10). Pick the numeral that tells how many objects there are.",
+          "clip_id": "aud.lesson.M.K.CC.match-qty-10.numeral-skills.to-group.intro"
+        },
+        {
+          "text": "In this game you match the group. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.match-qty-10.numeral-skills.to-group.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.write-20::numeral-writing/trace",
+      "title": "Write the numerals 11 to 20",
+      "lines": [
+        {
+          "text": "Let's learn Write the numerals 11 to 20. Write the numbers 11 to 20.",
+          "clip_id": "aud.lesson.M.K.CC.write-20.numeral-writing.trace.intro"
+        },
+        {
+          "text": "In this game you trace the number. Follow the line with your finger. Then tap Check.",
+          "clip_id": "aud.lesson.M.K.CC.write-20.numeral-writing.trace.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Follow the line with your finger. Then tap Check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.compare-groups-count::compare-groups/which-more",
+      "title": "Compare two groups by counting (to 10)",
+      "lines": [
+        {
+          "text": "Let's learn Compare two groups by counting (to 10). Count two groups and say which is more, fewer or equal.",
+          "clip_id": "aud.lesson.M.K.CC.compare-groups-count.compare-groups.which-more.intro"
+        },
+        {
+          "text": "In this game you which group has more. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.compare-groups-count.compare-groups.which-more.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.count-out-20::object-counting/count-out",
+      "title": "Count out a group of up to 20",
+      "lines": [
+        {
+          "text": "Let's learn Count out a group of up to 20. Build a group of any number from 1 to 20.",
+          "clip_id": "aud.lesson.M.K.CC.count-out-20.object-counting.count-out.intro"
+        },
+        {
+          "text": "In this game you put them on the plate. Move the counters until the number is right, then tap Done.",
+          "clip_id": "aud.lesson.M.K.CC.count-out-20.object-counting.count-out.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Move the counters until the number is right, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.zero::numeral-skills/zero",
+      "title": "Zero means none",
+      "lines": [
+        {
+          "text": "Let's learn Zero means none. Understand that 0 is the number for \"no objects\".",
+          "clip_id": "aud.lesson.M.K.CC.zero.numeral-skills.zero.intro"
+        },
+        {
+          "text": "In this game you find zero. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.zero.numeral-skills.zero.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.match-qty-20::numeral-skills/to-group",
+      "title": "Match numerals to groups (to 20)",
+      "lines": [
+        {
+          "text": "Let's learn Match numerals to groups (to 20). Pick the numeral that tells how many objects, up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.match-qty-20.numeral-skills.to-group.intro"
+        },
+        {
+          "text": "In this game you match the group. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.match-qty-20.numeral-skills.to-group.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.compare-numerals-10::numeral-skills/compare",
+      "title": "Compare two numerals (1 to 10)",
+      "lines": [
+        {
+          "text": "Let's learn Compare two numerals (1 to 10). Look at two written numbers and say which is greater, less or equal.",
+          "clip_id": "aud.lesson.M.K.CC.compare-numerals-10.numeral-skills.compare.intro"
+        },
+        {
+          "text": "In this game you tap the bigger or smaller. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.CC.compare-numerals-10.numeral-skills.compare.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.join-act-out::add-subtract/join",
+      "title": "Act out putting together: add the groups",
+      "lines": [
+        {
+          "text": "Let's learn Act out putting together. Show \"2 and 3 more\" with objects, fingers or claps.",
+          "clip_id": "aud.lesson.M.K.OA.join-act-out.add-subtract.join.intro"
+        },
+        {
+          "text": "In this game you add the groups. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.join-act-out.add-subtract.join.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.join-act-out::typed/add-picture",
+      "title": "Act out putting together: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Act out putting together. Show \"2 and 3 more\" with objects, fingers or claps.",
+          "clip_id": "aud.lesson.M.K.OA.join-act-out.typed.add-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.join-act-out.typed.add-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.join-act-out::typed/add-equation",
+      "title": "Act out putting together: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Act out putting together. Show \"2 and 3 more\" with objects, fingers or claps.",
+          "clip_id": "aud.lesson.M.K.OA.join-act-out.typed.add-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.join-act-out.typed.add-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.separate-act-out::add-subtract/take",
+      "title": "Act out taking apart and taking away: take some away",
+      "lines": [
+        {
+          "text": "Let's learn Act out taking apart and taking away. Show \"5, then 2 go away\" with objects, fingers or claps.",
+          "clip_id": "aud.lesson.M.K.OA.separate-act-out.add-subtract.take.intro"
+        },
+        {
+          "text": "In this game you take some away. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.separate-act-out.add-subtract.take.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.separate-act-out::typed/sub-picture",
+      "title": "Act out taking apart and taking away: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Act out taking apart and taking away. Show \"5, then 2 go away\" with objects, fingers or claps.",
+          "clip_id": "aud.lesson.M.K.OA.separate-act-out.typed.sub-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.separate-act-out.typed.sub-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.separate-act-out::typed/sub-equation",
+      "title": "Act out taking apart and taking away: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Act out taking apart and taking away. Show \"5, then 2 go away\" with objects, fingers or claps.",
+          "clip_id": "aud.lesson.M.K.OA.separate-act-out.typed.sub-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.separate-act-out.typed.sub-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.add-5-objects::add-subtract/join",
+      "title": "Add within 5 with pictures: add the groups",
+      "lines": [
+        {
+          "text": "Let's learn Add within 5 with pictures. Find totals up to 5 when two groups join.",
+          "clip_id": "aud.lesson.M.K.OA.add-5-objects.add-subtract.join.intro"
+        },
+        {
+          "text": "In this game you add the groups. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.add-5-objects.add-subtract.join.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.add-5-objects::typed/add-picture",
+      "title": "Add within 5 with pictures: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Add within 5 with pictures. Find totals up to 5 when two groups join.",
+          "clip_id": "aud.lesson.M.K.OA.add-5-objects.typed.add-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.add-5-objects.typed.add-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.add-5-objects::typed/add-equation",
+      "title": "Add within 5 with pictures: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Add within 5 with pictures. Find totals up to 5 when two groups join.",
+          "clip_id": "aud.lesson.M.K.OA.add-5-objects.typed.add-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.add-5-objects.typed.add-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.subtract-5-objects::add-subtract/take",
+      "title": "Subtract within 5 with pictures: take some away",
+      "lines": [
+        {
+          "text": "Let's learn Subtract within 5 with pictures. Find what is left, within 5, when some are taken away.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-5-objects.add-subtract.take.intro"
+        },
+        {
+          "text": "In this game you take some away. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-5-objects.add-subtract.take.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.subtract-5-objects::typed/sub-picture",
+      "title": "Subtract within 5 with pictures: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Subtract within 5 with pictures. Find what is left, within 5, when some are taken away.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-5-objects.typed.sub-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-5-objects.typed.sub-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.subtract-5-objects::typed/sub-equation",
+      "title": "Subtract within 5 with pictures: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Subtract within 5 with pictures. Find what is left, within 5, when some are taken away.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-5-objects.typed.sub-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-5-objects.typed.sub-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.equation-symbols::equation-symbols/pick",
+      "title": "Read + , - and = in a picture story",
+      "lines": [
+        {
+          "text": "Let's learn Read + , - and = in a picture story. Match a picture story to its number sentence.",
+          "clip_id": "aud.lesson.M.K.OA.equation-symbols.equation-symbols.pick.intro"
+        },
+        {
+          "text": "In this game you pick the equation. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.equation-symbols.equation-symbols.pick.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-add-5::add-subtract/join",
+      "title": "Adding stories within 5: add the groups",
+      "lines": [
+        {
+          "text": "Let's learn Adding stories within 5. Solve a spoken adding story with objects or drawings.",
+          "clip_id": "aud.lesson.M.K.OA.word-add-5.add-subtract.join.intro"
+        },
+        {
+          "text": "In this game you add the groups. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.word-add-5.add-subtract.join.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-add-5::typed/add-picture",
+      "title": "Adding stories within 5: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Adding stories within 5. Solve a spoken adding story with objects or drawings.",
+          "clip_id": "aud.lesson.M.K.OA.word-add-5.typed.add-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.word-add-5.typed.add-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-add-5::typed/add-equation",
+      "title": "Adding stories within 5: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Adding stories within 5. Solve a spoken adding story with objects or drawings.",
+          "clip_id": "aud.lesson.M.K.OA.word-add-5.typed.add-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.word-add-5.typed.add-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-sub-5::add-subtract/take",
+      "title": "Taking-away stories within 5: take some away",
+      "lines": [
+        {
+          "text": "Let's learn Taking-away stories within 5. Solve a spoken taking-away story with objects or drawings.",
+          "clip_id": "aud.lesson.M.K.OA.word-sub-5.add-subtract.take.intro"
+        },
+        {
+          "text": "In this game you take some away. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.word-sub-5.add-subtract.take.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-sub-5::typed/sub-picture",
+      "title": "Taking-away stories within 5: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Taking-away stories within 5. Solve a spoken taking-away story with objects or drawings.",
+          "clip_id": "aud.lesson.M.K.OA.word-sub-5.typed.sub-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.word-sub-5.typed.sub-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-sub-5::typed/sub-equation",
+      "title": "Taking-away stories within 5: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Taking-away stories within 5. Solve a spoken taking-away story with objects or drawings.",
+          "clip_id": "aud.lesson.M.K.OA.word-sub-5.typed.sub-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.word-sub-5.typed.sub-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.decompose-5::decompose/split",
+      "title": "Break a number up to 5 into two parts: split into two parts",
+      "lines": [
+        {
+          "text": "Let's learn Break a number up to 5 into two parts. Show 5 as 2 and 3, or 4 and 1.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-5.decompose.split.intro"
+        },
+        {
+          "text": "In this game you split into two parts. Move the counters until the number is right, then tap Done.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-5.decompose.split.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Move the counters until the number is right, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.decompose-5::decompose/missing",
+      "title": "Break a number up to 5 into two parts: find the missing part",
+      "lines": [
+        {
+          "text": "Let's learn Break a number up to 5 into two parts. Show 5 as 2 and 3, or 4 and 1.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-5.decompose.missing.intro"
+        },
+        {
+          "text": "In this game you find the missing part. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-5.decompose.missing.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.decompose-5::typed/missing-picture",
+      "title": "Break a number up to 5 into two parts: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Break a number up to 5 into two parts. Show 5 as 2 and 3, or 4 and 1.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-5.typed.missing-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-5.typed.missing-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.decompose-5::typed/missing-equation",
+      "title": "Break a number up to 5 into two parts: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Break a number up to 5 into two parts. Show 5 as 2 and 3, or 4 and 1.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-5.typed.missing-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-5.typed.missing-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.fluent-add-5::number-facts/fact",
+      "title": "Add within 5 quickly: answer the fact",
+      "lines": [
+        {
+          "text": "Let's learn Add within 5 quickly. Answer adding facts within 5 quickly and correctly.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-add-5.number-facts.fact.intro"
+        },
+        {
+          "text": "In this game you answer the fact. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-add-5.number-facts.fact.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.fluent-add-5::typed/add-picture",
+      "title": "Add within 5 quickly: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Add within 5 quickly. Answer adding facts within 5 quickly and correctly.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-add-5.typed.add-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-add-5.typed.add-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.fluent-add-5::typed/add-equation",
+      "title": "Add within 5 quickly: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Add within 5 quickly. Answer adding facts within 5 quickly and correctly.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-add-5.typed.add-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-add-5.typed.add-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.fluent-sub-5::number-facts/fact",
+      "title": "Subtract within 5 quickly: answer the fact",
+      "lines": [
+        {
+          "text": "Let's learn Subtract within 5 quickly. Answer taking-away facts within 5 quickly and correctly.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-sub-5.number-facts.fact.intro"
+        },
+        {
+          "text": "In this game you answer the fact. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-sub-5.number-facts.fact.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.fluent-sub-5::typed/sub-picture",
+      "title": "Subtract within 5 quickly: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Subtract within 5 quickly. Answer taking-away facts within 5 quickly and correctly.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-sub-5.typed.sub-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-sub-5.typed.sub-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.fluent-sub-5::typed/sub-equation",
+      "title": "Subtract within 5 quickly: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Subtract within 5 quickly. Answer taking-away facts within 5 quickly and correctly.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-sub-5.typed.sub-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.fluent-sub-5.typed.sub-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.decompose-10::decompose/split",
+      "title": "Break a number up to 10 into two parts: split into two parts",
+      "lines": [
+        {
+          "text": "Let's learn Break a number up to 10 into two parts. Show a number up to 10 as two parts in more than one way, and record it.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-10.decompose.split.intro"
+        },
+        {
+          "text": "In this game you split into two parts. Move the counters until the number is right, then tap Done.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-10.decompose.split.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Move the counters until the number is right, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.decompose-10::decompose/missing",
+      "title": "Break a number up to 10 into two parts: find the missing part",
+      "lines": [
+        {
+          "text": "Let's learn Break a number up to 10 into two parts. Show a number up to 10 as two parts in more than one way, and record it.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-10.decompose.missing.intro"
+        },
+        {
+          "text": "In this game you find the missing part. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-10.decompose.missing.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.decompose-10::typed/missing-picture",
+      "title": "Break a number up to 10 into two parts: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Break a number up to 10 into two parts. Show a number up to 10 as two parts in more than one way, and record it.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-10.typed.missing-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-10.typed.missing-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.decompose-10::typed/missing-equation",
+      "title": "Break a number up to 10 into two parts: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Break a number up to 10 into two parts. Show a number up to 10 as two parts in more than one way, and record it.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-10.typed.missing-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.decompose-10.typed.missing-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.add-10::add-subtract/join",
+      "title": "Add within 10: add the groups",
+      "lines": [
+        {
+          "text": "Let's learn Add within 10. Find totals up to 10.",
+          "clip_id": "aud.lesson.M.K.OA.add-10.add-subtract.join.intro"
+        },
+        {
+          "text": "In this game you add the groups. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.add-10.add-subtract.join.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.add-10::typed/add-picture",
+      "title": "Add within 10: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Add within 10. Find totals up to 10.",
+          "clip_id": "aud.lesson.M.K.OA.add-10.typed.add-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.add-10.typed.add-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.add-10::typed/add-equation",
+      "title": "Add within 10: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Add within 10. Find totals up to 10.",
+          "clip_id": "aud.lesson.M.K.OA.add-10.typed.add-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.add-10.typed.add-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.subtract-10::add-subtract/take",
+      "title": "Subtract within 10: take some away",
+      "lines": [
+        {
+          "text": "Let's learn Subtract within 10. Find what is left from a group of up to 10.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-10.add-subtract.take.intro"
+        },
+        {
+          "text": "In this game you take some away. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-10.add-subtract.take.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.subtract-10::typed/sub-picture",
+      "title": "Subtract within 10: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Subtract within 10. Find what is left from a group of up to 10.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-10.typed.sub-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-10.typed.sub-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.subtract-10::typed/sub-equation",
+      "title": "Subtract within 10: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Subtract within 10. Find what is left from a group of up to 10.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-10.typed.sub-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.subtract-10.typed.sub-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.make-10::decompose/make-10",
+      "title": "Find the partner that makes 10: make ten",
+      "lines": [
+        {
+          "text": "Let's learn Find the partner that makes 10. For 1 to 9, find the number that makes 10.",
+          "clip_id": "aud.lesson.M.K.OA.make-10.decompose.make-10.intro"
+        },
+        {
+          "text": "In this game you make ten. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.make-10.decompose.make-10.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.make-10::typed/make10-picture",
+      "title": "Find the partner that makes 10: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Find the partner that makes 10. For 1 to 9, find the number that makes 10.",
+          "clip_id": "aud.lesson.M.K.OA.make-10.typed.make10-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.make-10.typed.make10-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.make-10::typed/make10-equation",
+      "title": "Find the partner that makes 10: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Find the partner that makes 10. For 1 to 9, find the number that makes 10.",
+          "clip_id": "aud.lesson.M.K.OA.make-10.typed.make10-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.make-10.typed.make10-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-10::add-subtract/join",
+      "title": "Adding and taking-away stories within 10: add the groups",
+      "lines": [
+        {
+          "text": "Let's learn Adding and taking-away stories within 10. Solve spoken stories, adding or taking away, within 10.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.add-subtract.join.intro"
+        },
+        {
+          "text": "In this game you add the groups. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.add-subtract.join.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-10::add-subtract/take",
+      "title": "Adding and taking-away stories within 10: take some away",
+      "lines": [
+        {
+          "text": "Let's learn Adding and taking-away stories within 10. Solve spoken stories, adding or taking away, within 10.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.add-subtract.take.intro"
+        },
+        {
+          "text": "In this game you take some away. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.add-subtract.take.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-10::typed/add-picture",
+      "title": "Adding and taking-away stories within 10: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Adding and taking-away stories within 10. Solve spoken stories, adding or taking away, within 10.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.typed.add-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.typed.add-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-10::typed/add-equation",
+      "title": "Adding and taking-away stories within 10: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Adding and taking-away stories within 10. Solve spoken stories, adding or taking away, within 10.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.typed.add-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.typed.add-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-10::typed/sub-picture",
+      "title": "Adding and taking-away stories within 10: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Adding and taking-away stories within 10. Solve spoken stories, adding or taking away, within 10.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.typed.sub-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.typed.sub-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.OA.word-10::typed/sub-equation",
+      "title": "Adding and taking-away stories within 10: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Adding and taking-away stories within 10. Solve spoken stories, adding or taking away, within 10.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.typed.sub-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.OA.word-10.typed.sub-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NBT.ten-frame::teens/build-ten",
+      "title": "Build 10 on a ten frame",
+      "lines": [
+        {
+          "text": "Let's learn Build 10 on a ten frame. Fill a ten frame and see that 10 is a full frame.",
+          "clip_id": "aud.lesson.M.K.NBT.ten-frame.teens.build-ten.intro"
+        },
+        {
+          "text": "In this game you fill the ten frame. Move the counters until the number is right, then tap Done.",
+          "clip_id": "aud.lesson.M.K.NBT.ten-frame.teens.build-ten.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Move the counters until the number is right, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NBT.teens-build::teens/build",
+      "title": "Build 11 to 19 as ten and some ones: build the teen number",
+      "lines": [
+        {
+          "text": "Let's learn Build 11 to 19 as ten and some ones. Show a teen number as one full ten and some extra ones.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-build.teens.build.intro"
+        },
+        {
+          "text": "In this game you build the teen number. Move the counters until the number is right, then tap Done.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-build.teens.build.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Move the counters until the number is right, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NBT.teens-build::typed/teen-picture",
+      "title": "Build 11 to 19 as ten and some ones: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Build 11 to 19 as ten and some ones. Show a teen number as one full ten and some extra ones.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-build.typed.teen-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-build.typed.teen-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NBT.teens-build::typed/teen-equation",
+      "title": "Build 11 to 19 as ten and some ones: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Build 11 to 19 as ten and some ones. Show a teen number as one full ten and some extra ones.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-build.typed.teen-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-build.typed.teen-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NBT.teens-numeral::teens/numeral",
+      "title": "Match teen numerals to ten and ones: tap the teen number",
+      "lines": [
+        {
+          "text": "Let's learn Match teen numerals to ten and ones. See that 14 means 10 and 4 more.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-numeral.teens.numeral.intro"
+        },
+        {
+          "text": "In this game you tap the teen number. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-numeral.teens.numeral.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NBT.teens-numeral::typed/teen-picture",
+      "title": "Match teen numerals to ten and ones: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Match teen numerals to ten and ones. See that 14 means 10 and 4 more.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-numeral.typed.teen-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-numeral.typed.teen-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NBT.teens-numeral::typed/teen-equation",
+      "title": "Match teen numerals to ten and ones: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Match teen numerals to ten and ones. See that 14 means 10 and 4 more.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-numeral.typed.teen-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-numeral.typed.teen-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NBT.teens-equation::teens/equation",
+      "title": "Record 11 to 19 as 10 plus some ones: pick the teen equation",
+      "lines": [
+        {
+          "text": "Let's learn Record 11 to 19 as 10 plus some ones. Pick the equation for a teen number, like 18 = 10 + 8.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-equation.teens.equation.intro"
+        },
+        {
+          "text": "In this game you pick the teen equation. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-equation.teens.equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NBT.teens-equation::typed/teen-picture",
+      "title": "Record 11 to 19 as 10 plus some ones: type it with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Record 11 to 19 as 10 plus some ones. Pick the equation for a teen number, like 18 = 10 + 8.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-equation.typed.teen-picture.intro"
+        },
+        {
+          "text": "In this game you type it with pictures. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-equation.typed.teen-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NBT.teens-equation::typed/teen-equation",
+      "title": "Record 11 to 19 as 10 plus some ones: type the plain problem",
+      "lines": [
+        {
+          "text": "Let's learn Record 11 to 19 as 10 plus some ones. Pick the equation for a teen number, like 18 = 10 + 8.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-equation.typed.teen-equation.intro"
+        },
+        {
+          "text": "In this game you type the plain problem. Type the number on the keypad. Then tap the green check.",
+          "clip_id": "aud.lesson.M.K.NBT.teens-equation.typed.teen-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Type the number on the keypad. Then tap the green check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.MD.attribute-names::measure/attribute",
+      "title": "Name measurable attributes",
+      "lines": [
+        {
+          "text": "Let's learn Name measurable attributes. Know words like long, tall, heavy and light describe things we can measure.",
+          "clip_id": "aud.lesson.M.K.MD.attribute-names.measure.attribute.intro"
+        },
+        {
+          "text": "In this game you name the attribute. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.MD.attribute-names.measure.attribute.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.MD.sort-categories::sort/by-shape",
+      "title": "Sort into given categories",
+      "lines": [
+        {
+          "text": "Let's learn Sort into given categories. Put objects into the groups you are told to use.",
+          "clip_id": "aud.lesson.M.K.MD.sort-categories.sort.by-shape.intro"
+        },
+        {
+          "text": "In this game you sort the shapes. Put each one in the box where it belongs, then tap Done.",
+          "clip_id": "aud.lesson.M.K.MD.sort-categories.sort.by-shape.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Put each one in the box where it belongs, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.MD.attribute-several::measure/several",
+      "title": "Describe several attributes of one thing",
+      "lines": [
+        {
+          "text": "Let's learn Describe several attributes of one thing. Say more than one thing about an object (long and heavy).",
+          "clip_id": "aud.lesson.M.K.MD.attribute-several.measure.several.intro"
+        },
+        {
+          "text": "In this game you tap all the words that fit. Some of them fit. Tap each one that fits, then Done.",
+          "clip_id": "aud.lesson.M.K.MD.attribute-several.measure.several.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Some of them fit. Tap each one that fits, then Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.MD.compare-length::measure/length",
+      "title": "Compare length and height",
+      "lines": [
+        {
+          "text": "Let's learn Compare length and height. Tell which of two things is longer or taller, and which is shorter.",
+          "clip_id": "aud.lesson.M.K.MD.compare-length.measure.length.intro"
+        },
+        {
+          "text": "In this game you which is longer. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.MD.compare-length.measure.length.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.MD.compare-weight::measure/weight",
+      "title": "Compare weight",
+      "lines": [
+        {
+          "text": "Let's learn Compare weight. Tell which of two things is heavier or lighter.",
+          "clip_id": "aud.lesson.M.K.MD.compare-weight.measure.weight.intro"
+        },
+        {
+          "text": "In this game you which is heavier. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.MD.compare-weight.measure.weight.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.MD.count-categories::sort/count",
+      "title": "Count each category (10 or fewer)",
+      "lines": [
+        {
+          "text": "Let's learn Count each category (10 or fewer). Count how many are in each group.",
+          "clip_id": "aud.lesson.M.K.MD.count-categories.sort.count.intro"
+        },
+        {
+          "text": "In this game you count the group. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.MD.count-categories.sort.count.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.MD.describe-difference::measure/differ",
+      "title": "Say how two things differ",
+      "lines": [
+        {
+          "text": "Let's learn Say how two things differ. Use words like taller and lighter to describe the difference.",
+          "clip_id": "aud.lesson.M.K.MD.describe-difference.measure.differ.intro"
+        },
+        {
+          "text": "In this game you how are they different. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.MD.describe-difference.measure.differ.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.MD.order-by-count::sort/order",
+      "title": "Order categories by count",
+      "lines": [
+        {
+          "text": "Let's learn Order categories by count. Say which category has the most and the fewest, and put them in order.",
+          "clip_id": "aud.lesson.M.K.MD.order-by-count.sort.order.intro"
+        },
+        {
+          "text": "In this game you fewest to most. Slide the cards until they are in the right order, then tap Done.",
+          "clip_id": "aud.lesson.M.K.MD.order-by-count.sort.order.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Slide the cards until they are in the right order, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.position-words::position/tap",
+      "title": "Position words",
+      "lines": [
+        {
+          "text": "Let's learn Position words. Understand above, below, beside, in front of, behind and next to.",
+          "clip_id": "aud.lesson.M.K.G.position-words.position.tap.intro"
+        },
+        {
+          "text": "In this game you tap the right place. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.G.position-words.position.tap.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.name-2d-basic::shapes/find",
+      "title": "Name circle, square and triangle: find the shape",
+      "lines": [
+        {
+          "text": "Let's learn Name circle, square and triangle. Say the names of these three flat shapes.",
+          "clip_id": "aud.lesson.M.K.G.name-2d-basic.shapes.find.intro"
+        },
+        {
+          "text": "In this game you find the shape. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.G.name-2d-basic.shapes.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.name-2d-basic::shapes/all",
+      "title": "Name circle, square and triangle: tap every matching shape",
+      "lines": [
+        {
+          "text": "Let's learn Name circle, square and triangle. Say the names of these three flat shapes.",
+          "clip_id": "aud.lesson.M.K.G.name-2d-basic.shapes.all.intro"
+        },
+        {
+          "text": "In this game you tap every matching shape. Some of them fit. Tap each one that fits, then Done.",
+          "clip_id": "aud.lesson.M.K.G.name-2d-basic.shapes.all.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Some of them fit. Tap each one that fits, then Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.name-2d-more::shapes/find",
+      "title": "Name rectangle and hexagon",
+      "lines": [
+        {
+          "text": "Let's learn Name rectangle and hexagon. Add the rectangle and hexagon to the shapes you know.",
+          "clip_id": "aud.lesson.M.K.G.name-2d-more.shapes.find.intro"
+        },
+        {
+          "text": "In this game you find the shape. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.G.name-2d-more.shapes.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.shapes-any-orientation::shapes/find",
+      "title": "Shapes in any size or direction: find the shape",
+      "lines": [
+        {
+          "text": "Let's learn Shapes in any size or direction. Name a shape even when it is big, small, tipped or turned.",
+          "clip_id": "aud.lesson.M.K.G.shapes-any-orientation.shapes.find.intro"
+        },
+        {
+          "text": "In this game you find the shape. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.G.shapes-any-orientation.shapes.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.shapes-any-orientation::shapes/all",
+      "title": "Shapes in any size or direction: tap every matching shape",
+      "lines": [
+        {
+          "text": "Let's learn Shapes in any size or direction. Name a shape even when it is big, small, tipped or turned.",
+          "clip_id": "aud.lesson.M.K.G.shapes-any-orientation.shapes.all.intro"
+        },
+        {
+          "text": "In this game you tap every matching shape. Some of them fit. Tap each one that fits, then Done.",
+          "clip_id": "aud.lesson.M.K.G.shapes-any-orientation.shapes.all.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Some of them fit. Tap each one that fits, then Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.name-3d-basic::shapes/find",
+      "title": "Name cube and sphere",
+      "lines": [
+        {
+          "text": "Let's learn Name cube and sphere. Say the names of these two solid shapes.",
+          "clip_id": "aud.lesson.M.K.G.name-3d-basic.shapes.find.intro"
+        },
+        {
+          "text": "In this game you find the shape. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.G.name-3d-basic.shapes.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.name-3d-more::shapes/find",
+      "title": "Name cone and cylinder",
+      "lines": [
+        {
+          "text": "Let's learn Name cone and cylinder. Add the cone and cylinder to the solid shapes you know.",
+          "clip_id": "aud.lesson.M.K.G.name-3d-more.shapes.find.intro"
+        },
+        {
+          "text": "In this game you find the shape. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.G.name-3d-more.shapes.find.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.flat-or-solid::shapes/flat-solid",
+      "title": "Flat or solid",
+      "lines": [
+        {
+          "text": "Let's learn Flat or solid. Tell flat (2D) shapes from solid (3D) shapes.",
+          "clip_id": "aud.lesson.M.K.G.flat-or-solid.shapes.flat-solid.intro"
+        },
+        {
+          "text": "In this game you flat or solid. Put each one in the box where it belongs, then tap Done.",
+          "clip_id": "aud.lesson.M.K.G.flat-or-solid.shapes.flat-solid.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Put each one in the box where it belongs, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.sides-corners::shape-properties/sides",
+      "title": "Count sides and corners",
+      "lines": [
+        {
+          "text": "Let's learn Count sides and corners. Count the sides and corners of flat shapes.",
+          "clip_id": "aud.lesson.M.K.G.sides-corners.shape-properties.sides.intro"
+        },
+        {
+          "text": "In this game you count the sides. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.G.sides-corners.shape-properties.sides.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.shapes-in-world::shapes/world",
+      "title": "Shapes around us",
+      "lines": [
+        {
+          "text": "Let's learn Shapes around us. Name shapes in real things and say where they are.",
+          "clip_id": "aud.lesson.M.K.G.shapes-in-world.shapes.world.intro"
+        },
+        {
+          "text": "In this game you shapes around us. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.G.shapes-in-world.shapes.world.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.compare-shapes::shape-properties/compare",
+      "title": "Compare shapes",
+      "lines": [
+        {
+          "text": "Let's learn Compare shapes. Say how two shapes are alike and different, such as equal sides.",
+          "clip_id": "aud.lesson.M.K.G.compare-shapes.shape-properties.compare.intro"
+        },
+        {
+          "text": "In this game you compare the shapes. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.G.compare-shapes.shape-properties.compare.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.build-shapes::shape-properties/build",
+      "title": "Build shapes from parts",
+      "lines": [
+        {
+          "text": "Let's learn Build shapes from parts. Make a shape out of sticks, or sticks and clay balls.",
+          "clip_id": "aud.lesson.M.K.G.build-shapes.shape-properties.build.intro"
+        },
+        {
+          "text": "In this game you build the shape. Move the counters until the number is right, then tap Done.",
+          "clip_id": "aud.lesson.M.K.G.build-shapes.shape-properties.build.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Move the counters until the number is right, then tap Done.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.draw-shapes::shape-properties/draw",
+      "title": "Draw shapes",
+      "lines": [
+        {
+          "text": "Let's learn Draw shapes. Draw a circle, square, triangle or rectangle.",
+          "clip_id": "aud.lesson.M.K.G.draw-shapes.shape-properties.draw.intro"
+        },
+        {
+          "text": "In this game you trace the shape. Follow the line with your finger. Then tap Check.",
+          "clip_id": "aud.lesson.M.K.G.draw-shapes.shape-properties.draw.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Follow the line with your finger. Then tap Check.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.G.compose-shapes::shape-properties/compose",
+      "title": "Put shapes together",
+      "lines": [
+        {
+          "text": "Let's learn Put shapes together. Join simple shapes to make a bigger one.",
+          "clip_id": "aud.lesson.M.K.G.compose-shapes.shape-properties.compose.intro"
+        },
+        {
+          "text": "In this game you put shapes together. Look at the picture. One choice is right. We tap that one.",
+          "clip_id": "aud.lesson.M.K.G.compose-shapes.shape-properties.compose.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. Look at the picture. One choice is right. We tap that one.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.flash-5::number-sense/flash-5-tap",
+      "title": "Quick look to 5: tap how many",
+      "lines": [
+        {
+          "text": "Let's learn Quick look to 5: tap how many. tap how many.",
+          "clip_id": "aud.lesson.M.K.NS.flash-5.number-sense.flash-5-tap.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.flash-5.number-sense.flash-5-tap.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.flash-5::number-sense/flash-5-type",
+      "title": "Quick look to 5: type how many",
+      "lines": [
+        {
+          "text": "Let's learn Quick look to 5: type how many. type how many.",
+          "clip_id": "aud.lesson.M.K.NS.flash-5.number-sense.flash-5-type.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.flash-5.number-sense.flash-5-type.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.bonds-5::number-sense/bonds-5-tap",
+      "title": "Number bonds to 5: tap the missing part",
+      "lines": [
+        {
+          "text": "Let's learn Number bonds to 5: tap the missing part. tap the missing part.",
+          "clip_id": "aud.lesson.M.K.NS.bonds-5.number-sense.bonds-5-tap.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.bonds-5.number-sense.bonds-5-tap.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.bonds-5::number-sense/bonds-5-type",
+      "title": "Number bonds to 5: type the missing part",
+      "lines": [
+        {
+          "text": "Let's learn Number bonds to 5: type the missing part. type the missing part.",
+          "clip_id": "aud.lesson.M.K.NS.bonds-5.number-sense.bonds-5-type.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.bonds-5.number-sense.bonds-5-type.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.doubles::number-sense/doubles-tap",
+      "title": "Doubles to 5+5: tap the double",
+      "lines": [
+        {
+          "text": "Let's learn Doubles to 5+5: tap the double. tap the double.",
+          "clip_id": "aud.lesson.M.K.NS.doubles.number-sense.doubles-tap.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.doubles.number-sense.doubles-tap.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.doubles::number-sense/doubles-type",
+      "title": "Doubles to 5+5: type the double",
+      "lines": [
+        {
+          "text": "Let's learn Doubles to 5+5: type the double. type the double.",
+          "clip_id": "aud.lesson.M.K.NS.doubles.number-sense.doubles-type.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.doubles.number-sense.doubles-type.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.flash-10::number-sense/flash-10-tap",
+      "title": "Quick look on a ten frame: tap how many",
+      "lines": [
+        {
+          "text": "Let's learn Quick look on a ten frame: tap how many. tap how many.",
+          "clip_id": "aud.lesson.M.K.NS.flash-10.number-sense.flash-10-tap.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.flash-10.number-sense.flash-10-tap.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.flash-10::number-sense/flash-10-type",
+      "title": "Quick look on a ten frame: type how many",
+      "lines": [
+        {
+          "text": "Let's learn Quick look on a ten frame: type how many. type how many.",
+          "clip_id": "aud.lesson.M.K.NS.flash-10.number-sense.flash-10-type.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.flash-10.number-sense.flash-10-type.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.bonds-10::number-sense/bonds-10-tap",
+      "title": "Number bonds to 10: tap the missing part",
+      "lines": [
+        {
+          "text": "Let's learn Number bonds to 10: tap the missing part. tap the missing part.",
+          "clip_id": "aud.lesson.M.K.NS.bonds-10.number-sense.bonds-10-tap.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.bonds-10.number-sense.bonds-10-tap.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.bonds-10::number-sense/bonds-10-type",
+      "title": "Number bonds to 10: type the missing part",
+      "lines": [
+        {
+          "text": "Let's learn Number bonds to 10: type the missing part. type the missing part.",
+          "clip_id": "aud.lesson.M.K.NS.bonds-10.number-sense.bonds-10-type.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.bonds-10.number-sense.bonds-10-type.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.closer-10::number-sense/closer-10",
+      "title": "Closer to 10: tap the closer number",
+      "lines": [
+        {
+          "text": "Let's learn Closer to 10: tap the closer number. tap the closer number.",
+          "clip_id": "aud.lesson.M.K.NS.closer-10.number-sense.closer-10.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.closer-10.number-sense.closer-10.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.one-more::number-sense/one-more-tap",
+      "title": "One more, fast: tap one more",
+      "lines": [
+        {
+          "text": "Let's learn One more, fast: tap one more. tap one more.",
+          "clip_id": "aud.lesson.M.K.NS.one-more.number-sense.one-more-tap.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.one-more.number-sense.one-more-tap.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.one-more::number-sense/one-more-type",
+      "title": "One more, fast: type one more",
+      "lines": [
+        {
+          "text": "Let's learn One more, fast: type one more. type one more.",
+          "clip_id": "aud.lesson.M.K.NS.one-more.number-sense.one-more-type.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.one-more.number-sense.one-more-type.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.one-less::number-sense/one-less-tap",
+      "title": "One less, fast: tap one less",
+      "lines": [
+        {
+          "text": "Let's learn One less, fast: tap one less. tap one less.",
+          "clip_id": "aud.lesson.M.K.NS.one-less.number-sense.one-less-tap.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.one-less.number-sense.one-less-tap.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.NS.one-less::number-sense/one-less-type",
+      "title": "One less, fast: type one less",
+      "lines": [
+        {
+          "text": "Let's learn One less, fast: type one less. type one less.",
+          "clip_id": "aud.lesson.M.K.NS.one-less.number-sense.one-less-type.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.M.K.NS.one-less.number-sense.one-less-type.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-2::count-sequence/next-number",
+      "title": "Count by twos: tap the next number",
+      "lines": [
+        {
+          "text": "Let's learn Count by twos. Count 2, 4, 6, and so on, up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.count-sequence.next-number.intro"
+        },
+        {
+          "text": "In this game you tap the next number. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.count-sequence.next-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. tap the next number.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-2::count-sequence/missing-number",
+      "title": "Count by twos: find the missing number",
+      "lines": [
+        {
+          "text": "Let's learn Count by twos. Count 2, 4, 6, and so on, up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.count-sequence.missing-number.intro"
+        },
+        {
+          "text": "In this game you find the missing number. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.count-sequence.missing-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. find the missing number.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-2::typed/count-next-picture",
+      "title": "Count by twos: type the next number with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Count by twos. Count 2, 4, 6, and so on, up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.typed.count-next-picture.intro"
+        },
+        {
+          "text": "In this game you type the next number with pictures. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.typed.count-next-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. type the next number with pictures.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-2::typed/count-gap-picture",
+      "title": "Count by twos: type the missing number with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Count by twos. Count 2, 4, 6, and so on, up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.typed.count-gap-picture.intro"
+        },
+        {
+          "text": "In this game you type the missing number with pictures. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.typed.count-gap-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. type the missing number with pictures.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-2::typed/count-next-equation",
+      "title": "Count by twos: type the next number",
+      "lines": [
+        {
+          "text": "Let's learn Count by twos. Count 2, 4, 6, and so on, up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.typed.count-next-equation.intro"
+        },
+        {
+          "text": "In this game you type the next number. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.typed.count-next-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. type the next number.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-2::typed/count-gap-equation",
+      "title": "Count by twos: type the missing number",
+      "lines": [
+        {
+          "text": "Let's learn Count by twos. Count 2, 4, 6, and so on, up to 20.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.typed.count-gap-equation.intro"
+        },
+        {
+          "text": "In this game you type the missing number. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-2.typed.count-gap-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. type the missing number.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-5::count-sequence/next-number",
+      "title": "Count by fives: tap the next number",
+      "lines": [
+        {
+          "text": "Let's learn Count by fives. Count 5, 10, 15, and so on, up to 100.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.count-sequence.next-number.intro"
+        },
+        {
+          "text": "In this game you tap the next number. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.count-sequence.next-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. tap the next number.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-5::count-sequence/missing-number",
+      "title": "Count by fives: find the missing number",
+      "lines": [
+        {
+          "text": "Let's learn Count by fives. Count 5, 10, 15, and so on, up to 100.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.count-sequence.missing-number.intro"
+        },
+        {
+          "text": "In this game you find the missing number. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.count-sequence.missing-number.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. find the missing number.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-5::typed/count-next-picture",
+      "title": "Count by fives: type the next number with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Count by fives. Count 5, 10, 15, and so on, up to 100.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.typed.count-next-picture.intro"
+        },
+        {
+          "text": "In this game you type the next number with pictures. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.typed.count-next-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. type the next number with pictures.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-5::typed/count-gap-picture",
+      "title": "Count by fives: type the missing number with pictures",
+      "lines": [
+        {
+          "text": "Let's learn Count by fives. Count 5, 10, 15, and so on, up to 100.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.typed.count-gap-picture.intro"
+        },
+        {
+          "text": "In this game you type the missing number with pictures. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.typed.count-gap-picture.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. type the missing number with pictures.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-5::typed/count-next-equation",
+      "title": "Count by fives: type the next number",
+      "lines": [
+        {
+          "text": "Let's learn Count by fives. Count 5, 10, 15, and so on, up to 100.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.typed.count-next-equation.intro"
+        },
+        {
+          "text": "In this game you type the next number. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.typed.count-next-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. type the next number.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "M.K.CC.skip-5::typed/count-gap-equation",
+      "title": "Count by fives: type the missing number",
+      "lines": [
+        {
+          "text": "Let's learn Count by fives. Count 5, 10, 15, and so on, up to 100.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.typed.count-gap-equation.intro"
+        },
+        {
+          "text": "In this game you type the missing number. Listen, then answer. A wrong try can be fixed.",
+          "clip_id": "aud.lesson.M.K.CC.skip-5.typed.count-gap-equation.how"
+        }
+      ],
+      "example": {
+        "text": "Here is one we do together. type the missing number.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    }
+  ]
+}

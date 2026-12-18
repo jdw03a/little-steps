@@ -1,0 +1,419 @@
+{
+  "words": [
+    {
+      "word": "cat",
+      "emoji": "\ud83d\udc31",
+      "syllables": 1,
+      "parts": [
+        "cat"
+      ],
+      "onset": "c",
+      "rime": "at",
+      "phonemes": [
+        "c",
+        "a",
+        "t"
+      ],
+      "initial": "c",
+      "final": "t",
+      "medial": "a"
+    },
+    {
+      "word": "sun",
+      "emoji": "\u2600\ufe0f",
+      "syllables": 1,
+      "parts": [
+        "sun"
+      ],
+      "onset": "s",
+      "rime": "un",
+      "phonemes": [
+        "s",
+        "u",
+        "n"
+      ],
+      "initial": "s",
+      "final": "n",
+      "medial": "u"
+    },
+    {
+      "word": "pig",
+      "emoji": "\ud83d\udc37",
+      "syllables": 1,
+      "parts": [
+        "pig"
+      ],
+      "onset": "p",
+      "rime": "ig",
+      "phonemes": [
+        "p",
+        "i",
+        "g"
+      ],
+      "initial": "p",
+      "final": "g",
+      "medial": "i"
+    },
+    {
+      "word": "dog",
+      "emoji": "\ud83d\udc36",
+      "syllables": 1,
+      "parts": [
+        "dog"
+      ],
+      "onset": "d",
+      "rime": "og",
+      "phonemes": [
+        "d",
+        "o",
+        "g"
+      ],
+      "initial": "d",
+      "final": "g",
+      "medial": "o"
+    },
+    {
+      "word": "hat",
+      "emoji": "\ud83c\udfa9",
+      "syllables": 1,
+      "parts": [
+        "hat"
+      ],
+      "onset": "h",
+      "rime": "at",
+      "phonemes": [
+        "h",
+        "a",
+        "t"
+      ],
+      "initial": "h",
+      "final": "t",
+      "medial": "a"
+    },
+    {
+      "word": "fish",
+      "emoji": "\ud83d\udc1f",
+      "syllables": 1,
+      "parts": [
+        "fish"
+      ],
+      "onset": "f",
+      "rime": "ish",
+      "phonemes": [
+        "f",
+        "i",
+        "sh"
+      ],
+      "initial": "f",
+      "final": "sh",
+      "medial": "i"
+    },
+    {
+      "word": "moon",
+      "emoji": "\ud83c\udf19",
+      "syllables": 1,
+      "parts": [
+        "moon"
+      ],
+      "onset": "m",
+      "rime": "oon",
+      "phonemes": [
+        "m",
+        "oo",
+        "n"
+      ],
+      "initial": "m",
+      "final": "n",
+      "medial": "oo"
+    },
+    {
+      "word": "star",
+      "emoji": "\u2b50",
+      "syllables": 1,
+      "parts": [
+        "star"
+      ],
+      "onset": "st",
+      "rime": "ar",
+      "phonemes": [
+        "s",
+        "t",
+        "ar"
+      ],
+      "initial": "s",
+      "final": "r",
+      "medial": "ar"
+    },
+    {
+      "word": "snake",
+      "emoji": "\ud83d\udc0d",
+      "syllables": 1,
+      "parts": [
+        "snake"
+      ],
+      "onset": "sn",
+      "rime": "ake",
+      "phonemes": [
+        "s",
+        "n",
+        "a",
+        "k"
+      ],
+      "initial": "s",
+      "final": "k",
+      "medial": "a"
+    },
+    {
+      "word": "bee",
+      "emoji": "\ud83d\udc1d",
+      "syllables": 1,
+      "parts": [
+        "bee"
+      ],
+      "onset": "b",
+      "rime": "ee",
+      "phonemes": [
+        "b",
+        "ee"
+      ],
+      "initial": "b",
+      "final": "ee",
+      "medial": "ee"
+    },
+    {
+      "word": "nut",
+      "emoji": "\ud83e\udd5c",
+      "syllables": 1,
+      "parts": [
+        "nut"
+      ],
+      "onset": "n",
+      "rime": "ut",
+      "phonemes": [
+        "n",
+        "u",
+        "t"
+      ],
+      "initial": "n",
+      "final": "t",
+      "medial": "u"
+    },
+    {
+      "word": "kite",
+      "emoji": "\ud83e\ude81",
+      "syllables": 1,
+      "parts": [
+        "kite"
+      ],
+      "onset": "k",
+      "rime": "ite",
+      "phonemes": [
+        "k",
+        "i",
+        "t"
+      ],
+      "initial": "k",
+      "final": "t",
+      "medial": "i"
+    },
+    {
+      "word": "bear",
+      "emoji": "\ud83d\udc3b",
+      "syllables": 1,
+      "parts": [
+        "bear"
+      ],
+      "onset": "b",
+      "rime": "ear",
+      "phonemes": [
+        "b",
+        "ear"
+      ],
+      "initial": "b",
+      "final": "r",
+      "medial": "ea"
+    },
+    {
+      "word": "goat",
+      "emoji": "\ud83d\udc10",
+      "syllables": 1,
+      "parts": [
+        "goat"
+      ],
+      "onset": "g",
+      "rime": "oat",
+      "phonemes": [
+        "g",
+        "oa",
+        "t"
+      ],
+      "initial": "g",
+      "final": "t",
+      "medial": "o"
+    },
+    {
+      "word": "tiger",
+      "emoji": "\ud83d\udc2f",
+      "syllables": 2,
+      "parts": [
+        "ti",
+        "ger"
+      ],
+      "onset": "t",
+      "rime": "iger",
+      "phonemes": [
+        "t",
+        "i",
+        "ger"
+      ],
+      "initial": "t",
+      "final": "r",
+      "medial": "i"
+    },
+    {
+      "word": "apple",
+      "emoji": "\ud83c\udf4e",
+      "syllables": 2,
+      "parts": [
+        "ap",
+        "ple"
+      ],
+      "onset": "",
+      "rime": "apple",
+      "phonemes": [
+        "a",
+        "p",
+        "l"
+      ],
+      "initial": "a",
+      "final": "l",
+      "medial": "a"
+    },
+    {
+      "word": "rabbit",
+      "emoji": "\ud83d\udc30",
+      "syllables": 2,
+      "parts": [
+        "rab",
+        "bit"
+      ],
+      "onset": "r",
+      "rime": "abbit",
+      "phonemes": [
+        "r",
+        "a",
+        "b",
+        "it"
+      ],
+      "initial": "r",
+      "final": "t",
+      "medial": "a"
+    },
+    {
+      "word": "lion",
+      "emoji": "\ud83e\udd81",
+      "syllables": 2,
+      "parts": [
+        "li",
+        "on"
+      ],
+      "onset": "l",
+      "rime": "ion",
+      "phonemes": [
+        "l",
+        "i",
+        "on"
+      ],
+      "initial": "l",
+      "final": "n",
+      "medial": "i"
+    },
+    {
+      "word": "balloon",
+      "emoji": "\ud83c\udf88",
+      "syllables": 2,
+      "parts": [
+        "ba",
+        "lloon"
+      ],
+      "onset": "b",
+      "rime": "alloon",
+      "phonemes": [
+        "b",
+        "a",
+        "ll",
+        "oo",
+        "n"
+      ],
+      "initial": "b",
+      "final": "n",
+      "medial": "a"
+    },
+    {
+      "word": "cookie",
+      "emoji": "\ud83c\udf6a",
+      "syllables": 2,
+      "parts": [
+        "coo",
+        "kie"
+      ],
+      "onset": "c",
+      "rime": "ookie",
+      "phonemes": [
+        "c",
+        "oo",
+        "k",
+        "ee"
+      ],
+      "initial": "c",
+      "final": "ee",
+      "medial": "oo"
+    },
+    {
+      "word": "banana",
+      "emoji": "\ud83c\udf4c",
+      "syllables": 3,
+      "parts": [
+        "ba",
+        "na",
+        "na"
+      ],
+      "onset": "b",
+      "rime": "anana",
+      "phonemes": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+      ],
+      "initial": "b",
+      "final": "a",
+      "medial": "a"
+    },
+    {
+      "word": "elephant",
+      "emoji": "\ud83d\udc18",
+      "syllables": 3,
+      "parts": [
+        "el",
+        "e",
+        "phant"
+      ],
+      "onset": "",
+      "rime": "elephant",
+      "phonemes": [
+        "e",
+        "l",
+        "a",
+        "f",
+        "n",
+        "t"
+      ],
+      "initial": "e",
+      "final": "t",
+      "medial": "e"
+    }
+  ]
+}

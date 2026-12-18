@@ -1,0 +1,120 @@
+{
+  "_note": "Approved defaults (parent confirmed). Stored as data so they can be tuned.",
+  "schema_version": 1,
+  "mastery": {
+    "window_items": 10,
+    "min_items": 10,
+    "min_distinct_days": 2,
+    "threshold": 0.8,
+    "scoring": {
+      "correct_first_try_no_hint": 1.0,
+      "correct_after_hint_or_retry": 0.5,
+      "wrong": 0.0
+    }
+  },
+  "step_up": {
+    "require_all_prerequisites_mastered": true,
+    "max_in_progress_per_subject": 2,
+    "pick": "lowest_level_first"
+  },
+  "step_back": {
+    "consecutive_misses": 3,
+    "window_items": 6,
+    "below": 0.5,
+    "actions": [
+      "easier_tier_of_same_template",
+      "hint_on",
+      "prerequisite_check_3_items"
+    ],
+    "on_prereq_fail": "prereq_back_to_practicing",
+    "end_on_easy_win": true
+  },
+  "hints_retries": {
+    "max_tries": 2,
+    "after_second_miss": "show_and_say_answer_then_requeue_later",
+    "no_timers": true,
+    "no_buzzers": true,
+    "replayable_audio": true
+  },
+  "spaced_review": {
+    "gaps_days": [
+      1,
+      3,
+      7,
+      14
+    ],
+    "items_per_review": 3,
+    "pass_min_correct": 2,
+    "on_fail": "demote_to_practicing_and_restart_gaps"
+  },
+  "session": {
+    "target_minutes": 10,
+    "items_range": [
+      15,
+      20
+    ],
+    "plan_minutes": {
+      "review": 2,
+      "new_or_practicing": 6,
+      "favorite_finish": 2
+    },
+    "stop_signals": [
+      "3 misses in a row across skills",
+      "rapid taps with no audio listened to"
+    ]
+  },
+  "module": {
+    "questions": 10,
+    "pass_points": 8,
+    "stars": [
+      { "points": 10, "stars": 3 },
+      { "points": 9, "stars": 2 },
+      { "points": 8, "stars": 1 }
+    ],
+    "note": "A module is one skill and one format. Hinted or second-try correct scores 0.5. The practice score is the sum of the 10 questions, then floored. 10 points is 3 stars, 9 is 2, 8 is 1. Below 8 is not complete and shows empty stars. A later practice keeps the best score and does not remove stars or completion. The bonus challenge is not part of the score."
+  },
+  "challenge": {
+    "default_count": 1,
+    "count_by_grade": { "K": 1 },
+    "note": "How many bonus challenge questions follow the scored questions. They do not change stars or completion. A later grade can set a higher count."
+  },
+  "variety": {
+    "distinctAnswersPerSet": true,
+    "noConsecutiveSameAnswer": true,
+    "note": "A 10-question set uses different answers when the skill has at least 10. Smaller pools are balanced, with no long runs of the same answer."
+  },
+  "quest": {
+    "firstPassGold": 100,
+    "challengeGold": 50,
+    "gearCost": 100,
+    "bossRetryGoldCost": 150,
+    "note": "First pass and testing out pay for that exercise's gear. The challenge bonus is surplus. A boss retry can be bought so the next-day wait is skipped."
+  },
+  "unit_test": {
+    "minutes": 5,
+    "pass_threshold": 0.8,
+    "retry_days": 1,
+    "questions_per_module_up_to_5": 3,
+    "questions_per_module_over_5": 2,
+    "note": "Unanswered questions score 0 when time runs out. Passing is required before the next unit unlocks. A failed test waits until the next calendar day. Parent settings can change minutes, pass percent, and retry days."
+  },
+  "interleave": {
+    "blocks": [
+      "reading",
+      "math"
+    ],
+    "minutes_each": 5,
+    "order": "child_picks_a_path",
+    "mix_review_into_blocks": false,
+    "note": "Math and Reading are separate paths. The child picks one. They are not alternated inside a session."
+  },
+  "sight_words_extra": {
+    "per_word_correct": 3,
+    "across_days": 2
+  },
+  "pool_size_guideline": {
+    "min_distinct_items_per_skill": 40,
+    "comprehension_min": 15,
+    "note": "40 = 10 for mastery + 12 for four reviews + room for retries. Skills below the guideline are listed in the content plan."
+  }
+}

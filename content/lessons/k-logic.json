@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "lessons": [
+    {
+      "module_id": "L.K.PAT.ab::logic/pattern-ab",
+      "title": "AB patterns",
+      "lines": [
+        {
+          "text": "Let's learn AB patterns. tap the answer.",
+          "clip_id": "aud.lesson.L.K.PAT.ab.logic.pattern-ab.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.PAT.ab.logic.pattern-ab.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.PAT.abb::logic/pattern-abb",
+      "title": "ABB patterns",
+      "lines": [
+        {
+          "text": "Let's learn ABB patterns. tap the answer.",
+          "clip_id": "aud.lesson.L.K.PAT.abb.logic.pattern-abb.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.PAT.abb.logic.pattern-abb.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.PAT.abc::logic/pattern-abc",
+      "title": "ABC patterns",
+      "lines": [
+        {
+          "text": "Let's learn ABC patterns. tap the answer.",
+          "clip_id": "aud.lesson.L.K.PAT.abc.logic.pattern-abc.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.PAT.abc.logic.pattern-abc.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.PAT.growing::logic/pattern-growing",
+      "title": "Growing patterns",
+      "lines": [
+        {
+          "text": "Let's learn Growing patterns. tap the answer.",
+          "clip_id": "aud.lesson.L.K.PAT.growing.logic.pattern-growing.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.PAT.growing.logic.pattern-growing.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.PAT.missing::logic/pattern-missing",
+      "title": "Missing pattern piece",
+      "lines": [
+        {
+          "text": "Let's learn Missing pattern piece. tap the answer.",
+          "clip_id": "aud.lesson.L.K.PAT.missing.logic.pattern-missing.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.PAT.missing.logic.pattern-missing.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.SRT.rule::logic/sort-rule",
+      "title": "Which rule?",
+      "lines": [
+        {
+          "text": "Let's learn Which rule?. tap the answer.",
+          "clip_id": "aud.lesson.L.K.SRT.rule.logic.sort-rule.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.SRT.rule.logic.sort-rule.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.SRT.odd::logic/odd-one",
+      "title": "Odd one out",
+      "lines": [
+        {
+          "text": "Let's learn Odd one out. tap the answer.",
+          "clip_id": "aud.lesson.L.K.SRT.odd.logic.odd-one.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.SRT.odd.logic.odd-one.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.SRT.same::logic/same-different",
+      "title": "Same or different",
+      "lines": [
+        {
+          "text": "Let's learn Same or different. tap the answer.",
+          "clip_id": "aud.lesson.L.K.SRT.same.logic.same-different.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.SRT.same.logic.same-different.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.ORD.height::logic/height",
+      "title": "Taller or shorter",
+      "lines": [
+        {
+          "text": "Let's learn Taller or shorter. tap the answer.",
+          "clip_id": "aud.lesson.L.K.ORD.height.logic.height.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.ORD.height.logic.height.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.ORD.first::logic/order-events",
+      "title": "First, next, last",
+      "lines": [
+        {
+          "text": "Let's learn First, next, last. tap the answer.",
+          "clip_id": "aud.lesson.L.K.ORD.first.logic.order-events.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.ORD.first.logic.order-events.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.SPA.fit::logic/shape-fit",
+      "title": "Which shape fits",
+      "lines": [
+        {
+          "text": "Let's learn Which shape fits. tap the answer.",
+          "clip_id": "aud.lesson.L.K.SPA.fit.logic.shape-fit.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.SPA.fit.logic.shape-fit.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.SPA.turn::logic/turn-match",
+      "title": "Turned shapes",
+      "lines": [
+        {
+          "text": "Let's learn Turned shapes. tap the answer.",
+          "clip_id": "aud.lesson.L.K.SPA.turn.logic.turn-match.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.SPA.turn.logic.turn-match.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.SPA.shadow::logic/shadow",
+      "title": "Shadow match",
+      "lines": [
+        {
+          "text": "Let's learn Shadow match. tap the answer.",
+          "clip_id": "aud.lesson.L.K.SPA.shadow.logic.shadow.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.SPA.shadow.logic.shadow.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.SPA.grid2::logic/grid-2",
+      "title": "Finish a 2 by 2 grid",
+      "lines": [
+        {
+          "text": "Let's learn Finish a 2 by 2 grid. tap the answer.",
+          "clip_id": "aud.lesson.L.K.SPA.grid2.logic.grid-2.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.SPA.grid2.logic.grid-2.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.SPA.grid3::logic/grid-3",
+      "title": "Finish a 3 by 3 grid",
+      "lines": [
+        {
+          "text": "Let's learn Finish a 3 by 3 grid. tap the answer.",
+          "clip_id": "aud.lesson.L.K.SPA.grid3.logic.grid-3.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.SPA.grid3.logic.grid-3.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.SPA.arrows::logic/arrows",
+      "title": "Follow the arrows",
+      "lines": [
+        {
+          "text": "Let's learn Follow the arrows. tap the answer.",
+          "clip_id": "aud.lesson.L.K.SPA.arrows.logic.arrows.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.SPA.arrows.logic.arrows.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    },
+    {
+      "module_id": "L.K.ORD.ifthen::logic/if-then",
+      "title": "If, then",
+      "lines": [
+        {
+          "text": "Let's learn If, then. tap the answer.",
+          "clip_id": "aud.lesson.L.K.ORD.ifthen.logic.if-then.intro"
+        },
+        {
+          "text": "Listen, then try. A hint counts as half a point.",
+          "clip_id": "aud.lesson.L.K.ORD.ifthen.logic.if-then.how"
+        }
+      ],
+      "example": {
+        "text": "We listen, then we answer.",
+        "emoji": "⭐"
+      },
+      "guided_count": 2
+    }
+  ]
+}

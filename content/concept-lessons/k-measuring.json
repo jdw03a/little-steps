@@ -1,0 +1,256 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.measuring",
+  "title": "Longer, heavier, sorting",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "Compare length and weight, and sort things that belong together.",
+  "covers": [
+    "skill:M.K.MD.attribute-names",
+    "skill:M.K.MD.sort-categories",
+    "skill:M.K.MD.attribute-several",
+    "skill:M.K.MD.compare-length",
+    "skill:M.K.MD.compare-weight",
+    "skill:M.K.MD.count-categories",
+    "skill:M.K.MD.describe-difference",
+    "skill:M.K.MD.order-by-count"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "We can describe and compare things.",
+      "narration": {
+        "text": "We can say how something looks, then compare. Longer, shorter, heavier, or lighter.",
+        "clip_id": "aud.concept.measuring.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "compare",
+          "left": [
+            "long pencil"
+          ],
+          "right": [
+            "short crayon"
+          ],
+          "mark": ""
+        }
+      ]
+    },
+    {
+      "id": "length",
+      "duration_ms": 16000,
+      "caption": "The pencil is longer.",
+      "narration": {
+        "text": "Line them up at one end. The pencil sticks out farther, so it is longer than the crayon.",
+        "clip_id": "aud.concept.measuring.length"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "compare",
+          "left": [
+            "pencil"
+          ],
+          "right": [
+            "crayon"
+          ],
+          "mark": "left"
+        }
+      ]
+    },
+    {
+      "id": "weight",
+      "duration_ms": 18000,
+      "caption": "A book is heavier than a feather.",
+      "narration": {
+        "text": "Heavier means it pushes down more. A book is heavier than a feather. The feather is lighter.",
+        "clip_id": "aud.concept.measuring.weight"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "compare",
+          "left": [
+            "book"
+          ],
+          "right": [
+            "feather"
+          ],
+          "mark": "left"
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "duration_ms": 18000,
+      "caption": "Sort by color.",
+      "narration": {
+        "text": "Sorting means we put things that match into the same group. Red stars go with red. Blue stars go with blue.",
+        "clip_id": "aud.concept.measuring.sort"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "sort",
+          "bins": [
+            "red",
+            "blue"
+          ],
+          "item": "red star",
+          "bin": ""
+        },
+        {
+          "at_ms": 7000,
+          "op": "sort",
+          "bins": [
+            "red",
+            "blue"
+          ],
+          "item": "red star",
+          "bin": "red"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "duration_ms": 18000,
+      "caption": "Count each group, then order them.",
+      "narration": {
+        "text": "After we sort, we can count. Two red and four blue. Four is more, so blue comes after red if we go fewest to most.",
+        "clip_id": "aud.concept.measuring.count"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "red 2",
+          "x": 30,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "blue 4",
+          "x": 70,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Which is longer?",
+      "narration": {
+        "text": "Your turn. Which word means it sticks out farther?",
+        "clip_id": "aud.concept.measuring.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "compare",
+          "left": [
+            "longer"
+          ],
+          "right": [
+            "shorter"
+          ],
+          "mark": ""
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which means it sticks out farther?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "longer"
+          },
+          {
+            "id": "1",
+            "label": "heavier"
+          },
+          {
+            "id": "2",
+            "label": "lighter"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. Longer means it sticks out farther.",
+        "gently": "Longer is about length. Heavier is about weight."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Where does the blue star go?",
+      "narration": {
+        "text": "A blue star should go in which group?",
+        "clip_id": "aud.concept.measuring.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "sort",
+          "bins": [
+            "red",
+            "blue"
+          ],
+          "item": "blue star",
+          "bin": ""
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Where does a blue star go?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "red"
+          },
+          {
+            "id": "1",
+            "label": "blue"
+          }
+        ],
+        "correct_ids": [
+          "1"
+        ],
+        "praise": "Yes. Match the color.",
+        "gently": "A blue star goes with blue."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Describe, compare, then sort.",
+      "narration": {
+        "text": "Say what you notice. Compare length or weight. Sort matches together.",
+        "clip_id": "aud.concept.measuring.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Notice, then compare",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

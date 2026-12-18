@@ -1,0 +1,266 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.stories",
+  "title": "Who, where, and what happened",
+  "grade": "K",
+  "subject": "Reading",
+  "summary": "A story has characters, a setting, and events. Pictures help us tell it.",
+  "covers": [
+    "skill:R.K.RF4.read-simple-sentence",
+    "skill:R.K.RF4.emergent-reader-1",
+    "skill:R.K.RF4.emergent-reader-2",
+    "skill:R.K.RF4.reread-and-answer",
+    "skill:R.K.RL.answer-details",
+    "skill:R.K.RL.text-types",
+    "skill:R.K.RL.author-illustrator-story",
+    "skill:R.K.RL.read-along-lit",
+    "skill:R.K.RL.retell-familiar",
+    "skill:R.K.RL.identify-characters",
+    "skill:R.K.RL.unknown-words-story",
+    "skill:R.K.RL.illustrations-story",
+    "skill:R.K.RL.identify-setting",
+    "skill:R.K.RL.identify-events",
+    "skill:R.K.RL.compare-characters"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "A story tells what happened.",
+      "narration": {
+        "text": "A story is made up. It tells what happened to someone. We can read it again and talk about it.",
+        "clip_id": "aud.concept.stories.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "The Cat",
+          "lines": [
+            "The cat sat."
+          ],
+          "shown": 1
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "duration_ms": 16000,
+      "caption": "The cat is a character.",
+      "narration": {
+        "text": "A character is who is in the story. In this story, the cat is a character.",
+        "clip_id": "aud.concept.stories.who"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "The Cat",
+          "lines": [
+            "The cat sat on a mat."
+          ],
+          "shown": 1
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83d\udc31",
+          "x": 78,
+          "y": 30
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "duration_ms": 18000,
+      "caption": "The mat is the setting.",
+      "narration": {
+        "text": "The setting is where it happens. The cat is on a mat. The mat is the place.",
+        "clip_id": "aud.concept.stories.where"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "The Cat",
+          "lines": [
+            "The cat sat on a mat."
+          ],
+          "shown": 1
+        }
+      ]
+    },
+    {
+      "id": "what",
+      "duration_ms": 18000,
+      "caption": "Then the cat ran. That is an event.",
+      "narration": {
+        "text": "An event is something that happens. First the cat sat. Then the cat ran. Those are two events.",
+        "clip_id": "aud.concept.stories.what"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "The Cat",
+          "lines": [
+            "The cat sat.",
+            "The cat ran."
+          ],
+          "shown": 1
+        },
+        {
+          "at_ms": 7000,
+          "op": "book",
+          "title": "The Cat",
+          "lines": [
+            "The cat sat.",
+            "The cat ran."
+          ],
+          "shown": 2
+        }
+      ]
+    },
+    {
+      "id": "picture",
+      "duration_ms": 18000,
+      "caption": "The picture matches the words.",
+      "narration": {
+        "text": "Pictures help. If the words say the cat ran, the picture can show the cat running. The author writes the words. The illustrator makes the pictures.",
+        "clip_id": "aud.concept.stories.picture"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83d\udc31",
+          "x": 40,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "The cat ran.",
+          "x": 68,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Who is in the story?",
+      "narration": {
+        "text": "Your turn. The cat sat. Who is the character?",
+        "clip_id": "aud.concept.stories.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "The Cat",
+          "lines": [
+            "The cat sat."
+          ],
+          "shown": 1
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Who is the character?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "the cat"
+          },
+          {
+            "id": "1",
+            "label": "the mat"
+          },
+          {
+            "id": "2",
+            "label": "the book"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. The cat is who the story is about.",
+        "gently": "The cat is the character. The mat is the place."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Where does the cat sit?",
+      "narration": {
+        "text": "Where does the cat sit?",
+        "clip_id": "aud.concept.stories.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "The Cat",
+          "lines": [
+            "The cat sat on a mat."
+          ],
+          "shown": 1
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Where does the cat sit?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "on a mat"
+          },
+          {
+            "id": "1",
+            "label": "in a car"
+          },
+          {
+            "id": "2",
+            "label": "on the moon"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. The cat sat on a mat.",
+        "gently": "The story says the cat sat on a mat."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Who, where, what happened.",
+      "narration": {
+        "text": "Ask who, where, and what happened. Then you can retell the story.",
+        "clip_id": "aud.concept.stories.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Who, where, what",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

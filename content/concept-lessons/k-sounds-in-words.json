@@ -1,0 +1,253 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.sounds-in-words",
+  "title": "Sounds in a word",
+  "grade": "K",
+  "subject": "Reading",
+  "summary": "Hear the first sound, the last sound, and the middle sound. Then blend them.",
+  "covers": [
+    "skill:R.K.RF2.onset-rime-blend",
+    "skill:R.K.RF2.onset-rime-segment",
+    "skill:R.K.RF2.initial-sound",
+    "skill:R.K.RF2.final-sound",
+    "skill:R.K.RF2.medial-vowel",
+    "skill:R.K.RF2.phoneme-blend",
+    "skill:R.K.RF2.phoneme-segment",
+    "skill:R.K.RF2.sound-add-substitute"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "Words are made of sounds.",
+      "narration": {
+        "text": "A word is made of sounds in order. We can hear the first sound, the last sound, and the middle sound.",
+        "clip_id": "aud.concept.sounds-in-words.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "u",
+            "n"
+          ],
+          "joined": false
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "duration_ms": 16000,
+      "caption": "Sun starts with sss.",
+      "narration": {
+        "text": "Sun. The first sound is sss, as in sun. Not the letter name ess. Sss.",
+        "clip_id": "aud.concept.sounds-in-words.first"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 3000,
+          "op": "show",
+          "id": "h",
+          "kind": "text",
+          "text": "sss",
+          "x": 70,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "last",
+      "duration_ms": 18000,
+      "caption": "Sun ends with nnn.",
+      "narration": {
+        "text": "Sun. The last sound is nnn, as in nest. Sss, uh, nnn. The end is nnn.",
+        "clip_id": "aud.concept.sounds-in-words.last"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "u",
+            "n"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 0,
+          "op": "highlight",
+          "ids": []
+        }
+      ]
+    },
+    {
+      "id": "middle",
+      "duration_ms": 18000,
+      "caption": "Cat has short a in the middle.",
+      "narration": {
+        "text": "Cat. The middle sound is short a, as in apple. Not the name ay.",
+        "clip_id": "aud.concept.sounds-in-words.middle"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "c",
+            "a",
+            "t"
+          ],
+          "joined": false
+        }
+      ]
+    },
+    {
+      "id": "blend",
+      "duration_ms": 18000,
+      "caption": "Sss, short a, t, makes sat.",
+      "narration": {
+        "text": "Blend the sounds. Sss. Short a, as in apple. The first sound in tiger. Together they say sat.",
+        "clip_id": "aud.concept.sounds-in-words.blend"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "a",
+            "t"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 8000,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "a",
+            "t"
+          ],
+          "joined": true
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "What is the first sound in map?",
+      "narration": {
+        "text": "Your turn. Map. Is the first sound mmm, or sss?",
+        "clip_id": "aud.concept.sounds-in-words.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "map"
+          ],
+          "joined": true
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "First sound in map?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "mmm, as in map"
+          },
+          {
+            "id": "1",
+            "label": "sss, as in sun"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. Map starts with mmm.",
+        "gently": "Map starts with mmm, as in map."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Which word is sss, short i, t?",
+      "narration": {
+        "text": "Listen. Sss. Short i, as in iguana. The first sound in tiger. Which word is that?",
+        "clip_id": "aud.concept.sounds-in-words.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "i",
+            "t"
+          ],
+          "joined": false
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which word is sss, short i, t?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "sat"
+          },
+          {
+            "id": "1",
+            "label": "sit"
+          },
+          {
+            "id": "2",
+            "label": "pit"
+          }
+        ],
+        "correct_ids": [
+          "1"
+        ],
+        "praise": "Yes. Those sounds make sit.",
+        "gently": "Sss, short i, t, makes sit."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "First, middle, last, then blend.",
+      "narration": {
+        "text": "Hear the sounds in order. Then push them together into the word.",
+        "clip_id": "aud.concept.sounds-in-words.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Sounds, then the word",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

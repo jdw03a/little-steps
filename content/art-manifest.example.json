@@ -1,0 +1,107 @@
+{
+  "_note": "Art plan. Pictures are bundled files served from the app itself, so there are no external requests. Design choices throughout.",
+  "sets": [
+    {
+      "id": "openmoji",
+      "use": "pictures of everyday things (countables, vocabulary, story characters)",
+      "license": "CC BY-SA 4.0",
+      "attribution": "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0",
+      "source": "https://openmoji.org",
+      "license_checked": "licence text read on openmoji.org/faq, 2026-12-07",
+      "file_pattern": "art/openmoji/{HEX}.svg",
+      "file_naming": "uppercase hex codepoints joined by dashes (FAQ gives the rule; a build check must confirm each file exists)",
+      "obligations": [
+        "Show the attribution in the app credits screen.",
+        "If we change an OpenMoji picture, the changed version must also be shared under CC BY-SA 4.0. Not legal advice; check before shipping."
+      ]
+    },
+    {
+      "id": "custom",
+      "use": "things the learning needs to control exactly: shapes, ten frames, counters, number strip, 100 chart, ropes and bars, balance scale, numeral stroke paths, book mockups",
+      "license": "ours (created for the app)",
+      "generated": true
+    }
+  ],
+  "lists": {
+    "countables": [
+      {
+        "id": "apple",
+        "emoji": "🍎",
+        "plural": "apples"
+      },
+      {
+        "id": "star",
+        "emoji": "⭐",
+        "plural": "stars"
+      },
+      {
+        "id": "fish",
+        "emoji": "🐟",
+        "plural": "fish"
+      },
+      {
+        "id": "ball",
+        "emoji": "⚽",
+        "plural": "balls"
+      },
+      {
+        "id": "bird",
+        "emoji": "🐦",
+        "plural": "birds"
+      },
+      {
+        "id": "flower",
+        "emoji": "🌸",
+        "plural": "flowers"
+      },
+      {
+        "id": "car",
+        "emoji": "🚗",
+        "plural": "cars"
+      },
+      {
+        "id": "cookie",
+        "emoji": "🍪",
+        "plural": "cookies"
+      },
+      {
+        "id": "duck",
+        "emoji": "🦆",
+        "plural": "ducks"
+      },
+      {
+        "id": "bug",
+        "emoji": "🐞",
+        "plural": "bugs"
+      },
+      {
+        "id": "balloon",
+        "emoji": "🎈",
+        "plural": "balloons"
+      },
+      {
+        "id": "shell",
+        "emoji": "🐚",
+        "plural": "shells"
+      },
+      {
+        "id": "leaf",
+        "emoji": "🍃",
+        "plural": "leaves"
+      },
+      {
+        "id": "heart",
+        "emoji": "❤️",
+        "plural": "hearts"
+      }
+    ]
+  },
+  "rules": [
+    "No picture is used if it could be read two ways (for example a word with two plausible pictures); such words are used in audio-only items.",
+    "Every item with a picture has alt text for screen readers.",
+    "Colors stay distinct for color-blind viewers: color-sort items also vary shape or label."
+  ],
+  "font": {
+    "plan": "a school-style font with single-story a and g; candidate Andika (believed to be SIL Open Font License, to be confirmed before bundling)"
+  }
+}

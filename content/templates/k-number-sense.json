@@ -1,0 +1,569 @@
+{
+  "_note": "Number sense modules.",
+  "schema_version": 1,
+  "templates": [
+    {
+      "template_id": "number-sense/flash-5-tap",
+      "family": "number-sense",
+      "generator": "quick-look",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.NS.flash-5"
+      ],
+      "skill_params": {
+        "M.K.NS.flash-5": {
+          "min": 1,
+          "max": 5,
+          "kind": "dots"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/flash-5-type",
+      "family": "number-sense",
+      "generator": "quick-look",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.NS.flash-5"
+      ],
+      "skill_params": {
+        "M.K.NS.flash-5": {
+          "min": 1,
+          "max": 5,
+          "kind": "dots"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/bonds-5-tap",
+      "family": "number-sense",
+      "generator": "number-bond",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.NS.bonds-5"
+      ],
+      "skill_params": {
+        "M.K.NS.bonds-5": {
+          "max_total": 5
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/bonds-5-type",
+      "family": "number-sense",
+      "generator": "number-bond",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.NS.bonds-5"
+      ],
+      "skill_params": {
+        "M.K.NS.bonds-5": {
+          "max_total": 5
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/doubles-tap",
+      "family": "number-sense",
+      "generator": "doubles",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.NS.doubles"
+      ],
+      "skill_params": {
+        "M.K.NS.doubles": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/doubles-type",
+      "family": "number-sense",
+      "generator": "doubles",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.NS.doubles"
+      ],
+      "skill_params": {
+        "M.K.NS.doubles": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/flash-10-tap",
+      "family": "number-sense",
+      "generator": "quick-look",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.NS.flash-10"
+      ],
+      "skill_params": {
+        "M.K.NS.flash-10": {
+          "min": 1,
+          "max": 10,
+          "kind": "ten"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/flash-10-type",
+      "family": "number-sense",
+      "generator": "quick-look",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.NS.flash-10"
+      ],
+      "skill_params": {
+        "M.K.NS.flash-10": {
+          "min": 1,
+          "max": 10,
+          "kind": "ten"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/bonds-10-tap",
+      "family": "number-sense",
+      "generator": "number-bond",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.NS.bonds-10"
+      ],
+      "skill_params": {
+        "M.K.NS.bonds-10": {
+          "max_total": 10
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/bonds-10-type",
+      "family": "number-sense",
+      "generator": "number-bond",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.NS.bonds-10"
+      ],
+      "skill_params": {
+        "M.K.NS.bonds-10": {
+          "max_total": 10
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/closer-10",
+      "family": "number-sense",
+      "generator": "closer-to-ten",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.NS.closer-10"
+      ],
+      "skill_params": {
+        "M.K.NS.closer-10": {}
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/one-more-tap",
+      "family": "number-sense",
+      "generator": "one-step",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.NS.one-more"
+      ],
+      "skill_params": {
+        "M.K.NS.one-more": {
+          "kind": "more"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/one-more-type",
+      "family": "number-sense",
+      "generator": "one-step",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.NS.one-more"
+      ],
+      "skill_params": {
+        "M.K.NS.one-more": {
+          "kind": "more"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/one-less-tap",
+      "family": "number-sense",
+      "generator": "one-step",
+      "answer_type": "tap-choice",
+      "skills": [
+        "M.K.NS.one-less"
+      ],
+      "skill_params": {
+        "M.K.NS.one-less": {
+          "kind": "less"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    },
+    {
+      "template_id": "number-sense/one-less-type",
+      "family": "number-sense",
+      "generator": "one-step",
+      "answer_type": "number-pad",
+      "skills": [
+        "M.K.NS.one-less"
+      ],
+      "skill_params": {
+        "M.K.NS.one-less": {
+          "kind": "less"
+        }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "choices": 3
+        },
+        {
+          "tier": 2,
+          "choices": 3
+        }
+      ],
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-audio"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "use_tier": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.counting-far",
+  "title": "Counting to 100",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "Count by ones, count by tens, and start from a big number.",
+  "covers": [
+    "skill:M.K.CC.count-100-ones",
+    "skill:M.K.CC.count-100-tens",
+    "skill:M.K.CC.count-on-100"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "We can count a long way.",
+      "narration": {
+        "text": "We can count past twenty, all the way toward one hundred. We still say one more each time.",
+        "clip_id": "aud.concept.counting-far.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "\u2026 98, 99, 100",
+          "x": 50,
+          "y": 46,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "ones",
+      "duration_ms": 16000,
+      "caption": "After 29 comes 30.",
+      "narration": {
+        "text": "By ones, twenty-nine comes, then thirty. The tens place changes.",
+        "clip_id": "aud.concept.counting-far.ones"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "number-line",
+          "min": 25,
+          "max": 35,
+          "marker": 29
+        },
+        {
+          "at_ms": 8000,
+          "op": "number-line",
+          "min": 25,
+          "max": 35,
+          "marker": 30
+        }
+      ]
+    },
+    {
+      "id": "tens",
+      "duration_ms": 18000,
+      "caption": "10, 20, 30, 40.",
+      "narration": {
+        "text": "By tens we jump. Ten, twenty, thirty, forty. Each jump is ten more.",
+        "clip_id": "aud.concept.counting-far.tens"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "10",
+          "x": 18,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 2000,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "20",
+          "x": 38,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "c",
+          "kind": "text",
+          "text": "30",
+          "x": 58,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 6000,
+          "op": "show",
+          "id": "d",
+          "kind": "text",
+          "text": "40",
+          "x": 78,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "hundred",
+      "duration_ms": 18000,
+      "caption": "After 90 comes 100.",
+      "narration": {
+        "text": "Keep the tens going. Ninety, then one hundred. One hundred is ten tens.",
+        "clip_id": "aud.concept.counting-far.hundred"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "90",
+          "x": 35,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 5000,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "100",
+          "x": 65,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "on",
+      "duration_ms": 18000,
+      "caption": "Start at 40. Ten more is 50.",
+      "narration": {
+        "text": "We can start in the middle of the tens. Forty, then fifty.",
+        "clip_id": "aud.concept.counting-far.on"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "40",
+          "x": 35,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 6000,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "50",
+          "x": 65,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "What comes after 39?",
+      "narration": {
+        "text": "Your turn. What number comes after thirty-nine?",
+        "clip_id": "aud.concept.counting-far.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "number-line",
+          "min": 35,
+          "max": 45,
+          "marker": 39
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "What comes after 39?",
+        "numeric_answer": 40,
+        "max_digits": 2,
+        "praise": "Yes. After thirty-nine comes forty.",
+        "gently": "After thirty-nine comes forty."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Ten more than 60 is?",
+      "narration": {
+        "text": "Count by tens. What is ten more than sixty?",
+        "clip_id": "aud.concept.counting-far.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "60, ?",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "10 more than 60",
+        "numeric_answer": 70,
+        "max_digits": 2,
+        "praise": "Yes. Ten more than sixty is seventy.",
+        "gently": "Ten more than sixty is seventy."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Ones step. Tens jump.",
+      "narration": {
+        "text": "Ones go up by one. Tens go up by ten. You can count a long way.",
+        "clip_id": "aud.concept.counting-far.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "1 more, or 10 more",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "categories": [
+    {
+      "id": "animals",
+      "label": "Animals",
+      "emoji": "🐱"
+    },
+    {
+      "id": "foods",
+      "label": "Foods",
+      "emoji": "🍎"
+    },
+    {
+      "id": "toys",
+      "label": "Toys",
+      "emoji": "🪁"
+    }
+  ],
+  "items": [
+    {
+      "id": "cat",
+      "label": "cat",
+      "emoji": "🐱",
+      "category": "animals"
+    },
+    {
+      "id": "dog",
+      "label": "dog",
+      "emoji": "🐶",
+      "category": "animals"
+    },
+    {
+      "id": "bird",
+      "label": "bird",
+      "emoji": "🐦",
+      "category": "animals"
+    },
+    {
+      "id": "fish",
+      "label": "fish",
+      "emoji": "🐟",
+      "category": "animals"
+    },
+    {
+      "id": "apple",
+      "label": "apple",
+      "emoji": "🍎",
+      "category": "foods"
+    },
+    {
+      "id": "cookie",
+      "label": "cookie",
+      "emoji": "🍪",
+      "category": "foods"
+    },
+    {
+      "id": "banana",
+      "label": "banana",
+      "emoji": "🍌",
+      "category": "foods"
+    },
+    {
+      "id": "kite",
+      "label": "kite",
+      "emoji": "🪁",
+      "category": "toys"
+    },
+    {
+      "id": "ball",
+      "label": "ball",
+      "emoji": "⚽",
+      "category": "toys"
+    },
+    {
+      "id": "balloon",
+      "label": "balloon",
+      "emoji": "🎈",
+      "category": "toys"
+    }
+  ],
+  "opposites": [
+    {
+      "a": {
+        "id": "big",
+        "label": "big",
+        "emoji": "🐘"
+      },
+      "b": {
+        "id": "little",
+        "label": "little",
+        "emoji": "🐭"
+      }
+    },
+    {
+      "a": {
+        "id": "hot",
+        "label": "hot",
+        "emoji": "☀️"
+      },
+      "b": {
+        "id": "cold",
+        "label": "cold",
+        "emoji": "❄️"
+      }
+    },
+    {
+      "a": {
+        "id": "up",
+        "label": "up",
+        "emoji": "⬆️"
+      },
+      "b": {
+        "id": "down",
+        "label": "down",
+        "emoji": "⬇️"
+      }
+    },
+    {
+      "a": {
+        "id": "day",
+        "label": "day",
+        "emoji": "☀️"
+      },
+      "b": {
+        "id": "night",
+        "label": "night",
+        "emoji": "🌙"
+      }
+    },
+    {
+      "a": {
+        "id": "happy",
+        "label": "happy",
+        "emoji": "😊"
+      },
+      "b": {
+        "id": "sad",
+        "label": "sad",
+        "emoji": "😢"
+      }
+    }
+  ]
+}

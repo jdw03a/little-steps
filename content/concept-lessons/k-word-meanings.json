@@ -1,0 +1,271 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.word-meanings",
+  "title": "What words mean",
+  "grade": "K",
+  "subject": "Reading",
+  "summary": "Words can be opposites, name real things, or show how an action feels.",
+  "covers": [
+    "skill:R.K.L.multiple-meaning",
+    "skill:R.K.L.affix-clues",
+    "skill:R.K.L.sort-concepts",
+    "skill:R.K.L.opposites",
+    "skill:R.K.L.real-life-connections",
+    "skill:R.K.L.verb-shades",
+    "skill:R.K.L.use-new-words"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "A word means something we can use.",
+      "narration": {
+        "text": "Words name things and actions. We can sort them, find opposites, and use a new word.",
+        "clip_id": "aud.concept.word-meanings.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "hot  /  cold",
+          "x": 50,
+          "y": 48,
+          "scale": 1.3
+        }
+      ]
+    },
+    {
+      "id": "opposites",
+      "duration_ms": 16000,
+      "caption": "Hot and cold are opposites.",
+      "narration": {
+        "text": "Opposites are as different as they can be. Hot and cold. Up and down. Big and small.",
+        "clip_id": "aud.concept.word-meanings.opposites"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "pairs",
+          "left": [
+            "hot",
+            "up"
+          ],
+          "right": [
+            "cold",
+            "down"
+          ],
+          "links": 2
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "duration_ms": 18000,
+      "caption": "Apple is food. Shoe is not.",
+      "narration": {
+        "text": "We can sort words by meaning. An apple is food. A shoe is clothing, not food.",
+        "clip_id": "aud.concept.word-meanings.sort"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "sort",
+          "bins": [
+            "food",
+            "clothes"
+          ],
+          "item": "apple",
+          "bin": ""
+        },
+        {
+          "at_ms": 6000,
+          "op": "sort",
+          "bins": [
+            "food",
+            "clothes"
+          ],
+          "item": "apple",
+          "bin": "food"
+        }
+      ]
+    },
+    {
+      "id": "shades",
+      "duration_ms": 18000,
+      "caption": "Walk, jog, and sprint are not the same.",
+      "narration": {
+        "text": "Some action words are close. Walk is slow. Jog is faster. Sprint is very fast. The meaning changes a little.",
+        "clip_id": "aud.concept.word-meanings.shades"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "walk",
+          "x": 22,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 2000,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "jog",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "c",
+          "kind": "text",
+          "text": "sprint",
+          "x": 78,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "duration_ms": 18000,
+      "caption": "Unhappy means not happy.",
+      "narration": {
+        "text": "A word part can help. Un at the start can mean not. Unhappy means not happy.",
+        "clip_id": "aud.concept.word-meanings.parts"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "un",
+            "happy"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 7000,
+          "op": "tiles",
+          "letters": [
+            "unhappy"
+          ],
+          "joined": true
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Which is the opposite of up?",
+      "narration": {
+        "text": "Your turn. Which word is the opposite of up?",
+        "clip_id": "aud.concept.word-meanings.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "q",
+          "kind": "text",
+          "text": "up",
+          "x": 50,
+          "y": 42,
+          "scale": 1.6
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Opposite of up?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "down"
+          },
+          {
+            "id": "1",
+            "label": "high"
+          },
+          {
+            "id": "2",
+            "label": "sky"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. Down is the opposite of up.",
+        "gently": "Down is the opposite of up."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Where does apple belong?",
+      "narration": {
+        "text": "Does apple belong with food or with clothes?",
+        "clip_id": "aud.concept.word-meanings.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "sort",
+          "bins": [
+            "food",
+            "clothes"
+          ],
+          "item": "apple",
+          "bin": ""
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Apple belongs with\u2026",
+        "choices": [
+          {
+            "id": "0",
+            "label": "food"
+          },
+          {
+            "id": "1",
+            "label": "clothes"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. An apple is food.",
+        "gently": "An apple is food, not clothes."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Meaning helps us use the word.",
+      "narration": {
+        "text": "Ask what the word means. Find an opposite, or sort it with words like it.",
+        "clip_id": "aud.concept.word-meanings.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "What does it mean?",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

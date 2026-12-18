@@ -1,0 +1,375 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.how-many",
+  "title": "How many?",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "Touch each object once, see a small group, and know that zero means none.",
+  "covers": [
+    "skill:M.K.CC.one-to-one-5",
+    "skill:M.K.CC.subitize-5",
+    "skill:M.K.CC.how-many-10",
+    "skill:M.K.CC.how-many-20-line",
+    "skill:M.K.CC.count-out-10",
+    "skill:M.K.CC.count-out-20",
+    "skill:M.K.CC.arrangement-same",
+    "skill:M.K.CC.zero"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "How many means we count the group.",
+      "narration": {
+        "text": "How many means we find the number of things. We touch each thing one time.",
+        "clip_id": "aud.concept.how-many.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 30,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 50,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 70,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "id": "touch",
+      "duration_ms": 16000,
+      "caption": "One touch for each apple.",
+      "narration": {
+        "text": "One, two, three. I touched each apple once. There are three.",
+        "clip_id": "aud.concept.how-many.touch"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 30,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 50,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 70,
+          "y": 48
+        },
+        {
+          "at_ms": 3000,
+          "op": "highlight",
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "at_ms": 7000,
+          "op": "highlight",
+          "ids": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "at_ms": 11000,
+          "op": "highlight",
+          "ids": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glance",
+      "duration_ms": 18000,
+      "caption": "Four dots. I can see four.",
+      "narration": {
+        "text": "A small group can be seen at a glance. These four stars are four, without counting slowly.",
+        "clip_id": "aud.concept.how-many.glance"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\u2b50",
+          "x": 28,
+          "y": 48
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\u2b50",
+          "x": 42,
+          "y": 42
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\u2b50",
+          "x": 58,
+          "y": 42
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "d",
+          "kind": "emoji",
+          "emoji": "\u2b50",
+          "x": 72,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "id": "same",
+      "duration_ms": 18000,
+      "caption": "A line or a pile can be the same number.",
+      "narration": {
+        "text": "Three in a line and three in a pile are still three. Moving them does not change how many.",
+        "clip_id": "aud.concept.how-many.same"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 22,
+          "y": 40
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 36,
+          "y": 40
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 50,
+          "y": 40
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "d",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 68,
+          "y": 58
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "e",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 78,
+          "y": 46
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "f",
+          "kind": "emoji",
+          "emoji": "\ud83c\udf4e",
+          "x": 86,
+          "y": 62
+        }
+      ]
+    },
+    {
+      "id": "zero",
+      "duration_ms": 18000,
+      "caption": "Zero means none.",
+      "narration": {
+        "text": "If the plate is empty, the number is zero. Zero means none.",
+        "clip_id": "aud.concept.how-many.zero"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "p",
+          "kind": "shape",
+          "shape": "plate",
+          "x": 50,
+          "y": 55
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "z",
+          "kind": "text",
+          "text": "0",
+          "x": 50,
+          "y": 40,
+          "scale": 1.8
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "How many stars?",
+      "narration": {
+        "text": "Your turn. How many stars? Type the number.",
+        "clip_id": "aud.concept.how-many.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "emoji",
+          "emoji": "\u2b50",
+          "x": 30,
+          "y": 40
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "b",
+          "kind": "emoji",
+          "emoji": "\u2b50",
+          "x": 50,
+          "y": 40
+        },
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "c",
+          "kind": "emoji",
+          "emoji": "\u2b50",
+          "x": 70,
+          "y": 40
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "How many stars?",
+        "numeric_answer": 3,
+        "max_digits": 1,
+        "praise": "Yes. There are three stars.",
+        "gently": "There are three stars."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Which shows zero?",
+      "narration": {
+        "text": "Which picture is zero, none at all?",
+        "clip_id": "aud.concept.how-many.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "z",
+          "kind": "text",
+          "text": "0  or  2",
+          "x": 50,
+          "y": 46,
+          "scale": 1.2
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which means none?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "0"
+          },
+          {
+            "id": "1",
+            "label": "2"
+          },
+          {
+            "id": "2",
+            "label": "5"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. Zero means none.",
+        "gently": "Zero means none. The empty group is 0."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Touch once. Say how many.",
+      "narration": {
+        "text": "Touch each thing once, then say how many. Zero means there are none.",
+        "clip_id": "aud.concept.how-many.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "How many?",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

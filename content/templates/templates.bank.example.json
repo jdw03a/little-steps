@@ -1,0 +1,199 @@
+{
+  "_note": "Bank templates take their content from a bank file (word lists, stories) and a filter. Example templates only.",
+  "schema_version": 1,
+  "templates": [
+    {
+      "template_id": "R.K.RF3.minimal-pairs/which-word",
+      "family": "decoding",
+      "skills": [
+        "R.K.RF3.minimal-pairs"
+      ],
+      "kind": "bank",
+      "version": 1,
+      "source": {
+        "bank": "cvc-words",
+        "filter": {
+          "unlock_group_lte": "$child_group",
+          "has_art": true,
+          "min_pair_neighbors": 2
+        }
+      },
+      "prompt": {
+        "audio": [
+          "aud.phrase.tap_the_word",
+          "aud.word.{word}"
+        ]
+      },
+      "stimulus": {
+        "renderer": "word-cards",
+        "props": {
+          "cards": [
+            "$word",
+            "$neighbor1",
+            "$neighbor2"
+          ],
+          "shuffle": true
+        }
+      },
+      "answer": {
+        "type": "tap-choice",
+        "correct": "$word",
+        "choices": {
+          "kind": "word",
+          "distractors": {
+            "strategy": "minimal-pair-word",
+            "params": {
+              "bank": "cvc-words",
+              "max_unlock_group": "$child_group"
+            }
+          }
+        }
+      },
+      "hints": [
+        {
+          "level": 1,
+          "action": "sound-by-sound"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "also": [
+          "reduce-choices",
+          "reveal-picture-support"
+        ]
+      }
+    },
+    {
+      "template_id": "R.K.RF3.sight-set-1/find-the-word",
+      "family": "sight-words",
+      "skills": [
+        "R.K.RF3.sight-set-1"
+      ],
+      "kind": "bank",
+      "version": 1,
+      "source": {
+        "bank": "dolch-sight-words",
+        "filter": {
+          "set": 1,
+          "word_state": [
+            "new",
+            "learning",
+            "review"
+          ]
+        }
+      },
+      "prompt": {
+        "audio": [
+          "aud.phrase.find_the_word",
+          "aud.word.{word}"
+        ]
+      },
+      "stimulus": {
+        "renderer": "word-cards",
+        "props": {
+          "cards": [
+            "$word",
+            "$d1",
+            "$d2"
+          ]
+        }
+      },
+      "answer": {
+        "type": "tap-choice",
+        "correct": "$word",
+        "choices": {
+          "kind": "word",
+          "distractors": {
+            "strategy": "visually-similar-words",
+            "params": {
+              "max_edit_distance": 2,
+              "sets": [
+                1
+              ]
+            }
+          }
+        }
+      },
+      "hints": [
+        {
+          "level": 1,
+          "action": "reveal-picture-support"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "also": [
+          "reduce-choices"
+        ]
+      },
+      "future_answer": {
+        "type": "speech",
+        "target": "$word",
+        "audio_prompt": "aud.phrase.say_the_word"
+      }
+    },
+    {
+      "template_id": "R.K.RL.answer-details/who",
+      "family": "literature-comprehension",
+      "skills": [
+        "R.K.RL.answer-details",
+        "R.K.RL.identify-characters"
+      ],
+      "kind": "bank",
+      "version": 1,
+      "source": {
+        "bank": "stories",
+        "filter": {
+          "kind": "story",
+          "question_type": "who"
+        }
+      },
+      "prompt": {
+        "audio": [
+          "aud.story.{story_id}",
+          "aud.q.{story_id}.{question_id}"
+        ]
+      },
+      "stimulus": {
+        "renderer": "picture-choices",
+        "props": {
+          "choices": "$choice_art"
+        }
+      },
+      "answer": {
+        "type": "tap-choice",
+        "correct": "$answer_id",
+        "choices": {
+          "kind": "picture",
+          "distractors": {
+            "strategy": "plausible-other-picture",
+            "params": {
+              "source": "same-story-then-other-stories"
+            }
+          }
+        }
+      },
+      "hints": [
+        {
+          "level": 1,
+          "action": "replay-evidence-sentence"
+        },
+        {
+          "level": 2,
+          "action": "show-answer-with-audio"
+        }
+      ],
+      "step_back": {
+        "also": [
+          "reduce-choices"
+        ]
+      }
+    }
+  ]
+}

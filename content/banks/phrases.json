@@ -1,0 +1,87 @@
+{
+  "sentences": [
+    {
+      "text": "I see a cat.",
+      "emoji": "\ud83d\udc31",
+      "words": [
+        "I",
+        "see",
+        "a",
+        "cat"
+      ]
+    },
+    {
+      "text": "The dog can run.",
+      "emoji": "\ud83d\udc36",
+      "words": [
+        "The",
+        "dog",
+        "can",
+        "run"
+      ]
+    },
+    {
+      "text": "A pig is in the sun.",
+      "emoji": "\ud83d\udc37",
+      "words": [
+        "A",
+        "pig",
+        "is",
+        "in",
+        "the",
+        "sun"
+      ]
+    },
+    {
+      "text": "I have a red hat.",
+      "emoji": "\ud83c\udfa9",
+      "words": [
+        "I",
+        "have",
+        "a",
+        "red",
+        "hat"
+      ]
+    },
+    {
+      "text": "The bug is big.",
+      "emoji": "\ud83d\udc1b",
+      "words": [
+        "The",
+        "bug",
+        "is",
+        "big"
+      ]
+    },
+    {
+      "text": "Sam has a kite.",
+      "emoji": "\ud83e\ude81",
+      "words": [
+        "Sam",
+        "has",
+        "a",
+        "kite"
+      ]
+    },
+    {
+      "text": "The fish can swim.",
+      "emoji": "\ud83d\udc1f",
+      "words": [
+        "The",
+        "fish",
+        "can",
+        "swim"
+      ]
+    },
+    {
+      "text": "I like the cookie.",
+      "emoji": "\ud83c\udf6a",
+      "words": [
+        "I",
+        "like",
+        "the",
+        "cookie"
+      ]
+    }
+  ]
+}

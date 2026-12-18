@@ -1,0 +1,37 @@
+{
+  "_note": "Quest layer. Learning rules stay in mastery-rules.json. This file is names, pictures, and story lines.",
+  "realms": [
+    { "subject": "Math", "name": "Number Wilds", "blurb": "Numbers roam the wilds." },
+    { "subject": "Reading", "name": "Story Woods", "blurb": "Words hide in the woods." },
+    { "subject": "Logic", "name": "Puzzle Peaks", "blurb": "Puzzles guard the peaks." }
+  ],
+  "monsterNames": {
+    "Math": ["Countling", "Addox", "Tenmite", "Shapekin", "Measurel"],
+    "Reading": ["Rhymebat", "Letterling", "Wordwisp", "Storyshade", "Sightowl"],
+    "Logic": ["Patternimp", "Oddling", "Gridgoblin", "Arrowmite", "Sortsprite"]
+  },
+  "monsterEmoji": {
+    "Math": ["🐙", "🦀", "🦎", "👾"],
+    "Reading": ["🦇", "🦉", "🕷️", "🐛"],
+    "Logic": ["👻", "🐺", "🐲", "🦊"]
+  },
+  "bossEmoji": { "Math": "🐉", "Reading": "🦈", "Logic": "🦁" },
+  "gearPieces": ["Shield", "Sword", "Helm", "Cloak", "Boots", "Amulet"],
+  "heroEmoji": "🧒",
+  "optional": [
+    { "id": "pet-fox", "name": "Fox pet", "kind": "pet", "cost": 80, "emoji": "🦊" },
+    { "id": "helm-gold", "name": "Gold helm", "kind": "helmet", "cost": 60, "emoji": "👑" },
+    { "id": "cloak-star", "name": "Star cloak", "kind": "cloak", "cost": 70, "emoji": "🧣" },
+    { "id": "sword-plus", "name": "Plus sword", "kind": "weapon", "cost": 90, "emoji": "⚔️" }
+  ],
+  "lines": {
+    "opening": "Our hero sets out on his epic journey to find fortune and glory.",
+    "battle": "A monster blocks the path. Answer to strike!",
+    "riddle": "Answer my riddle!",
+    "victory": "The monster falls and drops gold!",
+    "defeat": "The hero is knocked down, then stands back up.",
+    "shop": "Which armor or weapon should our hero wear next?",
+    "boss": "The unit boss is waiting. Put on every piece of gear first.",
+    "retry": "The boss knocked you back. Pay gold to try again now, or rest until tomorrow."
+  }
+}

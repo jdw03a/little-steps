@@ -1,0 +1,234 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.info-books",
+  "title": "Books that teach",
+  "grade": "K",
+  "subject": "Reading",
+  "summary": "An information book teaches facts about a topic. Pictures and words work together.",
+  "covers": [
+    "skill:R.K.RI.answer-details-info",
+    "skill:R.K.RI.read-along-info",
+    "skill:R.K.RI.author-illustrator-info",
+    "skill:R.K.RI.main-topic",
+    "skill:R.K.RI.connect-ideas",
+    "skill:R.K.RI.unknown-words-info",
+    "skill:R.K.RI.picture-text-info",
+    "skill:R.K.RI.retell-details-info",
+    "skill:R.K.RI.compare-two-texts",
+    "skill:R.K.RI.author-reasons"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "Some books teach real facts.",
+      "narration": {
+        "text": "Some books are not stories. They teach facts about a topic, like dogs or rain.",
+        "clip_id": "aud.concept.info-books.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "Dogs",
+          "lines": [
+            "A dog can run."
+          ],
+          "shown": 1
+        }
+      ]
+    },
+    {
+      "id": "topic",
+      "duration_ms": 16000,
+      "caption": "This book is about dogs.",
+      "narration": {
+        "text": "The main topic is the big idea. This book is about dogs. Running is one detail.",
+        "clip_id": "aud.concept.info-books.topic"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "Dogs",
+          "lines": [
+            "A dog can run.",
+            "A dog has fur."
+          ],
+          "shown": 2
+        }
+      ]
+    },
+    {
+      "id": "picture",
+      "duration_ms": 18000,
+      "caption": "The picture shows the fact.",
+      "narration": {
+        "text": "If the words say a dog has fur, the picture can show the fur. Words and pictures teach together.",
+        "clip_id": "aud.concept.info-books.picture"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "Dogs",
+          "lines": [
+            "A dog has fur."
+          ],
+          "shown": 1
+        }
+      ]
+    },
+    {
+      "id": "reason",
+      "duration_ms": 18000,
+      "caption": "The author gives a reason.",
+      "narration": {
+        "text": "An author can say why. A dog can run because it has strong legs. That is a reason.",
+        "clip_id": "aud.concept.info-books.reason"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "Dogs",
+          "lines": [
+            "A dog can run because it has strong legs."
+          ],
+          "shown": 1
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "duration_ms": 18000,
+      "caption": "Two books can share a topic.",
+      "narration": {
+        "text": "Two books can both be about dogs and still tell different facts. We can compare them.",
+        "clip_id": "aud.concept.info-books.two"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "Two books",
+          "lines": [
+            "Book 1: dogs run.",
+            "Book 2: dogs swim."
+          ],
+          "shown": 2
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "What is the topic?",
+      "narration": {
+        "text": "Your turn. The page says a dog can run, and a dog has fur. What is the topic?",
+        "clip_id": "aud.concept.info-books.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "book",
+          "title": "Dogs",
+          "lines": [
+            "A dog can run."
+          ],
+          "shown": 1
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "What is the book about?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "dogs"
+          },
+          {
+            "id": "1",
+            "label": "cars"
+          },
+          {
+            "id": "2",
+            "label": "the moon"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. The topic is dogs.",
+        "gently": "The topic is dogs. Running is a detail."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Which sentence is a fact?",
+      "narration": {
+        "text": "Which sentence teaches a fact about dogs?",
+        "clip_id": "aud.concept.info-books.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "q",
+          "kind": "text",
+          "text": "Pick a fact",
+          "x": 50,
+          "y": 40,
+          "scale": 1.2
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which is a fact from the book?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "A dog has fur."
+          },
+          {
+            "id": "1",
+            "label": "The dog wore a hat and flew."
+          },
+          {
+            "id": "2",
+            "label": "Once there was a magic dog."
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. A dog has fur is a fact.",
+        "gently": "A dog has fur is a fact. The magic dog is a story."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Topic, then details.",
+      "narration": {
+        "text": "Name the topic. Then tell one detail the book taught you.",
+        "clip_id": "aud.concept.info-books.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Topic, then a fact",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

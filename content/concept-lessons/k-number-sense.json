@@ -1,0 +1,213 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.number-sense",
+  "title": "Quick looks and number bonds",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "See a group for a moment, find a missing part, and know doubles.",
+  "covers": [
+    "skill:M.K.NS.bonds-10",
+    "skill:M.K.NS.bonds-5",
+    "skill:M.K.NS.closer-10",
+    "skill:M.K.NS.doubles",
+    "skill:M.K.NS.flash-10",
+    "skill:M.K.NS.flash-5",
+    "skill:M.K.NS.one-less",
+    "skill:M.K.NS.one-more"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "Let's learn about quick looks and number bonds.",
+      "narration": {
+        "text": "Today we learn quick looks and number bonds. Watch, then try.",
+        "clip_id": "aud.concept.number-sense.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Quick looks",
+          "x": 50,
+          "y": 46,
+          "scale": 1.1
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "duration_ms": 16000,
+      "caption": "Look, then say how many.",
+      "narration": {
+        "text": "Look at the dots. Say how many you see.",
+        "clip_id": "aud.concept.number-sense.look"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "ten-frame",
+          "filled": 4
+        }
+      ]
+    },
+    {
+      "id": "ex1",
+      "duration_ms": 18000,
+      "caption": "Four, without counting one by one.",
+      "narration": {
+        "text": "Four dots. You can see four without counting one by one.",
+        "clip_id": "aud.concept.number-sense.ex1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "ten-frame",
+          "filled": 4
+        }
+      ]
+    },
+    {
+      "id": "ex2",
+      "duration_ms": 18000,
+      "caption": "A double.",
+      "narration": {
+        "text": "Two and two more makes four. That is a double.",
+        "clip_id": "aud.concept.number-sense.ex2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "equation",
+          "parts": [
+            "2",
+            "+",
+            "2",
+            "=",
+            "4"
+          ],
+          "shown": 5
+        }
+      ]
+    },
+    {
+      "id": "ex3",
+      "duration_ms": 18000,
+      "caption": "Closer to ten.",
+      "narration": {
+        "text": "Seven is closer to ten than two is.",
+        "clip_id": "aud.concept.number-sense.ex3"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "compare",
+          "left": [
+            "7"
+          ],
+          "right": [
+            "2"
+          ],
+          "mark": "left"
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Your turn.",
+      "narration": {
+        "text": "Four and what makes five?",
+        "clip_id": "aud.concept.number-sense.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "equation",
+          "parts": [
+            "4",
+            "+",
+            "?",
+            "=",
+            "5"
+          ],
+          "shown": 4
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "4 and what makes 5?",
+        "choices": [
+          {
+            "id": "one",
+            "label": "1"
+          },
+          {
+            "id": "two",
+            "label": "2"
+          }
+        ],
+        "correct_ids": [
+          "one"
+        ],
+        "praise": "Yes. Four and one make five.",
+        "gently": "Four and one more make five."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "One more try.",
+      "narration": {
+        "text": "What is double two?",
+        "clip_id": "aud.concept.number-sense.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "equation",
+          "parts": [
+            "2",
+            "+",
+            "2",
+            "=",
+            "?"
+          ],
+          "shown": 4
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "2 + 2 = ?",
+        "numeric_answer": 4,
+        "max_digits": 1,
+        "praise": "Yes. Two plus two is four.",
+        "gently": "Two plus two is four."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "You can use this in the games.",
+      "narration": {
+        "text": "You looked, you found a missing part, and you tried. Wonderful.",
+        "clip_id": "aud.concept.number-sense.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "s",
+          "kind": "emoji",
+          "emoji": "\u2b50",
+          "x": 50,
+          "y": 46
+        }
+      ]
+    }
+  ]
+}

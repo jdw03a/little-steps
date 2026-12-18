@@ -1,0 +1,628 @@
+{
+  "passages": [
+    {
+      "id": "poem-rain",
+      "title": "Rain",
+      "emoji": "🌧️",
+      "sentences": [
+        "Pitter patter, rain.",
+        "Drops on the window pane.",
+        "Tap, tap, tap."
+      ],
+      "questions": [
+        {
+          "skills": [
+            "R.K.RL.text-types"
+          ],
+          "prompt": "Is this a story or a poem?",
+          "evidence": "Pitter patter, rain.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "poem",
+              "label": "A poem",
+              "emoji": "🌧️"
+            },
+            {
+              "id": "story",
+              "label": "A story book",
+              "emoji": "📖"
+            }
+          ],
+          "answer": "poem"
+        }
+      ]
+    },
+    {
+      "id": "title-mia",
+      "title": "Mia's Red Kite",
+      "emoji": "🪁",
+      "sentences": [
+        "The title page says: words by Ana, pictures by Leo.",
+        "Mia has a red kite."
+      ],
+      "questions": [
+        {
+          "skills": [
+            "R.K.RL.author-illustrator-story",
+            "R.K.RI.author-illustrator-info"
+          ],
+          "prompt": "Who wrote the words?",
+          "evidence": "The title page says: words by Ana, pictures by Leo.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "ana",
+              "label": "Ana, the author",
+              "emoji": "✏️"
+            },
+            {
+              "id": "leo",
+              "label": "Leo, the artist",
+              "emoji": "👧"
+            }
+          ],
+          "answer": "ana"
+        }
+      ]
+    },
+    {
+      "id": "read-along-lit",
+      "title": "The Big Hat",
+      "emoji": "🎩",
+      "sentences": [
+        "Sam has a big hat.",
+        "The hat is red.",
+        "A cat sits on the hat."
+      ],
+      "questions": [
+        {
+          "skills": [
+            "R.K.RL.read-along-lit"
+          ],
+          "prompt": "What did you hear about the hat?",
+          "evidence": "The hat is red.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "red",
+              "label": "It is red",
+              "emoji": "🎩"
+            },
+            {
+              "id": "blue",
+              "label": "It is blue",
+              "emoji": "🐟"
+            },
+            {
+              "id": "fish",
+              "label": "It is a fish",
+              "emoji": "🐟"
+            }
+          ],
+          "answer": "red"
+        },
+        {
+          "skills": [
+            "R.K.RL.illustrations-story"
+          ],
+          "prompt": "Which picture matches the story?",
+          "evidence": "A cat sits on the hat.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "cat",
+              "label": "A cat on a hat",
+              "emoji": "🐱"
+            },
+            {
+              "id": "bee",
+              "label": "A bee on a flower",
+              "emoji": "🐝"
+            }
+          ],
+          "answer": "cat"
+        },
+        {
+          "skills": [
+            "R.K.RL.compare-characters"
+          ],
+          "prompt": "Sam is kind. Mia is kind. What is the same?",
+          "evidence": "Sam is kind. Mia is kind.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "kind",
+              "label": "They are both kind",
+              "emoji": "😊"
+            },
+            {
+              "id": "hats",
+              "label": "They both wear hats",
+              "emoji": "🎩"
+            },
+            {
+              "id": "birds",
+              "label": "They are both birds",
+              "emoji": "🐦"
+            }
+          ],
+          "answer": "kind"
+        }
+      ]
+    },
+    {
+      "id": "info-bees-extra",
+      "title": "Honey Bees",
+      "emoji": "🐝",
+      "sentences": [
+        "Honey bees are insects.",
+        "A bee has six legs.",
+        "Bees make honey.",
+        "Bees live in a hive."
+      ],
+      "questions": [
+        {
+          "skills": [
+            "R.K.RI.read-along-info"
+          ],
+          "prompt": "What do bees make?",
+          "evidence": "Bees make honey.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "honey",
+              "label": "Honey",
+              "emoji": "🍯"
+            },
+            {
+              "id": "hats",
+              "label": "Hats",
+              "emoji": "🎩"
+            }
+          ],
+          "answer": "honey"
+        },
+        {
+          "skills": [
+            "R.K.RI.connect-ideas"
+          ],
+          "prompt": "Bees live in a hive. A hive is their home. Which picture shows a home?",
+          "evidence": "Bees live in a hive.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "hive",
+              "label": "A home",
+              "emoji": "🏠"
+            },
+            {
+              "id": "kite",
+              "label": "A kite",
+              "emoji": "🪁"
+            }
+          ],
+          "answer": "hive"
+        },
+        {
+          "skills": [
+            "R.K.RI.unknown-words-info"
+          ],
+          "prompt": "Which picture shows a hive?",
+          "evidence": "Bees live in a hive.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "hive",
+              "label": "A hive",
+              "emoji": "🏠"
+            },
+            {
+              "id": "hat",
+              "label": "A hat",
+              "emoji": "🎩"
+            },
+            {
+              "id": "fish",
+              "label": "A fish",
+              "emoji": "🐟"
+            }
+          ],
+          "answer": "hive"
+        },
+        {
+          "skills": [
+            "R.K.RI.picture-text-info"
+          ],
+          "prompt": "The book says bees have six legs. Which picture matches?",
+          "evidence": "A bee has six legs.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "bee",
+              "label": "A bee",
+              "emoji": "🐝"
+            },
+            {
+              "id": "fish",
+              "label": "A fish",
+              "emoji": "🐟"
+            }
+          ],
+          "answer": "bee"
+        },
+        {
+          "skills": [
+            "R.K.RI.compare-two-texts"
+          ],
+          "prompt": "One book is about bees. One book is about fish. What is different?",
+          "evidence": "One book is about bees. One book is about fish.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "topic",
+              "label": "They are about different animals",
+              "emoji": "🐝"
+            },
+            {
+              "id": "same",
+              "label": "They are the same book",
+              "emoji": "📖"
+            }
+          ],
+          "answer": "topic"
+        },
+        {
+          "skills": [
+            "R.K.RI.author-reasons"
+          ],
+          "prompt": "The author says bees are insects because they have six legs. Why does the author say that?",
+          "evidence": "A bee has six legs.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "legs",
+              "label": "Because bees have six legs",
+              "emoji": "🐝"
+            },
+            {
+              "id": "honey",
+              "label": "Because honey is sweet",
+              "emoji": "🍯"
+            }
+          ],
+          "answer": "legs"
+        }
+      ]
+    },
+    {
+      "id": "reread",
+      "title": "On the Hill",
+      "emoji": "⛰️",
+      "sentences": [
+        "Mia runs up the hill.",
+        "The kite flies up.",
+        "Mia laughs."
+      ],
+      "questions": [
+        {
+          "skills": [
+            "R.K.RF4.reread-and-answer",
+            "R.K.RL.answer-details"
+          ],
+          "prompt": "What happened on the hill?",
+          "evidence": "The kite flies up.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "kite",
+              "label": "The kite flies up",
+              "emoji": "🪁"
+            },
+            {
+              "id": "bed",
+              "label": "Mia goes to bed",
+              "emoji": "🛏️"
+            }
+          ],
+          "answer": "kite"
+        }
+      ]
+    },
+    {
+      "id": "kite-story",
+      "title": "Mia's Red Kite",
+      "emoji": "🪁",
+      "sentences": [
+        "Mia has a red kite.",
+        "She runs up the hill.",
+        "The wind blows. The kite flies up!",
+        "A bird sits on the kite.",
+        "Mia laughs."
+      ],
+      "questions": [
+        {
+          "skills": [
+            "R.K.RL.identify-characters",
+            "R.K.RL.answer-details"
+          ],
+          "prompt": "Who has the kite?",
+          "evidence": "Mia has a red kite.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "mia",
+              "label": "Mia",
+              "emoji": "👧"
+            },
+            {
+              "id": "bird",
+              "label": "the bird",
+              "emoji": "🐦"
+            }
+          ],
+          "answer": "mia"
+        },
+        {
+          "skills": [
+            "R.K.RL.identify-setting"
+          ],
+          "prompt": "Where does Mia run?",
+          "evidence": "She runs up the hill.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "hill",
+              "label": "up the hill",
+              "emoji": "⛰️"
+            },
+            {
+              "id": "bed",
+              "label": "to bed",
+              "emoji": "🛏️"
+            }
+          ],
+          "answer": "hill"
+        },
+        {
+          "skills": [
+            "R.K.RL.unknown-words-story"
+          ],
+          "prompt": "Which picture shows a hill?",
+          "evidence": "She runs up the hill.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "hill",
+              "label": "a hill",
+              "emoji": "⛰️"
+            },
+            {
+              "id": "hat",
+              "label": "a hat",
+              "emoji": "🎩"
+            }
+          ],
+          "answer": "hill"
+        },
+        {
+          "skills": [
+            "R.K.RL.retell-familiar",
+            "R.K.RL.identify-events"
+          ],
+          "prompt": "What happened first?",
+          "evidence": "She runs up the hill.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "run",
+              "label": "Mia runs up the hill",
+              "emoji": "🏃"
+            },
+            {
+              "id": "bird",
+              "label": "A bird sits on the kite",
+              "emoji": "🐦"
+            },
+            {
+              "id": "fly",
+              "label": "The kite flies up",
+              "emoji": "🪁"
+            }
+          ],
+          "answer": "run"
+        }
+      ]
+    },
+    {
+      "id": "bees-core",
+      "title": "Honey Bees",
+      "emoji": "🐝",
+      "sentences": [
+        "Honey bees are insects.",
+        "A bee has six legs.",
+        "Bees make honey.",
+        "Bees live in a hive."
+      ],
+      "questions": [
+        {
+          "skills": [
+            "R.K.RI.main-topic"
+          ],
+          "prompt": "What is this book about?",
+          "evidence": "Honey bees are insects.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "bees",
+              "label": "honey bees",
+              "emoji": "🐝"
+            },
+            {
+              "id": "fish",
+              "label": "fish",
+              "emoji": "🐟"
+            },
+            {
+              "id": "kites",
+              "label": "kites",
+              "emoji": "🪁"
+            }
+          ],
+          "answer": "bees"
+        },
+        {
+          "skills": [
+            "R.K.RI.answer-details-info",
+            "R.K.RI.retell-details-info"
+          ],
+          "prompt": "How many legs does a bee have?",
+          "evidence": "A bee has six legs.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "six",
+              "label": "six",
+              "emoji": "🐝"
+            },
+            {
+              "id": "two",
+              "label": "two",
+              "emoji": "🦆"
+            },
+            {
+              "id": "ten",
+              "label": "ten",
+              "emoji": "⭐"
+            }
+          ],
+          "answer": "six"
+        }
+      ]
+    },
+    {
+      "id": "vocab",
+      "title": "Word play",
+      "emoji": "📖",
+      "sentences": [
+        "The bat flew at night.",
+        "Mia can run fast.",
+        "The cats nap.",
+        "Sam is unhappy.",
+        "Walk is slow. Run is fast."
+      ],
+      "questions": [
+        {
+          "skills": [
+            "R.K.L.multiple-meaning"
+          ],
+          "prompt": "The bat flew at night. Which bat is it?",
+          "evidence": "The bat flew at night.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "animal",
+              "label": "A flying animal",
+              "emoji": "🦇"
+            },
+            {
+              "id": "stick",
+              "label": "A bat for a ball game",
+              "emoji": "🏏"
+            }
+          ],
+          "answer": "animal"
+        },
+        {
+          "skills": [
+            "R.K.L.affix-clues"
+          ],
+          "prompt": "Which picture shows more than one cat?",
+          "evidence": "The cats nap.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "cats",
+              "label": "cats",
+              "emoji": "🐱"
+            },
+            {
+              "id": "cat",
+              "label": "one cat",
+              "emoji": "🐈"
+            }
+          ],
+          "answer": "cats"
+        },
+        {
+          "skills": [
+            "R.K.L.real-life-connections"
+          ],
+          "prompt": "Which of these belongs in a kitchen?",
+          "evidence": "Which of these belongs in a kitchen?",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "cookie",
+              "label": "A cookie",
+              "emoji": "🍪"
+            },
+            {
+              "id": "kite",
+              "label": "A kite",
+              "emoji": "🪁"
+            },
+            {
+              "id": "bed",
+              "label": "A bed",
+              "emoji": "🛏️"
+            }
+          ],
+          "answer": "cookie"
+        },
+        {
+          "skills": [
+            "R.K.L.verb-shades"
+          ],
+          "prompt": "Which one is faster?",
+          "evidence": "Walk is slow. Run is fast.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "run",
+              "label": "Run",
+              "emoji": "🏃"
+            },
+            {
+              "id": "walk",
+              "label": "Walk",
+              "emoji": "🚶"
+            }
+          ],
+          "answer": "run"
+        },
+        {
+          "skills": [
+            "R.K.L.use-new-words"
+          ],
+          "prompt": "Which sentence uses the word hill?",
+          "evidence": "Mia runs up the hill.",
+          "answer_type": "tap-choice",
+          "choices": [
+            {
+              "id": "hill",
+              "label": "Mia runs up the hill.",
+              "emoji": "⛰️"
+            },
+            {
+              "id": "hat",
+              "label": "Sam has a hat.",
+              "emoji": "🎩"
+            }
+          ],
+          "answer": "hill"
+        }
+      ]
+    }
+  ]
+}

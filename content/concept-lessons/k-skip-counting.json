@@ -1,0 +1,119 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.skip-counting",
+  "title": "Skip counting",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "Jump by twos to 20 and by fives to 100.",
+  "covers": [
+    "skill:M.K.CC.skip-2",
+    "skill:M.K.CC.skip-5"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "We can jump over numbers.",
+      "narration": {
+        "text": "Counting by ones touches every number. We can also jump. Each jump skips some numbers.",
+        "clip_id": "aud.concept.skip-counting.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Jump!",
+          "x": 50,
+          "y": 46,
+          "scale": 1.3
+        }
+      ]
+    },
+    {
+      "id": "twos",
+      "duration_ms": 18000,
+      "caption": "2, 4, 6, 8, 10.",
+      "narration": {
+        "text": "By twos we say two, four, six, eight, ten. Then we keep going up to twenty.",
+        "clip_id": "aud.concept.skip-counting.twos"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "show", "id": "a", "kind": "text", "text": "2", "x": 16, "y": 48, "scale": 1.2 },
+        { "at_ms": 2500, "op": "show", "id": "b", "kind": "text", "text": "4", "x": 32, "y": 48, "scale": 1.2 },
+        { "at_ms": 5000, "op": "show", "id": "c", "kind": "text", "text": "6", "x": 48, "y": 48, "scale": 1.2 },
+        { "at_ms": 7500, "op": "show", "id": "d", "kind": "text", "text": "8", "x": 64, "y": 48, "scale": 1.2 },
+        { "at_ms": 10000, "op": "show", "id": "e", "kind": "text", "text": "10", "x": 80, "y": 48, "scale": 1.2 }
+      ]
+    },
+    {
+      "id": "fives",
+      "duration_ms": 18000,
+      "caption": "5, 10, 15, 20.",
+      "narration": {
+        "text": "By fives we say five, ten, fifteen, twenty. The jumps are bigger. We can go all the way to one hundred.",
+        "clip_id": "aud.concept.skip-counting.fives"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "number-line", "min": 0, "max": 25, "marker": 5 },
+        { "at_ms": 5000, "op": "number-line", "min": 0, "max": 25, "marker": 10 },
+        { "at_ms": 10000, "op": "number-line", "min": 0, "max": 25, "marker": 20 }
+      ]
+    },
+    {
+      "id": "turn-twos",
+      "duration_ms": 16000,
+      "caption": "What comes after 8 when we count by twos?",
+      "narration": {
+        "text": "Your turn. Count by twos. What number comes after eight?",
+        "clip_id": "aud.concept.skip-counting.turn-twos"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "show", "id": "q", "kind": "text", "text": "2, 4, 6, 8, ?", "x": 50, "y": 48, "scale": 1.2 }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "After 8, counting by twos",
+        "numeric_answer": 10,
+        "max_digits": 2,
+        "praise": "Yes. After eight comes ten.",
+        "gently": "After eight, the next jump of two lands on ten."
+      }
+    },
+    {
+      "id": "turn-fives",
+      "duration_ms": 16000,
+      "caption": "What comes after 15 when we count by fives?",
+      "narration": {
+        "text": "Count by fives. What number comes after fifteen?",
+        "clip_id": "aud.concept.skip-counting.turn-fives"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "show", "id": "q", "kind": "text", "text": "5, 10, 15, ?", "x": 50, "y": 48, "scale": 1.2 }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "After 15, counting by fives",
+        "numeric_answer": 20,
+        "max_digits": 2,
+        "praise": "Yes. After fifteen comes twenty.",
+        "gently": "After fifteen, the next jump of five lands on twenty."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Twos to 20. Fives to 100.",
+      "narration": {
+        "text": "Twos jump a little. Fives jump more. Both are still counting, just with bigger steps.",
+        "clip_id": "aud.concept.skip-counting.wrap"
+      },
+      "actions": [
+        { "at_ms": 0, "op": "show", "id": "t", "kind": "text", "text": "2s to 20    5s to 100", "x": 50, "y": 48, "scale": 1.1 }
+      ]
+    }
+  ]
+}

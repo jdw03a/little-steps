@@ -1,0 +1,755 @@
+{
+  "_note": "Dolch pre-primer (40) and primer (52) lists, copied from sightwords.com (read 2026-12-07), which labels them Pre-K and Kindergarten. The Dolch list is a long-used teaching list, not a Common Core list. The split into 3 sets and batches of 8 is a design choice and can be reordered as data. \"of\" and \"does\", named as examples in RF.K.3c, are on Dolch first and second grade lists, so they are not in this bank.",
+  "source": {
+    "name": "sightwords.com Dolch Sight Words List",
+    "url": "https://sightwords.com/sight-words/dolch/"
+  },
+  "sets": {
+    "1": "all 40 pre-primer words",
+    "2": "first 26 primer words in list order",
+    "3": "last 26 primer words"
+  },
+  "word_mastery_rule_design": {
+    "per_word_correct": 3,
+    "across_days": 2,
+    "note": "A set skill is mastered when the mastery rule is met AND every word in the set has met its word rule."
+  },
+  "words": [
+    {
+      "word": "a",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 1,
+      "audio": "aud.word.a",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "and",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 1,
+      "audio": "aud.word.and",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "away",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 1,
+      "audio": "aud.word.away",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "big",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 1,
+      "audio": "aud.word.big",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "blue",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 1,
+      "audio": "aud.word.blue",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "can",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 1,
+      "audio": "aud.word.can",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "come",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 1,
+      "audio": "aud.word.come",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "down",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 1,
+      "audio": "aud.word.down",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "find",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 2,
+      "audio": "aud.word.find",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "for",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 2,
+      "audio": "aud.word.for",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "funny",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 2,
+      "audio": "aud.word.funny",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "go",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 2,
+      "audio": "aud.word.go",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "help",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 2,
+      "audio": "aud.word.help",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "here",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 2,
+      "audio": "aud.word.here",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "I",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 2,
+      "audio": "aud.word.i",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "in",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 2,
+      "audio": "aud.word.in",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "is",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 3,
+      "audio": "aud.word.is",
+      "common_in_standard_examples": true
+    },
+    {
+      "word": "it",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 3,
+      "audio": "aud.word.it",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "jump",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 3,
+      "audio": "aud.word.jump",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "little",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 3,
+      "audio": "aud.word.little",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "look",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 3,
+      "audio": "aud.word.look",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "make",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 3,
+      "audio": "aud.word.make",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "me",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 3,
+      "audio": "aud.word.me",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "my",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 3,
+      "audio": "aud.word.my",
+      "common_in_standard_examples": true
+    },
+    {
+      "word": "not",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 4,
+      "audio": "aud.word.not",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "one",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 4,
+      "audio": "aud.word.one",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "play",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 4,
+      "audio": "aud.word.play",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "red",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 4,
+      "audio": "aud.word.red",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "run",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 4,
+      "audio": "aud.word.run",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "said",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 4,
+      "audio": "aud.word.said",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "see",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 4,
+      "audio": "aud.word.see",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "the",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 4,
+      "audio": "aud.word.the",
+      "common_in_standard_examples": true
+    },
+    {
+      "word": "three",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 5,
+      "audio": "aud.word.three",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "to",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 5,
+      "audio": "aud.word.to",
+      "common_in_standard_examples": true
+    },
+    {
+      "word": "two",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 5,
+      "audio": "aud.word.two",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "up",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 5,
+      "audio": "aud.word.up",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "we",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 5,
+      "audio": "aud.word.we",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "where",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 5,
+      "audio": "aud.word.where",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "yellow",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 5,
+      "audio": "aud.word.yellow",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "you",
+      "dolch_list": "pre-primer",
+      "set": 1,
+      "batch": 5,
+      "audio": "aud.word.you",
+      "common_in_standard_examples": true
+    },
+    {
+      "word": "all",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 1,
+      "audio": "aud.word.all",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "am",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 1,
+      "audio": "aud.word.am",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "are",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 1,
+      "audio": "aud.word.are",
+      "common_in_standard_examples": true
+    },
+    {
+      "word": "at",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 1,
+      "audio": "aud.word.at",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "ate",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 1,
+      "audio": "aud.word.ate",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "be",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 1,
+      "audio": "aud.word.be",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "black",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 1,
+      "audio": "aud.word.black",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "brown",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 1,
+      "audio": "aud.word.brown",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "but",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 2,
+      "audio": "aud.word.but",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "came",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 2,
+      "audio": "aud.word.came",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "did",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 2,
+      "audio": "aud.word.did",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "do",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 2,
+      "audio": "aud.word.do",
+      "common_in_standard_examples": true
+    },
+    {
+      "word": "eat",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 2,
+      "audio": "aud.word.eat",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "four",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 2,
+      "audio": "aud.word.four",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "get",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 2,
+      "audio": "aud.word.get",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "good",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 2,
+      "audio": "aud.word.good",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "have",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 3,
+      "audio": "aud.word.have",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "he",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 3,
+      "audio": "aud.word.he",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "into",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 3,
+      "audio": "aud.word.into",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "like",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 3,
+      "audio": "aud.word.like",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "must",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 3,
+      "audio": "aud.word.must",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "new",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 3,
+      "audio": "aud.word.new",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "no",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 3,
+      "audio": "aud.word.no",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "now",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 3,
+      "audio": "aud.word.now",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "on",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 4,
+      "audio": "aud.word.on",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "our",
+      "dolch_list": "primer",
+      "set": 2,
+      "batch": 4,
+      "audio": "aud.word.our",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "out",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 1,
+      "audio": "aud.word.out",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "please",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 1,
+      "audio": "aud.word.please",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "pretty",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 1,
+      "audio": "aud.word.pretty",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "ran",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 1,
+      "audio": "aud.word.ran",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "ride",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 1,
+      "audio": "aud.word.ride",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "saw",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 1,
+      "audio": "aud.word.saw",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "say",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 1,
+      "audio": "aud.word.say",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "she",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 1,
+      "audio": "aud.word.she",
+      "common_in_standard_examples": true
+    },
+    {
+      "word": "so",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 2,
+      "audio": "aud.word.so",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "soon",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 2,
+      "audio": "aud.word.soon",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "that",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 2,
+      "audio": "aud.word.that",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "there",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 2,
+      "audio": "aud.word.there",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "they",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 2,
+      "audio": "aud.word.they",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "this",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 2,
+      "audio": "aud.word.this",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "too",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 2,
+      "audio": "aud.word.too",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "under",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 2,
+      "audio": "aud.word.under",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "want",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 3,
+      "audio": "aud.word.want",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "was",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 3,
+      "audio": "aud.word.was",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "well",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 3,
+      "audio": "aud.word.well",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "went",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 3,
+      "audio": "aud.word.went",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "what",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 3,
+      "audio": "aud.word.what",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "white",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 3,
+      "audio": "aud.word.white",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "who",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 3,
+      "audio": "aud.word.who",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "will",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 3,
+      "audio": "aud.word.will",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "with",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 4,
+      "audio": "aud.word.with",
+      "common_in_standard_examples": false
+    },
+    {
+      "word": "yes",
+      "dolch_list": "primer",
+      "set": 3,
+      "batch": 4,
+      "audio": "aud.word.yes",
+      "common_in_standard_examples": false
+    }
+  ]
+}

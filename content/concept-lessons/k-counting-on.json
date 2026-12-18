@@ -1,0 +1,228 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.counting-on",
+  "title": "Counting on",
+  "grade": "K",
+  "subject": "Math",
+  "summary": "The next number, counting to 10 and 20, and starting in the middle.",
+  "covers": [
+    "skill:M.K.CC.count-10",
+    "skill:M.K.CC.count-20",
+    "skill:M.K.CC.count-on-10",
+    "skill:M.K.CC.count-on-20"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "Each number has a next number.",
+      "narration": {
+        "text": "We can count in order. Every number has a next number. Listen. One comes, then two.",
+        "clip_id": "aud.concept.counting-on.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "1, 2, 3",
+          "x": 50,
+          "y": 46,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "ten",
+      "duration_ms": 16000,
+      "caption": "After 4 comes 5.",
+      "narration": {
+        "text": "Count to ten with me. One, two, three, four. The next number is five.",
+        "clip_id": "aud.concept.counting-on.ten"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "number-line",
+          "min": 0,
+          "max": 10,
+          "marker": 4
+        },
+        {
+          "at_ms": 8000,
+          "op": "number-line",
+          "min": 0,
+          "max": 10,
+          "marker": 5
+        }
+      ]
+    },
+    {
+      "id": "twenty",
+      "duration_ms": 18000,
+      "caption": "After 14 comes 15.",
+      "narration": {
+        "text": "Now a bigger number. Fourteen. The next number is fifteen. The teens keep going.",
+        "clip_id": "aud.concept.counting-on.twenty"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "number-line",
+          "min": 10,
+          "max": 20,
+          "marker": 14
+        },
+        {
+          "at_ms": 8000,
+          "op": "number-line",
+          "min": 10,
+          "max": 20,
+          "marker": 15
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "duration_ms": 18000,
+      "caption": "Start at 6. What comes next?",
+      "narration": {
+        "text": "We can start in the middle. Start at six. The next number is seven.",
+        "clip_id": "aud.concept.counting-on.start"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "number-line",
+          "min": 1,
+          "max": 10,
+          "marker": 6
+        },
+        {
+          "at_ms": 8000,
+          "op": "number-line",
+          "min": 1,
+          "max": 10,
+          "marker": 7
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "duration_ms": 18000,
+      "caption": "3, 4, 5 are in order.",
+      "narration": {
+        "text": "Numbers in order go up by one each time. Three, four, five. That is the right order.",
+        "clip_id": "aud.concept.counting-on.order"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "a",
+          "kind": "text",
+          "text": "3",
+          "x": 25,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 2000,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "4",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "c",
+          "kind": "text",
+          "text": "5",
+          "x": 75,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "What number comes after 8?",
+      "narration": {
+        "text": "Your turn. What number comes after eight?",
+        "clip_id": "aud.concept.counting-on.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "number-line",
+          "min": 0,
+          "max": 10,
+          "marker": 8
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "What comes after 8?",
+        "numeric_answer": 9,
+        "max_digits": 2,
+        "praise": "Yes. After eight comes nine.",
+        "gently": "After eight comes nine."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Start at 12. What comes next?",
+      "narration": {
+        "text": "One more. Start at twelve. What comes next? Type the number.",
+        "clip_id": "aud.concept.counting-on.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "number-line",
+          "min": 10,
+          "max": 20,
+          "marker": 12
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "number-pad",
+        "prompt": "What comes after 12?",
+        "numeric_answer": 13,
+        "max_digits": 2,
+        "praise": "Yes. After twelve comes thirteen.",
+        "gently": "After twelve comes thirteen."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "The next number is one more.",
+      "narration": {
+        "text": "You did it. Counting on means the next number is one more.",
+        "clip_id": "aud.concept.counting-on.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "t",
+          "kind": "text",
+          "text": "Next is one more",
+          "x": 50,
+          "y": 48,
+          "scale": 1.2
+        }
+      ]
+    }
+  ]
+}

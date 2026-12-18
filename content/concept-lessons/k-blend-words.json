@@ -1,0 +1,280 @@
+{
+  "_note": "Concept lesson. See docs/concept-lessons.md.",
+  "id": "concept.k.blend-words",
+  "title": "Blend a little word",
+  "grade": "K",
+  "subject": "Reading",
+  "summary": "Push letter sounds together to read a short word, like sat.",
+  "covers": [
+    "skill:R.K.RF3.blend-vc",
+    "skill:R.K.RF3.read-cvc-a",
+    "skill:R.K.RF3.cvc-mixed",
+    "skill:R.K.RF3.minimal-pairs"
+  ],
+  "beats": [
+    {
+      "id": "hello",
+      "duration_ms": 14000,
+      "caption": "Blend means push sounds into a word.",
+      "narration": {
+        "text": "We say each sound, then we push them together. That is blending.",
+        "clip_id": "aud.concept.blend-words.hello"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "a",
+            "t"
+          ],
+          "joined": false
+        }
+      ]
+    },
+    {
+      "id": "sat",
+      "duration_ms": 16000,
+      "caption": "Sss, short a, t, says sat.",
+      "narration": {
+        "text": "Sss. Short a, as in apple. The first sound in tiger. Blend them. Sat. S, a, t, sat.",
+        "clip_id": "aud.concept.blend-words.sat"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "a",
+            "t"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 8000,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "a",
+            "t"
+          ],
+          "joined": true
+        },
+        {
+          "at_ms": 10000,
+          "op": "show",
+          "id": "w",
+          "kind": "text",
+          "text": "sat",
+          "x": 50,
+          "y": 72,
+          "scale": 1.4
+        }
+      ]
+    },
+    {
+      "id": "pin",
+      "duration_ms": 18000,
+      "caption": "P, short i, nnn, says pin.",
+      "narration": {
+        "text": "The first sound in pig. Short i, as in iguana. Nnn, as in nest. Pin.",
+        "clip_id": "aud.concept.blend-words.pin"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "p",
+            "i",
+            "n"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 8000,
+          "op": "tiles",
+          "letters": [
+            "p",
+            "i",
+            "n"
+          ],
+          "joined": true
+        }
+      ]
+    },
+    {
+      "id": "mop",
+      "duration_ms": 18000,
+      "caption": "Mmm, short o, p, says mop.",
+      "narration": {
+        "text": "Mmm, as in map. Short o, as in octopus. The first sound in pig. Mop.",
+        "clip_id": "aud.concept.blend-words.mop"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "m",
+            "o",
+            "p"
+          ],
+          "joined": false
+        },
+        {
+          "at_ms": 8000,
+          "op": "tiles",
+          "letters": [
+            "m",
+            "o",
+            "p"
+          ],
+          "joined": true
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "duration_ms": 18000,
+      "caption": "Pin and pan are different.",
+      "narration": {
+        "text": "Pin and pan look almost the same. The middle sound changes. Short i, or short a. That changes the word.",
+        "clip_id": "aud.concept.blend-words.pair"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "pin"
+          ],
+          "joined": true
+        },
+        {
+          "at_ms": 4000,
+          "op": "show",
+          "id": "b",
+          "kind": "text",
+          "text": "pan",
+          "x": 70,
+          "y": 48,
+          "scale": 1.3
+        }
+      ]
+    },
+    {
+      "id": "turn1",
+      "duration_ms": 14000,
+      "caption": "Blend sss, short a, t.",
+      "narration": {
+        "text": "Your turn. Sss. Short a, as in apple. The first sound in tiger. Which word?",
+        "clip_id": "aud.concept.blend-words.turn1"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "a",
+            "t"
+          ],
+          "joined": false
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "What word is sss, short a, t?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "sat"
+          },
+          {
+            "id": "1",
+            "label": "pat"
+          },
+          {
+            "id": "2",
+            "label": "sit"
+          }
+        ],
+        "correct_ids": [
+          "0"
+        ],
+        "praise": "Yes. Those sounds blend to sat.",
+        "gently": "Sss, short a, t, blends to sat."
+      }
+    },
+    {
+      "id": "turn2",
+      "duration_ms": 14000,
+      "caption": "Which word is pin?",
+      "narration": {
+        "text": "Which spelling is pin, with short i?",
+        "clip_id": "aud.concept.blend-words.turn2"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "show",
+          "id": "q",
+          "kind": "text",
+          "text": "pin or pan",
+          "x": 50,
+          "y": 46,
+          "scale": 1.2
+        }
+      ],
+      "kind": "your-turn",
+      "check": {
+        "answer_type": "tap-choice",
+        "prompt": "Which is pin?",
+        "choices": [
+          {
+            "id": "0",
+            "label": "pan"
+          },
+          {
+            "id": "1",
+            "label": "pin"
+          },
+          {
+            "id": "2",
+            "label": "nap"
+          }
+        ],
+        "correct_ids": [
+          "1"
+        ],
+        "praise": "Yes. Pin has short i in the middle.",
+        "gently": "Pin has short i, as in iguana, in the middle."
+      }
+    },
+    {
+      "id": "wrap",
+      "duration_ms": 16000,
+      "caption": "Say the sounds, then the word.",
+      "narration": {
+        "text": "Say the sounds in order, then say the word. That is how we read a little word.",
+        "clip_id": "aud.concept.blend-words.wrap"
+      },
+      "actions": [
+        {
+          "at_ms": 0,
+          "op": "tiles",
+          "letters": [
+            "s",
+            "a",
+            "t"
+          ],
+          "joined": true
+        }
+      ]
+    }
+  ]
+}
