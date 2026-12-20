@@ -164,18 +164,28 @@ export function countAlong(ctx: GenCtx): Item {
   });
 }
 
+/** Pool is larger than the target so the child has to count, not tap every button. */
+export function tapPoolSize(target: number): number {
+  if (target >= 10) return 12;
+  return 10;
+}
+
 export function tapObjects(ctx: GenCtx): Item {
   const icon = countable(ctx);
   const count = ctx.rng.int(pNum(ctx, "min", 1), pNum(ctx, "max", 5));
-  const positions = layoutPositions(count, "line", ctx.rng);
+  const pool = tapPoolSize(count);
+  const noun = count === 1 ? icon.singular : icon.plural;
+  const prompt = `Show me ${numberWord(count)} ${noun}.`;
   return makeItem(ctx, {
-    promptText: `Touch each ${icon.singular} one time.`,
-    speak: [say(`Touch each ${icon.singular} one time.`)],
-    stimulus: { renderer: "object-group", props: { count, emoji: icon.emoji, layout: "line", positions } },
+    promptText: prompt,
+    promptVisibility: "print",
+    speak: [say(prompt), sayNumber(count)],
+    stimulus: { renderer: "none", props: {} },
     answerType: "tap-each",
-    targets: Array.from({ length: count }, (_, index) => ({ id: `o${index}`, emoji: icon.emoji })),
+    targets: Array.from({ length: pool }, (_, index) => ({ id: `o${index}`, emoji: icon.emoji })),
+    requiredCount: count,
     orderMatters: false,
-    reveal: { emoji: icon.emoji, label: icon.plural },
+    reveal: { emoji: icon.emoji, label: `${numberWord(count)} ${noun}` },
   });
 }
 
@@ -962,11 +972,12 @@ export function shapeMulti(ctx: GenCtx): Item {
 }
 
 export function flatSolid(ctx: GenCtx): Item {
-  const flat = ["circle", "square", "triangle"];
-  const solid = ["cube", "sphere", "cone"];
+  const flat = ["circle", "square", "triangle", "rectangle"];
+  const solid = ["cube", "sphere", "cone", "cylinder"];
   const pieces: NonNullable<Item["pieces"]> = [];
   const expected: Record<string, string> = {};
-  for (const name of shuffle(ctx.rng, [...flat, ...solid]).slice(0, 4)) {
+  const picked = shuffle(ctx.rng, [...shuffle(ctx.rng, flat).slice(0, 2), ...shuffle(ctx.rng, solid).slice(0, 2)]);
+  for (const name of picked) {
     const id = `${name}-${pieces.length}`;
     pieces.push({ id, label: name, shape: name });
     expected[id] = flat.includes(name) ? "flat" : "solid";
@@ -985,29 +996,66 @@ export function flatSolid(ctx: GenCtx): Item {
   });
 }
 
-const WORLD = [
-  { id: "sphere", prompt: "Which one is round like a ball?", emoji: "⚽", label: "ball" },
-  { id: "cube", prompt: "Which one is shaped like a box?", emoji: "📦", label: "box" },
-  { id: "cylinder", prompt: "Which one is shaped like a can?", emoji: "🥫", label: "can" },
-  { id: "circle", prompt: "Which one is a flat circle?", emoji: "🍪", label: "cookie" },
-];
+export const WORLD_SHAPES = [
+  { shape: "circle", prompt: "Which one is a flat circle?" },
+  { shape: "square", prompt: "Which one is a square?" },
+  { shape: "rectangle", prompt: "Which one is a rectangle?" },
+  { shape: "triangle", prompt: "Which one is a triangle?" },
+  { shape: "cube", prompt: "Which one is shaped like a cube?" },
+  { shape: "sphere", prompt: "Which one is round like a ball?" },
+  { shape: "cone", prompt: "Which one is shaped like a cone?" },
+  { shape: "cylinder", prompt: "Which one is shaped like a can?" },
+] as const;
+
+export const WORLD_OBJECTS = [
+  { id: "clock", shape: "circle", label: "clock" },
+  { id: "wheel", shape: "circle", label: "wheel" },
+  { id: "cookie", shape: "circle", label: "cookie" },
+  { id: "plate", shape: "circle", label: "plate" },
+  { id: "window", shape: "square", label: "window" },
+  { id: "cracker", shape: "square", label: "cracker" },
+  { id: "tile", shape: "square", label: "tile" },
+  { id: "door", shape: "rectangle", label: "door" },
+  { id: "book", shape: "rectangle", label: "book" },
+  { id: "envelope", shape: "rectangle", label: "envelope" },
+  { id: "pizza-slice", shape: "triangle", label: "pizza slice" },
+  { id: "yield-sign", shape: "triangle", label: "yield sign" },
+  { id: "pennant", shape: "triangle", label: "pennant" },
+  { id: "die", shape: "cube", label: "die" },
+  { id: "gift", shape: "cube", label: "gift box" },
+  { id: "block", shape: "cube", label: "block" },
+  { id: "basketball", shape: "sphere", label: "basketball" },
+  { id: "globe", shape: "sphere", label: "globe" },
+  { id: "orange", shape: "sphere", label: "orange" },
+  { id: "party-hat", shape: "cone", label: "party hat" },
+  { id: "ice-cream", shape: "cone", label: "ice cream cone" },
+  { id: "traffic-cone", shape: "cone", label: "traffic cone" },
+  { id: "soup-can", shape: "cylinder", label: "soup can" },
+  { id: "drum", shape: "cylinder", label: "drum" },
+  { id: "cup", shape: "cylinder", label: "cup" },
+] as const;
 
 export function shapeWorld(ctx: GenCtx): Item {
-  const target = ctx.rng.pick(WORLD);
-  const rest = shuffle(ctx.rng, WORLD.filter((item) => item.id !== target.id)).slice(0, 2);
-  const choices = shuffle(ctx.rng, [target, ...rest]).map((item, index) => ({
+  const shapeIndex = typeof ctx.slot === "number" ? ctx.slot % WORLD_SHAPES.length : ctx.rng.int(0, WORLD_SHAPES.length - 1);
+  const family = WORLD_SHAPES[shapeIndex]!;
+  const matches = WORLD_OBJECTS.filter((item) => item.shape === family.shape);
+  const target = matches[(typeof ctx.slot === "number" ? ctx.slot : ctx.rng.int(0, matches.length - 1)) % matches.length]!;
+  const others = WORLD_OBJECTS.filter((item) => item.shape !== family.shape);
+  const distractors = shuffle(ctx.rng, others).slice(0, Math.max(1, choiceCount(ctx) - 1));
+  const picked = shuffle(ctx.rng, [target, ...distractors]);
+  const choices: Choice[] = picked.map((item, index) => ({
     id: `c${index + 1}`,
     label: item.label,
-    emoji: item.emoji,
+    world: item.id,
     speak: item.label,
   }));
   return makeItem(ctx, {
-    promptText: target.prompt,
-    speak: [say(target.prompt)],
+    promptText: family.prompt,
+    speak: [say(family.prompt)],
     stimulus: { renderer: "none", props: {} },
     answerType: "tap-choice",
     choices,
-    correctIds: [choices.find((choice) => choice.emoji === target.emoji)!.id],
+    correctIds: [choices.find((choice) => choice.world === target.id)!.id],
   });
 }
 

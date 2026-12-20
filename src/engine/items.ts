@@ -18,6 +18,8 @@ export interface Choice {
   compose?: string;
   scene?: { relation: string };
   book?: "front" | "back" | "title";
+  /** Everyday object drawing for Shapes around us. */
+  world?: string;
 }
 
 export interface Item {
@@ -39,6 +41,8 @@ export interface Item {
   sequence?: string[];
   targets?: { id: string; label?: string; emoji?: string; numeral?: number }[];
   orderMatters?: boolean;
+  /** When set, tap-each is correct if exactly this many pool objects are selected. */
+  requiredCount?: number;
   containers?: { id: string; label: string }[];
   poolEmoji?: string;
   poolSize?: number;

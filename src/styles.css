@@ -66,6 +66,9 @@ h2 { font-size: 1.4rem; }
 .choice-grid.cols-2, .avatar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .choice-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .choice-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.choice-grid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.choice.selected { box-shadow: 0 0 0 4px #1f8a56; }
+.world-fig { display: block; }
 .profile-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
 .giant, .giant-numeral, .equation { font-size: 4rem; font-weight: 800; line-height: 1; }
 .giant-numeral, .equation { text-align: center; margin: 12px 0; }

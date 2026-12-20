@@ -20,8 +20,15 @@ export const graders: Record<string, (item: Item, response: ResponseBody) => boo
   },
   "tap-each": (item, response) => {
     if (!("tap_order" in response)) return false;
-    const ids = item.sequence ?? (item.targets ?? []).map((target) => target.id);
     const order = response.tap_order;
+    if (item.requiredCount != null) {
+      const allowed = new Set((item.targets ?? []).map((target) => target.id));
+      const got = new Set(order);
+      if (got.size !== order.length || got.size !== item.requiredCount) return false;
+      for (const id of got) if (!allowed.has(id)) return false;
+      return true;
+    }
+    const ids = item.sequence ?? (item.targets ?? []).map((target) => target.id);
     if (item.orderMatters) return order.length === ids.length && order.every((id, index) => id === ids[index]);
     if (order.length !== ids.length) return false;
     const got = new Set(order);

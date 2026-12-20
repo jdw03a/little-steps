@@ -329,16 +329,16 @@
       "title": "Count up to 5 objects, one touch each",
       "lines": [
         {
-          "text": "Let's learn Count up to 5 objects, one touch each. Touch each object once while saying one number per object.",
+          "text": "Let's learn Count up to 5 objects. Show the number you hear by tapping that many objects.",
           "clip_id": "aud.lesson.M.K.CC.one-to-one-5.object-counting.tap-each.intro"
         },
         {
-          "text": "In this game you tap each object. Touch each one, one time. Then tap Done.",
+          "text": "In this game you show a number of objects. Tap that many, then tap Done. Tap again to undo.",
           "clip_id": "aud.lesson.M.K.CC.one-to-one-5.object-counting.tap-each.how"
         }
       ],
       "example": {
-        "text": "Here is one we do together. Touch each one, one time. Then tap Done.",
+        "text": "Here is one we do together. Show me the number of objects. Then tap Done.",
         "emoji": "⭐"
       },
       "guided_count": 2

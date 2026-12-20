@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { appendDigit, backspaceDigit } from "../engine/numberPad";
-import type { Item, ResponseBody } from "../engine/items";
+import type { Choice, Item, ResponseBody } from "../engine/items";
 import { ChoiceFace, Dots, ObjectGroup, PoolIcon, ShapeFig, TenFrame } from "./visuals";
 import { binCeiling } from "../engine/counters";
 import { evaluateTrace } from "../engine/trace";
 import { Picture } from "./picture";
+
+/** Picture choices keep their drawing. A caption under the picture would name or give away the answer. */
+export function pictureChoiceHidesCaption(choice: Pick<Choice, "emoji" | "group" | "shape" | "scene" | "book" | "compose" | "world">): boolean {
+  return Boolean(choice.emoji || choice.group || choice.shape || choice.scene || choice.book || choice.compose || choice.world);
+}
 
 export function Stimulus({ item, highlight = -1 }: { item: Item; highlight?: number }) {
   const props = item.stimulus.props;
@@ -303,7 +308,6 @@ export function AnswerArea({
             onClick={() => onAnswer({ choice_id: choice.id })}
           >
             <ChoiceFace choice={choice} />
-            {choice.emoji || choice.group || choice.shape || choice.scene || choice.book || choice.compose ? <span className="choice-caption">{choice.label}</span> : null}
           </button>
         ))}
       </div>
@@ -415,7 +419,7 @@ function Multi({ item, disabled, onAnswer, showCorrect }: { item: Item; disabled
               onClick={() => setPicked((current) => (current.includes(choice.id) ? current.filter((id) => id !== choice.id) : [...current, choice.id]))}
             >
               <ChoiceFace choice={choice} size={84} />
-              <span className="choice-caption">{choice.label}</span>
+              {pictureChoiceHidesCaption(choice) ? null : <span className="choice-caption">{choice.label}</span>}
             </button>
           );
         })}
@@ -430,7 +434,7 @@ function TapEach({ item, disabled, onAnswer }: { item: Item; disabled?: boolean;
   const targets = item.targets ?? [];
   return (
     <div>
-      <div className="choice-grid cols-4">
+      <div className={`choice-grid ${targets.length > 8 ? "cols-5" : "cols-4"}`} data-testid="tap-pool">
         {targets.map((target) => {
           const on = order.includes(target.id);
           return (
@@ -479,7 +483,7 @@ function OrderBoard({ item, disabled, onAnswer, showCorrect }: { item: Item; dis
               </button>
               <div className="order-face">
                 <ChoiceFace choice={choice} size={72} />
-                <span>{choice.label}</span>
+                {pictureChoiceHidesCaption(choice) ? null : <span>{choice.label}</span>}
               </div>
               <button type="button" className="nudge" disabled={disabled || !!showCorrect} onClick={() => move(index, 1)} aria-label="Move right">
                 →
@@ -604,7 +608,7 @@ function Pairs({
             <div key={choice.id} className={`match-row${isActive ? " active" : ""}${placed ? " paired" : ""}`} data-testid={isActive ? "match-active" : "match-row"}>
               <button type="button" className="choice" disabled={disabled || !!placed} onClick={() => setChosen(choice.id)}>
                 <ChoiceFace choice={choice} size={72} />
-                <span className="choice-caption">{choice.label}</span>
+                {pictureChoiceHidesCaption(choice) ? null : <span className="choice-caption">{choice.label}</span>}
               </button>
               <span className="match-arrow" aria-hidden="true">→</span>
               <span className={`match-slot${placed ? " filled" : ""}`} data-testid="match-slot">
@@ -631,7 +635,7 @@ function Pairs({
             onClick={() => pick(choice.id)}
           >
             <ChoiceFace choice={choice} size={72} />
-            <span className="choice-caption">{choice.label}</span>
+            {pictureChoiceHidesCaption(choice) ? null : <span className="choice-caption">{choice.label}</span>}
           </button>
         ))}
       </div>
@@ -655,7 +659,7 @@ function Slots({ item, disabled, onAnswer }: { item: Item; disabled?: boolean; o
         {pieces.map((piece) => (
           <button key={piece.id} type="button" className={held === piece.id ? "choice selected" : "choice"} disabled={disabled} onClick={() => setHeld(piece.id)}>
             {piece.emoji ? <Picture emoji={piece.emoji} label={piece.label} size={64} /> : piece.shape ? <ShapeFig name={piece.shape} size={72} /> : <span className="giant">{piece.label}</span>}
-            <span className="choice-caption">{piece.label}</span>
+            {piece.emoji || piece.shape ? null : <span className="choice-caption">{piece.label}</span>}
           </button>
         ))}
       </div>

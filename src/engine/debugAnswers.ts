@@ -8,6 +8,7 @@ export function correctResponse(item: Item): ResponseBody {
     case "tap-multi":
       return { choice_ids: item.correctIds.slice() };
     case "tap-each":
+      if (item.requiredCount != null) return { tap_order: (item.targets ?? []).slice(0, item.requiredCount).map((target) => target.id) };
       return { tap_order: item.sequence ? item.sequence.slice() : (item.targets ?? []).map((target) => target.id) };
     case "build-sentence":
       return { order: item.sequence ? item.sequence.slice() : [] };
@@ -50,6 +51,10 @@ export function wrongResponse(item: Item): ResponseBody {
     case "tap-multi":
       return { choice_ids: [] };
     case "tap-each":
+      if (item.requiredCount != null) {
+        const ids = (item.targets ?? []).map((target) => target.id);
+        return { tap_order: ids.slice(0, Math.max(0, item.requiredCount - 1)) };
+      }
       return { tap_order: [] };
     case "build-sentence":
       return { order: item.sequence ? [...item.sequence].reverse() : [] };
