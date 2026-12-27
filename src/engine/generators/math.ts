@@ -34,14 +34,27 @@ function layouts(tier: number): string[] {
   return ["line", "array", "circle", "scatter"];
 }
 
+function skipPhrase(step: number): string {
+  if (step === 2) return "counting by twos";
+  if (step === 5) return "counting by fives";
+  if (step === 10) return "counting by tens";
+  return "";
+}
+
 export function nextNumber(ctx: GenCtx): Item {
-  const seq = numberLine(pNum(ctx, "min", 1), pNum(ctx, "max", 10), pNum(ctx, "step", 1));
+  const step = pNum(ctx, "step", 1);
+  const seq = numberLine(pNum(ctx, "min", 1), pNum(ctx, "max", 10), step);
   const from = pStr(ctx, "from", "sequence");
-  const end = ctx.rng.int(0, seq.length - 2);
+  const end = ctx.rng.int(Math.min(1, seq.length - 2), seq.length - 2);
   const answer = seq[end + 1]!;
-  const spoken = from === "count-on" ? [seq[end]!] : seq.slice(Math.max(0, end - 2), end + 1);
+  const spoken = seq.slice(Math.max(0, end - 1), end + 1);
   const heard = spoken.map((n) => numberWord(n)).join(", ");
-  const prompt = from === "count-on" ? `Start at ${numberWord(spoken[0]!)}. What comes next?` : `Listen: ${heard}. What comes next?`;
+  const skip = skipPhrase(step);
+  const prompt = skip
+    ? `We are ${skip}. ${heard}. What comes next?`
+    : from === "count-on"
+      ? `Start at ${numberWord(spoken[spoken.length - 1]!)}. What comes next?`
+      : `Listen: ${heard}. What comes next?`;
   const min = Math.min(...seq, answer - 2);
   const max = Math.max(...seq, answer + 2);
   const choices = numeralChoices(ctx.rng, answer, choiceCount(ctx), min, max);
@@ -130,13 +143,27 @@ export function orderNumbers(ctx: GenCtx): Item {
   const room = numberLine(min, max, step).length;
   const length = Math.min(gaps || ctx.tier > 1 ? 5 : 4, room);
   const window = numberRun(ctx, min, max, step, length, gaps);
-  const choices = shuffle(ctx.rng, window).map((numeral, index) => ({
+  let mixed = shuffle(ctx.rng, window);
+  for (let guard = 0; guard < 8 && mixed.every((numeral, index) => numeral === window[index]); guard += 1) mixed = shuffle(ctx.rng, window);
+  if (mixed.every((numeral, index) => numeral === [...window].sort((a, b) => a - b)[index])) {
+    const swapped = mixed.slice();
+    const first = swapped[0]!;
+    swapped[0] = swapped[1]!;
+    swapped[1] = first;
+    mixed = swapped;
+  }
+  const choices = mixed.map((numeral, index) => ({
     id: `c${index + 1}`,
     label: String(numeral),
     numeral,
     speak: numberWord(numeral),
   }));
   const sequence = choices.slice().sort((a, b) => a.numeral! - b.numeral!).map((choice) => choice.id);
+  if (choices.map((choice) => choice.id).join() === sequence.join() && choices.length > 1) {
+    const first = choices[0]!;
+    choices[0] = choices[1]!;
+    choices[1] = first;
+  }
   return makeItem(ctx, {
     promptText: "Put the numbers in counting order.",
     speak: [say("Put the numbers in counting order.")],
@@ -357,10 +384,10 @@ export function compareNumerals(ctx: GenCtx): Item {
 
 export function zeroWhich(ctx: GenCtx): Item {
   const icon = countable(ctx);
-  const counts = shuffle(ctx.rng, [0, ctx.rng.int(1, 3), ctx.rng.int(2, 5)]);
-  const unique = Array.from(new Set(counts));
-  if (!unique.includes(0)) unique[0] = 0;
-  while (unique.length < 3) unique.push(unique.length + 1);
+  const nonzero = [1, 2, 3, 4, 5];
+  const first = ctx.rng.pick(nonzero);
+  const second = ctx.rng.pick(nonzero.filter((count) => count !== first));
+  const unique = shuffle(ctx.rng, [0, first, second]);
   const choices: Choice[] = unique.slice(0, 3).map((count, index) => ({
     id: `c${index + 1}`,
     label: count === 0 ? "empty" : `${count} ${icon.plural}`,
@@ -875,20 +902,32 @@ export function orderCounts(ctx: GenCtx): Item {
       counts = shuffle(ctx.rng, pool).slice(0, length).sort((a, b) => a - b);
     }
   }
-  counts = shuffle(ctx.rng, counts);
+  const sortedCounts = counts.slice().sort((a, b) => a - b);
+  let mixedCounts = shuffle(ctx.rng, counts);
+  for (let guard = 0; guard < 8 && mixedCounts.every((count, index) => count === sortedCounts[index]); guard += 1) mixedCounts = shuffle(ctx.rng, counts);
+  if (mixedCounts.every((count, index) => count === sortedCounts[index]) && mixedCounts.length > 1) {
+    const swapped = mixedCounts.slice();
+    const first = swapped[0]!;
+    swapped[0] = swapped[1]!;
+    swapped[1] = first;
+    mixedCounts = swapped;
+  }
+  counts = mixedCounts;
   const labels = ["stars", "hearts", "balls"];
   const emojis = ["⭐", "❤️", "⚽"];
   const choices: Choice[] = counts.map((count, index) => ({
     id: `c${index + 1}`,
-    label: `${labels[index]} · ${count}`,
-    emoji: emojis[index],
+    label: `${numberWord(count)} ${labels[index]}`,
+    group: { count, emoji: emojis[index]! },
     numeral: count,
     speak: `${numberWord(count)} ${labels[index]}`,
   }));
   const sequence = choices.slice().sort((a, b) => a.numeral! - b.numeral!).map((choice) => choice.id);
+  const spokenCounts = choices.map((choice) => choice.speak ?? choice.label);
   return makeItem(ctx, {
     promptText: "Put these from fewest to most.",
-    speak: [say("Put these from fewest to most.")],
+    promptVisibility: "print",
+    speak: [say("Put these from fewest to most."), ...spokenCounts.map((line) => say(line))],
     stimulus: { renderer: "none", props: {} },
     answerType: "drag-order",
     choices,
@@ -1173,22 +1212,26 @@ export function numberPad(ctx: GenCtx): Item {
           : { renderer: "equation", props: { text: `before ${current}` } };
       if (flavor === "equation") hintStimulus = { renderer: "number-strip", props: { numbers: [null, current], blank: true } };
     } else {
-      const at = ctx.rng.int(0, seq.length - 2);
+      const at = ctx.rng.int(Math.min(1, seq.length - 2), seq.length - 2);
       const current = seq[at]!;
       answer = seq[at + 1]!;
       const from = pStr(ctx, "from", "sequence");
-      prompt =
-        flavor === "equation"
+      const step = pNum(ctx, "step", 1);
+      const skip = skipPhrase(step);
+      const shown = seq.slice(Math.max(0, at - 1), at + 1);
+      const heard = shown.map((n) => numberWord(n)).join(", ");
+      prompt = skip
+        ? `We are ${skip}. ${shown.join(", ")}. What number comes after ${current}?`
+        : flavor === "equation"
           ? `What number comes after ${current}?`
           : from === "count-on"
             ? `Start at ${numberWord(current)}. What comes next?`
             : `What number comes after ${numberWord(current)}?`;
-      speakText = from === "count-on" ? `Start at ${numberWord(current)}. What comes next?` : `What number comes after ${numberWord(current)}?`;
-      const shown = from === "count-on" ? [current] : seq.slice(Math.max(0, at - 2), at + 1);
+      speakText = skip ? `We are ${skip}. ${heard}. What number comes after ${numberWord(current)}?` : from === "count-on" ? `Start at ${numberWord(current)}. What comes next?` : `What number comes after ${numberWord(current)}?`;
       stimulus =
         flavor === "picture"
           ? { renderer: "number-strip", props: { numbers: shown, blank: false } }
-          : { renderer: "equation", props: { text: `What number comes after ${current}?` } };
+          : { renderer: "equation", props: { text: skip ? `${skip}: after ${current}` : `What number comes after ${current}?` } };
       if (flavor === "equation") hintStimulus = { renderer: "number-strip", props: { numbers: [...shown, null], blank: true } };
     }
   } else if (kind === "gap") {

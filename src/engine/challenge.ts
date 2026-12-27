@@ -89,14 +89,26 @@ function teenStory(ctx: GenCtx): Item {
 }
 
 function measureStory(ctx: GenCtx): Item {
-  return choiceItem(
-    ctx,
-    "Look at the pencil and the crayon. Which one is longer?",
-    "Look at the pencil and the crayon. Which one is longer?",
-    ["the pencil", "the crayon", "they are the same"],
-    "the pencil",
-    "✏️",
-  );
+  const pairs = [
+    { a: { emoji: "✏️", label: "pencil" }, b: { emoji: "🖊️", label: "crayon" } },
+    { a: { emoji: "✏️", label: "pencil" }, b: { emoji: "🖊️", label: "marker" } },
+  ];
+  const pair = ctx.rng.pick(pairs);
+  const pencilLonger = ctx.rng.next() > 0.5;
+  const left = { ...pair.a, length: pencilLonger ? 92 : 48 };
+  const right = { ...pair.b, length: pencilLonger ? 48 : 92 };
+  const correct = pencilLonger ? `the ${pair.a.label}` : `the ${pair.b.label}`;
+  const labels = [`the ${pair.a.label}`, `the ${pair.b.label}`, "they are the same"];
+  const choices: Choice[] = shuffle(ctx.rng, labels).map((label, index) => ({ id: `c${index + 1}`, label, speak: label }));
+  const prompt = `Look at the ${pair.a.label} and the ${pair.b.label}. Which one is longer?`;
+  return makeItem(ctx, {
+    promptText: prompt,
+    speak: [say("Challenge!"), say(prompt)],
+    stimulus: { renderer: "measure-pair", props: { left, right } },
+    answerType: "tap-choice",
+    choices,
+    correctIds: [choices.find((choice) => choice.label === correct)!.id],
+  });
 }
 
 function shapeOdd(ctx: GenCtx): Item {

@@ -7,7 +7,7 @@ import type { Database, Profile } from "./model/types";
 import { migrateProfile, newProfile, profileToday } from "./model/profile";
 import { defaultSettings, type LiveSession } from "./model/types";
 import { unlockFrontier } from "./engine/mastery";
-import { planModuleQuestions, planPracticeQuestions, questionsPerModule, unitTestModules, weakestModules } from "./engine/path";
+import { abandonUnitTest, planModuleQuestions, planPracticeQuestions, questionsPerModule, unitTestModules, weakestModules } from "./engine/path";
 import { sealQueue, sessionSalt } from "./engine/variety";
 import { payBossRetry, restAfterBoss } from "./engine/quest";
 import { AboutScreen, ProfilesScreen } from "./ui/home";
@@ -64,6 +64,17 @@ export function App() {
       dbRef.current = next;
       setDb(next);
       if (profiles.some((profile, index) => profile !== loaded.profiles[index])) void saveDB(next);
+      const active = profiles.find((profile) => profile.id === next.active_id);
+      if (active?.live?.kind === "unit-test" && active.live.deadline_ms && Date.now() > active.live.deadline_ms && active.live.unit_id && !active.live.parentTest) {
+        const today = profileToday(active);
+        const progress = abandonUnitTest(active.units[active.live.unit_id], today, next.parent.settings.unit_retry_days);
+        const updated = { ...active, live: null, units: { ...active.units, [active.live.unit_id]: progress } };
+        const saved = { ...next, profiles: next.profiles.map((profile) => (profile.id === active.id ? updated : profile)) };
+        dbRef.current = saved;
+        setDb(saved);
+        void saveDB(saved);
+      }
+      if (active) setView({ name: "home" });
     });
     const on = () => setOffline(false);
     const off = () => setOffline(true);
@@ -168,6 +179,11 @@ export function App() {
         <PathHome
           content={content}
           settings={db.parent.settings}
+          profile={profile}
+          onResume={() => {
+            const subject = (content.moduleById[profile.live?.module_id ?? ""]?.subject ?? content.units.find((unit) => unit.id === profile.live?.unit_id)?.subject ?? "Math") as Subject;
+            setView({ name: "session", subject });
+          }}
           onPick={(subject) => setView({ name: "map", subject })}
           onProgress={() => setView({ name: "progress" })}
           onHero={() => setView({ name: "shop" })}

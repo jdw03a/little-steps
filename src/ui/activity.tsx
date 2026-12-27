@@ -70,8 +70,23 @@ export function Stimulus({ item, highlight = -1 }: { item: Item; highlight?: num
       <div className="pattern-row">
         {symbols.map((symbol, index) => (
           <span key={index} className="pattern-cell">
-            {symbol}
+            {symbol === "?" || /[a-z]/i.test(symbol) ? symbol : <Picture emoji={symbol} label={symbol} size={symbol.length > 2 ? 120 : 64} />}
           </span>
+        ))}
+      </div>
+    );
+  }
+  if (item.stimulus.renderer === "measure-pair") {
+    const left = props.left as { emoji: string; label: string; length: number };
+    const right = props.right as { emoji: string; label: string; length: number };
+    return (
+      <div className="measure-pair" data-testid="measure-pair">
+        {[left, right].map((item) => (
+          <div key={item.label} className="measure-item">
+            <Picture emoji={item.emoji} label={item.label} size={56} />
+            <span className="measure-bar" style={{ width: `${item.length}%` }} />
+            <span>{item.label}</span>
+          </div>
         ))}
       </div>
     );
@@ -123,7 +138,7 @@ export function Stimulus({ item, highlight = -1 }: { item: Item; highlight?: num
     return (
       <div className="parts">
         {parts.map((part, index) => (
-          <span key={index}>{part}</span>
+          <span key={index} className={part ? undefined : "part-blank"}>{part || "＿"}</span>
         ))}
       </div>
     );
@@ -284,6 +299,7 @@ export function AnswerArea({
   hinted,
   onAnswer,
   onMiss,
+  missCount,
   onActive,
   cueReady,
 }: {
@@ -293,6 +309,7 @@ export function AnswerArea({
   hinted?: boolean;
   onAnswer: (response: ResponseBody) => void;
   onMiss?: () => void;
+  missCount?: number;
   onActive?: (text: string) => void;
   cueReady?: boolean;
 }) {
@@ -317,7 +334,7 @@ export function AnswerArea({
   if (item.answerType === "tap-each") return <TapEach item={item} disabled={disabled} onAnswer={onAnswer} />;
   if (item.answerType === "drag-order") return <OrderBoard item={item} disabled={disabled} onAnswer={onAnswer} showCorrect={showCorrect} />;
   if (item.answerType === "drag-count") return <CountBoard item={item} disabled={disabled} onAnswer={onAnswer} />;
-  if (item.answerType === "match-pairs") return <Pairs item={item} disabled={disabled} onAnswer={onAnswer} onMiss={onMiss} onActive={onActive} cueReady={cueReady} />;
+  if (item.answerType === "match-pairs") return <Pairs item={item} disabled={disabled} onAnswer={onAnswer} onMiss={onMiss} missCount={missCount} onActive={onActive} cueReady={cueReady} />;
   if (item.answerType === "drag-to-slot") return <Slots item={item} disabled={disabled} onAnswer={onAnswer} />;
   if (item.answerType === "trace") return <TracePad item={item} disabled={disabled} onAnswer={onAnswer} />;
   if (item.answerType === "number-pad") return <NumberPad item={item} disabled={disabled} showCorrect={showCorrect} onAnswer={onAnswer} />;
@@ -554,6 +571,7 @@ function Pairs({
   disabled,
   onAnswer,
   onMiss,
+  missCount,
   onActive,
   cueReady,
 }: {
@@ -561,6 +579,7 @@ function Pairs({
   disabled?: boolean;
   onAnswer: (r: ResponseBody) => void;
   onMiss?: () => void;
+  missCount?: number;
   onActive?: (text: string) => void;
   cueReady?: boolean;
 }) {
@@ -608,7 +627,7 @@ function Pairs({
             <div key={choice.id} className={`match-row${isActive ? " active" : ""}${placed ? " paired" : ""}`} data-testid={isActive ? "match-active" : "match-row"}>
               <button type="button" className="choice" disabled={disabled || !!placed} onClick={() => setChosen(choice.id)}>
                 <ChoiceFace choice={choice} size={72} />
-                {pictureChoiceHidesCaption(choice) ? null : <span className="choice-caption">{choice.label}</span>}
+                {pictureChoiceHidesCaption(choice) || choice.letter ? null : <span className="choice-caption">{choice.label}</span>}
               </button>
               <span className="match-arrow" aria-hidden="true">→</span>
               <span className={`match-slot${placed ? " filled" : ""}`} data-testid="match-slot">
@@ -635,10 +654,11 @@ function Pairs({
             onClick={() => pick(choice.id)}
           >
             <ChoiceFace choice={choice} size={72} />
-            {pictureChoiceHidesCaption(choice) ? null : <span className="choice-caption">{choice.label}</span>}
+            {pictureChoiceHidesCaption(choice) || choice.letter ? null : <span className="choice-caption">{choice.label}</span>}
           </button>
         ))}
       </div>
+      {wrongId || (missCount ?? 0) > 0 ? <p className="match-miss" data-testid="match-miss">Not that one. Try another.</p> : null}
     </div>
   );
 }

@@ -68,7 +68,7 @@ function growingPattern(ctx: GenCtx, a: string, b: string): { symbols: string[];
         : [a, b.repeat(2), a.repeat(3), b.repeat(4)];
   const room = Math.max(1, steps.length - 3);
   const phase = pickIndex(ctx, room, forms.length);
-  const ask = 2 + phase;
+  const ask = 3 + phase;
   return { symbols: steps.slice(0, ask), answer: steps[ask]!, form, phase, used: [a, b] };
 }
 

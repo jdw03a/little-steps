@@ -22,7 +22,7 @@ export function firstWord(ctx: GenCtx): Item {
   const mid = words[Math.floor(words.length / 2)]!;
   const last = words[words.length - 1]!;
   const raw = Array.from(new Set([first, mid, last]));
-  const choices: Choice[] = raw.map((word, index) => ({ id: `c${index + 1}`, label: word, word, speak: word }));
+  const choices: Choice[] = shuffle(ctx.rng, raw).map((word, index) => ({ id: `c${index + 1}`, label: word, word, speak: word }));
   return makeItem(ctx, {
     promptText: "Tap the word we read first.",
     speak: [say("Tap the word we read first."), say(sentence.text)],
@@ -517,7 +517,7 @@ export function buildWord(ctx: GenCtx): Item {
   return makeItem(ctx, {
     promptText: "Drag the letters to build the word you hear.",
     speak: [say("Drag the letters to build the word you hear."), ...letters.map((letter) => phonemePart(ctx.content, letter))],
-    stimulus: { renderer: "parts", props: { parts: letters } },
+    stimulus: { renderer: "parts", props: { parts: letters.map(() => ""), hidden: true } },
     answerType: "drag-to-slot",
     pieces: pieces.map((piece) => ({ id: piece.id, label: piece.label })),
     slots,

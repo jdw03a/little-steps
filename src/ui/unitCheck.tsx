@@ -43,10 +43,15 @@ export function UnitCheckScreen({
   const today = profileToday(profile);
   const checkSalt = useRef(Math.floor(Math.random() * 1_000_000_000));
   const probe = probes[probeIndex];
+  const askedPrompts = useRef<string[]>([]);
   const item = useMemo(() => {
     if (!probe || summary) return null;
     try {
-      return generateItem(content, profile, { skillId: probe.skillId, templateId: probe.templateId, tier: 2 }, hashSeed(["unit-check", unitId, probe.skillId, trials.length + 1, checkSalt.current]));
+      let built = generateItem(content, profile, { skillId: probe.skillId, templateId: probe.templateId, tier: 2 }, hashSeed(["unit-check", unitId, probe.moduleId, trials.length + 1, checkSalt.current]));
+      for (let bump = 1; bump < 8 && askedPrompts.current.includes(built.promptText + built.correctIds.join()); bump += 1) {
+        built = generateItem(content, profile, { skillId: probe.skillId, templateId: probe.templateId, tier: 2 }, hashSeed(["unit-check", unitId, probe.moduleId, trials.length + 1, checkSalt.current, bump]));
+      }
+      return built;
     } catch {
       return null;
     }
@@ -86,6 +91,7 @@ export function UnitCheckScreen({
 
   function onAnswer(response: ResponseBody) {
     if (!item || !probe || summary) return;
+    askedPrompts.current = [...askedPrompts.current, item.promptText + item.correctIds.join()];
     const correct = grade(item, response);
     const nextTrials = [...trials, { correct, firstTry: true, hinted: false }];
     const count = asked + 1;

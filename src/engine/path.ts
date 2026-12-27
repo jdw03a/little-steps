@@ -150,6 +150,11 @@ export function applyPracticeResult(
   return { lesson_done: true, best_score: best, complete, runs: base.runs + 1, review, tested_out: base.tested_out, challenge_badge: base.challenge_badge };
 }
 
+/** Record a stopped or expired boss check as a failed attempt, which starts the retry wait. */
+export function abandonUnitTest(prev: UnitProgress | undefined, today: string, retryDays: number): UnitProgress {
+  return applyUnitResult(prev, 0, false, today, [], retryDays);
+}
+
 export function applyUnitResult(
   prev: UnitProgress | undefined,
   ratio: number,

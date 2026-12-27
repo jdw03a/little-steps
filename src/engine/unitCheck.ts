@@ -3,7 +3,7 @@ import type { ModuleProgress, Profile } from "../model/types";
 import { probeDecision, type ProbeTrial } from "./placement";
 import { fullStarPoints } from "./path";
 
-export const UNIT_CHECK_ITEM_CAP = 15;
+export const UNIT_CHECK_ITEM_CAP = 18;
 export const UNIT_CHECK_SKILL_CAP = 6;
 
 export interface SkillProbe {
@@ -16,26 +16,17 @@ export interface SkillProbe {
 }
 
 /**
- * One probe per skill, using the first module of that skill.
- * A long unit is sampled evenly so the check stays near 10 to 15 questions.
+ * One probe per module, so every skill and template in the unit is asked.
+ * Passing a probe marks only that module.
  */
 export function planUnitProbes(unit: LearningUnit, moduleById: Record<string, { skill_id: string; template_id: string } | undefined>): SkillProbe[] {
-  const groups: SkillProbe[] = [];
+  const probes: SkillProbe[] = [];
   for (const id of unit.modules) {
     const mod = moduleById[id];
     if (!mod) continue;
-    const last = groups[groups.length - 1];
-    if (last && last.skillId === mod.skill_id) last.moduleIds.push(id);
-    else groups.push({ skillId: mod.skill_id, moduleIds: [id], templateId: mod.template_id, moduleId: id });
+    probes.push({ skillId: mod.skill_id, moduleIds: [id], templateId: mod.template_id, moduleId: id });
   }
-  if (groups.length <= UNIT_CHECK_SKILL_CAP) return groups;
-  const picked: SkillProbe[] = [];
-  for (let index = 0; index < UNIT_CHECK_SKILL_CAP; index += 1) {
-    const at = Math.round((index * (groups.length - 1)) / (UNIT_CHECK_SKILL_CAP - 1));
-    const group = groups[at];
-    if (group && !picked.includes(group)) picked.push(group);
-  }
-  return picked;
+  return probes;
 }
 
 /** 2 matching answers settle the skill. A split gets one more question. At the cap, a split counts as not yet. */

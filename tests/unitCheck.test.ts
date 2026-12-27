@@ -12,13 +12,14 @@ describe("unit placement check", () => {
   it("asks each skill in the unit once and samples a long list", () => {
     const counting = content.units.find((unit) => unit.id === "math-1")!;
     const probes = planUnitProbes(counting, content.moduleById);
-    expect(probes).toHaveLength(1);
-    expect(probes[0]?.moduleIds).toHaveLength(counting.modules.length);
+    expect(probes).toHaveLength(counting.modules.length);
+    expect(new Set(probes.map((probe) => probe.templateId)).size).toBe(counting.modules.length);
+    expect(probes.every((probe) => probe.moduleIds.length === 1)).toBe(true);
     const long = {
       ...counting,
       modules: content.modules.filter((mod) => mod.subject === "Math").slice(0, 18).map((mod) => mod.id),
     };
-    expect(planUnitProbes(long, content.moduleById).length).toBeLessThanOrEqual(6);
+    expect(planUnitProbes(long, content.moduleById).length).toBe(long.modules.length);
   });
 
   it("stops on two agreements and uses a third question only for a split", () => {
@@ -28,7 +29,7 @@ describe("unit placement check", () => {
     expect(probeStep([wrong, wrong], 2)).toBe("fail");
     expect(probeStep([right, wrong], 2)).toBe("continue");
     expect(probeStep([right, wrong, right], 3)).toBe("pass");
-    expect(probeStep([right, wrong], 15)).toBe("fail");
+    expect(probeStep([right, wrong], 18)).toBe("fail");
   });
 
   it("tests modules out without stars and does not take stars away", () => {

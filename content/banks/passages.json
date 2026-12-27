@@ -92,7 +92,7 @@
             {
               "id": "blue",
               "label": "It is blue",
-              "emoji": "🐟"
+              "emoji": "☂️"
             },
             {
               "id": "fish",
@@ -122,18 +122,30 @@
             }
           ],
           "answer": "cat"
-        },
+        }
+      ]
+    },
+    {
+      "id": "compare-sam-mia",
+      "title": "Sam and Mia",
+      "emoji": "😊",
+      "sentences": [
+        "Sam shares the crayons.",
+        "Mia shares the blocks.",
+        "Sam and Mia play together."
+      ],
+      "questions": [
         {
           "skills": [
             "R.K.RL.compare-characters"
           ],
-          "prompt": "Sam is kind. Mia is kind. What is the same?",
-          "evidence": "Sam is kind. Mia is kind.",
+          "prompt": "What is the same about Sam and Mia?",
+          "evidence": "Sam shares the crayons. Mia shares the blocks.",
           "answer_type": "tap-choice",
           "choices": [
             {
               "id": "kind",
-              "label": "They are both kind",
+              "label": "They both share",
               "emoji": "😊"
             },
             {

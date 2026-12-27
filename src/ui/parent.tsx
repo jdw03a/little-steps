@@ -394,6 +394,14 @@ export function ParentScreen({
         />
         Show the practice helper (marks answers right or not yet)
       </label>
+      <label className="check">
+        <input
+          type="checkbox"
+          checked={settings.show_prompts !== false}
+          onChange={(event) => onSettings({ ...settings, show_prompts: event.target.checked })}
+        />
+        Show the prompt in writing
+      </label>
       <div className="parent-actions">
         <button type="button" className="secondary" onClick={() => download(`little-steps-${profile.nickname}.json`, JSON.stringify(db, null, 2), "application/json")}>
           Export JSON

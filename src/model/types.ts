@@ -169,6 +169,8 @@ export interface Settings {
   unit_retry_days: number;
   /** When on, a defeated monster shows a small cartoon splat. When off, it falls with stars. */
   cartoonBlood: boolean;
+  /** Show the spoken prompt as text. On by default. Listening items that would reveal the answer stay hidden. */
+  show_prompts: boolean;
 }
 
 export interface Database {
@@ -205,5 +207,6 @@ export function defaultSettings(): Settings {
     unit_pass_percent: 80,
     unit_retry_days: 1,
     cartoonBlood: true,
+    show_prompts: true,
   };
 }

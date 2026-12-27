@@ -3,7 +3,8 @@ import type { Content } from "../content/types";
 import { speakParts, stopSpeech } from "../audio/player";
 import { hashSeed } from "../engine/rng";
 import { applyAttempt, finalizePrereqCheck, finalizeReview, scoreValue } from "../engine/mastery";
-import { applyPracticeResult, applyUnitResult, scoreUnitTest, unitTestPassed } from "../engine/path";
+import { abandonUnitTest, applyPracticeResult, applyUnitResult, scoreUnitTest, unitTestPassed } from "../engine/path";
+import { answerPhrases, containsPhrase } from "../engine/visibleAnswer";
 import { generateItem } from "../engine/generate";
 import { grade } from "../engine/grade";
 import { isTooFast, shouldOfferBreak } from "../engine/session";
@@ -14,6 +15,14 @@ import { profileToday } from "../model/profile";
 import { AnswerArea, Stimulus } from "./activity";
 import { BattleCutscene, MonsterAsk, heroSprites, monsterBubble } from "./battle";
 import { bossFor, grantChallengeGold, grantFirstPass, monsterFor } from "../engine/quest";
+
+function showPromptText(item: Item, enabled: boolean): boolean {
+  if (!enabled) return item.promptVisibility === "stem" || item.promptVisibility === "print";
+  if (item.promptVisibility === "stem" || item.promptVisibility === "print") return true;
+  const answerBits = answerPhrases(item);
+  if (answerBits.some((phrase) => phrase.length > 1 && containsPhrase(item.promptText, phrase))) return false;
+  return true;
+}
 
 function RevealedSentence({ text }: { text: string }) {
   const words = text.trim().split(/\s+/);
@@ -76,6 +85,9 @@ export function SessionScreen({
   const [highlight, setHighlight] = useState(-1);
   const [audioDone, setAudioDone] = useState(false);
   const [breakAsk, setBreakAsk] = useState(false);
+  const [stopAsk, setStopAsk] = useState(false);
+  const [pairMisses, setPairMisses] = useState(0);
+  const [hintLine, setHintLine] = useState("");
   const [cutscene, setCutscene] = useState<null | { passed: boolean; done: () => void }>(null);
   const started = useRef(Date.now());
 
@@ -102,6 +114,8 @@ export function SessionScreen({
     setReduced(profile.live?.kind === "lesson");
     setHighlight(-1);
     setAudioDone(false);
+    setPairMisses(0);
+    setHintLine("");
     started.current = Date.now();
   }, [live?.id, live?.index]);
 
@@ -201,14 +215,14 @@ export function SessionScreen({
       review_tallies: { ...session.review_tallies },
       answered: challenge ? session.answered : session.answered + 1,
       correct: session.correct + (!challenge && correct ? 1 : 0),
-      stars: session.stars + (!challenge && correct ? 1 : 0),
+      stars: session.stars + (!challenge ? pointValue : 0),
       misses_in_a_row: correct ? 0 : session.misses_in_a_row + 1,
       index: session.index + 1,
       points: challenge ? [...(session.points ?? [])] : [...(session.points ?? []), pointValue],
       missed: !challenge && pointValue < 1 && step.module_id ? [...(session.missed ?? []), step.module_id] : [...(session.missed ?? [])],
       challenge_ok: session.challenge_ok || (challenge && correct),
     };
-    if (!challenge && correct) next = { ...next, stars_total: next.stars_total + 1 };
+    if (!challenge && pointValue > 0) next = { ...next, stars_total: next.stars_total + pointValue };
     if (step.review) {
       const tally = { ...(liveNext.review_tallies[step.skill_id] ?? { correct: 0, total: 0 }) };
       tally.correct += correct ? 1 : 0;
@@ -251,6 +265,16 @@ export function SessionScreen({
     onChange({ ...next, live: liveNext });
     setFeedback(null);
   }
+
+  useEffect(() => {
+    if (!live) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [live]);
 
   useEffect(() => {
     if (!live?.deadline_ms) return;
@@ -349,6 +373,7 @@ export function SessionScreen({
   function playHint() {
     setHints(1);
     const action = item?.hints[0]?.action;
+    setHintLine(action === "show-answer-with-audio" ? "Hint: look at the answer after you try." : "Hint: listen again, then look carefully.");
     if (action === "reduce-choices") setReduced(true);
     if (action === "count-along-animation") setHighlight(0);
     if (!item) return;
@@ -370,9 +395,11 @@ export function SessionScreen({
           ▶ Hear it
         </button>
         <div className="dots" aria-label="Progress">
-          {live.queue.slice(0, 20).map((_, index) => (
-            <span key={index} className={index < live.index ? "dot-pip done" : index === live.index ? "dot-pip now" : "dot-pip"} />
-          ))}
+          {live.queue.slice(0, 20).map((_, index) => {
+            const point = live.points?.[index];
+            const state = index === live.index ? "now" : index < live.index ? (point === 0 ? "miss" : "done") : "";
+            return <span key={index} className={`dot-pip ${state}`.trim()} />;
+          })}
         </div>
         <div className="star-count" aria-label={`${live.stars} stars`}>
           ★ {live.stars}
@@ -388,11 +415,12 @@ export function SessionScreen({
       {live.deadline_ms ? <SunTimer startedMs={live.started_ms} minutes={settings.unit_test_minutes || content.rules.unit_test.minutes} /> : null}
       {live.kind === "lesson" ? <p className="easier">Try it with me.</p> : null}
       {planned.reason === "challenge" || item.challenge ? <p className="challenge-banner" data-testid="challenge-banner">Challenge!</p> : null}
-      {item.promptVisibility === "stem" || item.promptVisibility === "print" ? (
+      {showPromptText(item, settings.show_prompts !== false) ? (
         <p className="prompt" data-testid="prompt">{item.promptText}</p>
       ) : (
         <p className="sr-only" data-testid="prompt">{item.promptText}</p>
       )}
+      {hintLine ? <p className="hint-callout" data-testid="hint-callout">{hintLine}</p> : null}
       {item.easier ? <p className="easier">Let us try an easier one.</p> : null}
       {item.reveal && hints > 0 ? (
         <p className="reveal-line">
@@ -413,8 +441,16 @@ export function SessionScreen({
         showCorrect={feedback === "show" || (feedback === "good" && item.answerType === "build-sentence")}
         hinted={hints > 0}
         cueReady={audioDone}
+        missCount={pairMisses}
         onMiss={item.answerType === "match-pairs" ? () => {
+          const nextMisses = pairMisses + 1;
+          setPairMisses(nextMisses);
           setHints(1);
+          if (nextMisses >= content.rules.hints_retries.max_tries) setFeedback("show");
+          else {
+            setTryNo(2);
+            setFeedback("retry");
+          }
           if (settings.sound) void speakParts([{ text: "Not that one. Try another." }], content.audioById, settings.audio_rate);
         } : undefined}
         onActive={item.answerType === "match-pairs" && settings.sound ? (text) => void speakParts([{ text: `Match this one. ${text}` }], content.audioById, settings.audio_rate) : undefined}
@@ -424,10 +460,32 @@ export function SessionScreen({
         <button type="button" className="secondary" onClick={playHint}>
           Hint
         </button>
-        <button type="button" className="texty" onClick={onExit}>
+        <button type="button" className="texty" data-testid="stop-button" onClick={() => setStopAsk(true)}>
           Stop
         </button>
       </div>
+      {stopAsk ? (
+        <div className="feedback retry" data-testid="stop-confirm">
+          <p>Stop this game?</p>
+          <button type="button" className="secondary" onClick={() => setStopAsk(false)}>Keep playing</button>
+          <button
+            type="button"
+            className="primary"
+            data-testid="stop-confirm-yes"
+            onClick={() => {
+              const current = profileRef.current;
+              const session = current.live;
+              if (session?.kind === "unit-test" && session.unit_id && !session.parentTest) {
+                const progress = abandonUnitTest(current.units[session.unit_id], today, settings.unit_retry_days);
+                onChange({ ...current, live: null, units: { ...current.units, [session.unit_id]: progress } });
+              }
+              onExit();
+            }}
+          >
+            Stop
+          </button>
+        </div>
+      ) : null}
       {feedback === "retry" ? <div className="feedback retry">{item.answerType === "trace" ? "Try tracing right along the dotted line!" : "Not quite. Try one more time."}</div> : null}
       {feedback === "good" ? (
         <div className="feedback good">

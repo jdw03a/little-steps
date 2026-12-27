@@ -26,6 +26,8 @@ import { profileToday } from "../model/profile";
 export function PathHome({
   settings,
   content,
+  profile,
+  onResume,
   onPick,
   onProgress,
   onHero,
@@ -33,6 +35,8 @@ export function PathHome({
 }: {
   settings: Settings;
   content: Content;
+  profile?: { live?: { kind: string } | null };
+  onResume?: () => void;
   onPick: (subject: "Math" | "Reading" | "Logic") => void;
   onProgress: () => void;
   onHero: () => void;
@@ -45,6 +49,11 @@ export function PathHome({
   return (
     <div className="screen" data-testid="path-home">
       <h1>What shall we play?</h1>
+      {profile?.live && onResume ? (
+        <button type="button" className="play" data-testid="resume-session" onClick={onResume}>
+          Resume
+        </button>
+      ) : null}
       <div className="path-pick">
         <button
           type="button"
@@ -231,7 +240,7 @@ export function MapScreen({
                         {progress?.challenge_badge ? <span className="challenge-badge" data-testid="challenge-badge">⚡</span> : null}
                         {progress?.tested_out ? <span className="tested-out" data-testid="tested-out">🔍</span> : null}
                       </span>
-                      <span>{mod.format_label}</span>
+                      <span>{node.state === "locked" ? "🔒 " : ""}{mod.format_label}</span>
                     </button>
                   </div>
                   </div>
@@ -306,6 +315,10 @@ export function MapScreen({
       void speakParts([{ text: message }], content.audioById, settings.audio_rate);
       setNote(message);
       onLocked(message);
+      return;
+    }
+    if (profile.live?.kind === "unit-test" && profile.live.unit_id === unitId) {
+      onStart(profile.live);
       return;
     }
     if (node.state === "rest") {
