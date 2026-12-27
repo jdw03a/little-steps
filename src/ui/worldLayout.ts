@@ -24,33 +24,73 @@ export interface UnitNode {
   y: number;
 }
 
-export const WORLD_W = 3400;
-export const WORLD_H = 1900;
+export const WORLD_W = 2880;
+export const WORLD_H = 1620;
 
-export const BOSS_POINTS: Point[] = [
-  { x: 1080, y: 900 },
-  { x: 1690, y: 860 },
-  { x: 2300, y: 840 },
-  { x: 2920, y: 820 },
-];
-
-const START: Record<Realm, Point> = {
-  Reading: { x: 260, y: 430 },
-  Math: { x: 280, y: 980 },
-  Logic: { x: 280, y: 1480 },
+const REALM_BOSSES: Record<Realm, Point[]> = {
+  Math: [
+    { x: 1123, y: 713 },
+    { x: 1584, y: 729 },
+    { x: 2016, y: 794 },
+    { x: 2563, y: 842 },
+  ],
+  Reading: [
+    { x: 346, y: 713 },
+    { x: 1094, y: 664 },
+    { x: 1814, y: 697 },
+    { x: 2506, y: 729 },
+  ],
+  Logic: [
+    { x: 259, y: 632 },
+    { x: 1008, y: 680 },
+    { x: 1670, y: 632 },
+    { x: 2477, y: 632 },
+  ],
 };
 
-const WAYPOINT_Y: Record<Realm, number[]> = {
-  Reading: [360, 400, 350, 410],
-  Math: [980, 940, 900, 880],
-  Logic: [1500, 1460, 1520, 1470],
+const TRAILS: Record<Realm, Point[]> = {
+  Math: [
+    { x: 225, y: 1553 }, { x: 270, y: 1350 }, { x: 315, y: 1170 }, { x: 394, y: 968 },
+    { x: 473, y: 698 }, { x: 585, y: 563 }, { x: 720, y: 518 }, { x: 833, y: 608 },
+    { x: 923, y: 765 }, { x: 1013, y: 878 }, { x: 1125, y: 911 }, { x: 1204, y: 1001 },
+    { x: 1294, y: 1103 }, { x: 1395, y: 1148 }, { x: 1496, y: 1058 }, { x: 1586, y: 934 },
+    { x: 1688, y: 1046 }, { x: 1800, y: 1148 }, { x: 1913, y: 1080 }, { x: 2025, y: 945 },
+    { x: 2138, y: 1080 }, { x: 2250, y: 1148 }, { x: 2385, y: 1058 }, { x: 2498, y: 968 },
+    { x: 2565, y: 900 }, { x: 2563, y: 842 },
+  ],
+  Reading: [
+    { x: 225, y: 1463 }, { x: 270, y: 1260 }, { x: 338, y: 968 }, { x: 349, y: 1125 },
+    { x: 394, y: 1226 }, { x: 495, y: 1204 }, { x: 585, y: 1181 }, { x: 698, y: 1114 },
+    { x: 810, y: 1013 }, { x: 945, y: 968 }, { x: 1103, y: 911 }, { x: 1193, y: 1046 },
+    { x: 1294, y: 1125 }, { x: 1440, y: 1046 }, { x: 1620, y: 968 }, { x: 1823, y: 911 },
+    { x: 1924, y: 1046 }, { x: 2048, y: 1125 }, { x: 2205, y: 1058 }, { x: 2340, y: 990 },
+    { x: 2453, y: 934 }, { x: 2520, y: 889 }, { x: 2506, y: 729 },
+  ],
+  Logic: [
+    { x: 225, y: 1260 }, { x: 180, y: 1058 }, { x: 259, y: 821 }, { x: 315, y: 1013 },
+    { x: 416, y: 1125 }, { x: 563, y: 1159 }, { x: 698, y: 1080 }, { x: 833, y: 945 },
+    { x: 1013, y: 844 }, { x: 1103, y: 1024 }, { x: 1215, y: 1193 }, { x: 1350, y: 1260 },
+    { x: 1508, y: 1215 }, { x: 1620, y: 1024 }, { x: 1676, y: 844 }, { x: 1778, y: 1046 },
+    { x: 1901, y: 1193 }, { x: 2025, y: 1283 }, { x: 2160, y: 1136 }, { x: 2295, y: 968 },
+    { x: 2475, y: 821 }, { x: 2477, y: 632 },
+  ],
 };
 
 export const REALM_LABELS: { subject: Realm; text: string; x: number; y: number }[] = [
-  { subject: "Reading", text: "Story Woods", x: 420, y: 250 },
-  { subject: "Math", text: "Number Wilds", x: 420, y: 760 },
-  { subject: "Logic", text: "Puzzle Peaks", x: 420, y: 1680 },
+  { subject: "Reading", text: "Story Woods", x: 80, y: 80 },
+  { subject: "Math", text: "Number Wilds", x: 80, y: 80 },
+  { subject: "Logic", text: "Puzzle Peaks", x: 80, y: 80 },
 ];
+
+export function bossPoints(subject: Realm): Point[] {
+  return REALM_BOSSES[subject];
+}
+
+export function realmArtUrl(subject: Realm, base = import.meta.env.BASE_URL): string {
+  const file = subject === "Math" ? "realm-number-wilds-bg.jpg" : subject === "Reading" ? "realm-story-woods-bg.jpg" : "realm-puzzle-peaks-bg.jpg";
+  const prefix = base.endsWith("/") ? base : `${base}/`;
+  return `${prefix}art/maps/${file}`;
+}
 
 export function mapArtUrl(file: string, base = import.meta.env.BASE_URL): string {
   const prefix = base.endsWith("/") ? base : `${base}/`;
@@ -67,27 +107,23 @@ export function hubRealm(plaque: "story-woods" | "puzzle-peaks" | "number-wilds"
   return "Math";
 }
 
-export function realmPath(subject: Realm): Cubic[] {
+function polylineToCubics(points: Point[]): Cubic[] {
   const curves: Cubic[] = [];
-  let from = START[subject];
-  BOSS_POINTS.forEach((boss, index) => {
-    const midX = (from.x + boss.x) / 2;
-    const wayY = WAYPOINT_Y[subject][index] ?? boss.y;
+  for (let index = 0; index < points.length - 1; index++) {
+    const p0 = points[index]!;
+    const p3 = points[index + 1]!;
     curves.push({
-      p0: from,
-      p1: { x: from.x + 140, y: wayY },
-      p2: { x: midX, y: wayY },
-      p3: { x: midX + 40, y: (wayY + boss.y) / 2 },
+      p0,
+      p1: { x: p0.x + (p3.x - p0.x) * 0.35, y: p0.y + (p3.y - p0.y) * 0.2 },
+      p2: { x: p0.x + (p3.x - p0.x) * 0.65, y: p0.y + (p3.y - p0.y) * 0.8 },
+      p3,
     });
-    curves.push({
-      p0: { x: midX + 40, y: (wayY + boss.y) / 2 },
-      p1: { x: boss.x - 180, y: boss.y },
-      p2: { x: boss.x - 70, y: boss.y },
-      p3: boss,
-    });
-    from = boss;
-  });
+  }
   return curves;
+}
+
+export function realmPath(subject: Realm): Cubic[] {
+  return polylineToCubics(TRAILS[subject]);
 }
 
 export function pathD(curves: Cubic[]): string {
@@ -143,23 +179,28 @@ export function pointOnPath(curves: Cubic[], fraction: number): Point {
 }
 
 export function quarterSegment(subject: Realm, quarter: number): Cubic[] {
-  return realmPath(subject).slice((quarter - 1) * 2, quarter * 2);
+  const path = realmPath(subject);
+  const size = Math.ceil(path.length / 4);
+  return path.slice((quarter - 1) * size, quarter * size);
 }
 
-export function layoutUnitNodes(content: Content): UnitNode[] {
+export function layoutUnitNodes(content: Content, subject?: Realm): UnitNode[] {
   const nodes: UnitNode[] = [];
   const placed = new Set<string>();
-  for (const subject of ["Reading", "Math", "Logic"] as Realm[]) {
-    for (const quarter of [1, 2, 3, 4]) {
-      const units = quarterUnits(content.units, quarter).filter((unit) => unit.subject === subject && !placed.has(unit.id));
-      const segment = quarterSegment(subject, quarter);
-      units.forEach((unit, index) => {
-        placed.add(unit.id);
-        const fraction = units.length === 1 ? 0.42 : 0.06 + (index / (units.length - 1)) * 0.78;
-        const point = pointOnPath(segment, fraction);
-        nodes.push({ unitId: unit.id, title: unit.name, subject, quarter, x: point.x, y: point.y });
-      });
-    }
+  const realms = subject ? [subject] : (["Reading", "Math", "Logic"] as Realm[]);
+  for (const realm of realms) {
+    const units = content.units.filter((unit) => unit.subject === realm).sort((a, b) => a.order - b.order);
+    const path = realmPath(realm);
+    units.forEach((unit, index) => {
+      if (placed.has(unit.id)) return;
+      placed.add(unit.id);
+      const fraction = units.length === 1 ? 0.2 : 0.08 + (index / (units.length - 1)) * 0.78;
+      const point = pointOnPath(path, fraction);
+      const quarter = quarterUnits(content.units, 1).some((item) => item.id === unit.id) ? 1
+        : quarterUnits(content.units, 2).some((item) => item.id === unit.id) ? 2
+        : quarterUnits(content.units, 3).some((item) => item.id === unit.id) ? 3 : 4;
+      nodes.push({ unitId: unit.id, title: unit.name, subject: realm, quarter, x: point.x, y: point.y });
+    });
   }
   return nodes;
 }

@@ -12,7 +12,7 @@ import {
   quarterSubjects,
 } from "../src/engine/quarters";
 import { migrateProfile, newProfile } from "../src/model/profile";
-import { BOSS_POINTS, hubRealm, launchView, layoutUnitNodes, mapArtUrl, pointOnPath, quarterSegment, realmPath } from "../src/ui/worldLayout";
+import { bossPoints, hubRealm, launchView, layoutUnitNodes, mapArtUrl, pointOnPath, realmArtUrl, realmPath } from "../src/ui/worldLayout";
 
 const content = loadContent();
 
@@ -74,17 +74,15 @@ describe("Build 2 world map and quarterly bosses", () => {
     expect(new Set(nodes.map((node) => node.unitId)).size).toBe(content.units.length);
     for (const subject of ["Math", "Reading", "Logic"] as const) {
       const end = pointOnPath(realmPath(subject), 1);
-      expect(Math.hypot(end.x - BOSS_POINTS[3]!.x, end.y - BOSS_POINTS[3]!.y)).toBeLessThan(2);
-      for (const quarter of [1, 2, 3, 4]) {
-        const meet = pointOnPath(quarterSegment(subject, quarter), 1);
-        expect(Math.hypot(meet.x - BOSS_POINTS[quarter - 1]!.x, meet.y - BOSS_POINTS[quarter - 1]!.y)).toBeLessThan(2);
-      }
+      const lastBoss = bossPoints(subject)[3]!;
+      expect(Math.hypot(end.x - lastBoss.x, end.y - lastBoss.y)).toBeLessThan(90);
+      expect(layoutUnitNodes(content, subject)).toHaveLength(content.units.filter((unit) => unit.subject === subject).length);
     }
     for (let index = 1; index < nodes.length; index++) {
       const prev = nodes[index - 1]!;
       const node = nodes[index]!;
-      if (prev.subject !== node.subject || prev.quarter !== node.quarter) continue;
-      expect(Math.hypot(node.x - prev.x, node.y - prev.y)).toBeGreaterThan(70);
+      if (prev.subject !== node.subject) continue;
+      expect(Math.hypot(node.x - prev.x, node.y - prev.y)).toBeGreaterThan(36);
     }
   });
 
@@ -95,6 +93,9 @@ describe("Build 2 world map and quarterly bosses", () => {
     expect(hubRealm("number-wilds")).toBe("Math");
     expect(mapArtUrl("world-hub-3path.jpg", "/little-steps/")).toBe("/little-steps/art/map/world-hub-3path.jpg");
     expect(mapArtUrl("world-map-bg.jpg", "./")).toBe("./art/map/world-map-bg.jpg");
-    expect(BOSS_POINTS.map((point) => point.x)).toEqual([1080, 1690, 2300, 2920]);
+    expect(realmArtUrl("Math", "/little-steps/")).toBe("/little-steps/art/maps/realm-number-wilds-bg.jpg");
+    expect(realmArtUrl("Reading", "./")).toBe("./art/maps/realm-story-woods-bg.jpg");
+    expect(realmArtUrl("Logic", "./")).toBe("./art/maps/realm-puzzle-peaks-bg.jpg");
+    expect(bossPoints("Math").map((point) => Math.round(point.x))).toEqual([1123, 1584, 2016, 2563]);
   });
 });

@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Content } from "../content/types";
 import { starsFor, unitOpen } from "../engine/path";
-import { bossByQuarter, quarterModulesComplete, quarterOpen, QUARTER_BOSSES } from "../engine/quarters";
+import { bossByQuarter, missingBossGear, quarterModulesComplete, quarterOpen, QUARTER_BOSSES } from "../engine/quarters";
 import type { Profile, Settings } from "../model/types";
 import { battleArtUrl, battleLoadout, heroPoseFile } from "../battle/catalog";
 import {
-  BOSS_POINTS,
   REALM_LABELS,
   WORLD_H,
   WORLD_W,
+  bossPoints,
   layoutUnitNodes,
-  mapArtUrl,
   nextPlayableModule,
   pathD,
+  realmArtUrl,
   realmPath,
   unitNodeState,
   type Realm,
@@ -40,10 +40,12 @@ export function WorldMapScreen({
   onShop: () => void;
   onParent: () => void;
 }) {
-  const nodes = useMemo(() => layoutUnitNodes(content), [content]);
+  const realm = focusSubject ?? "Math";
+  const nodes = useMemo(() => layoutUnitNodes(content, realm), [content, realm]);
   const [zoom, setZoom] = useState<"path" | "world">("path");
   const [selected, setSelected] = useState<string | null>(null);
-  const [heroAt, setHeroAt] = useState(() => activeUnitId(content, profile, nodes, focusSubject));
+  const [hover, setHover] = useState<{ text: string; x: number; y: number } | null>(null);
+  const [heroAt, setHeroAt] = useState(() => activeUnitId(content, profile, nodes, realm));
   const scroller = useRef<HTMLDivElement | null>(null);
   const [fit, setFit] = useState(0.36);
   const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
@@ -71,13 +73,17 @@ export function WorldMapScreen({
     box.scrollTo({ left: Math.max(0, node.x - box.clientWidth / 2), top: Math.max(0, node.y - box.clientHeight / 2), behavior: "smooth" });
   }, [heroAt, nodes, zoom]);
 
-  const card = selectedNode ? cardModel(content, profile, selectedNode) : null;
-  const cardPos = selectedNode && hero ? placeCard(selectedNode, hero) : null;
+  const activeNode = nodes.find((node) => node.unitId === heroAt) ?? null;
+  const cardNode = selectedNode ?? activeNode;
+  const card = cardNode ? cardModel(content, profile, cardNode) : null;
+  const cardPos = cardNode && hero ? placeCard(cardNode, hero) : null;
+  const bosses = bossPoints(realm);
 
   return (
     <div className="world-map" data-testid="world-map">
       <header className="world-hud">
-        <button type="button" className="secondary" data-testid="world-hub-back" onClick={onBack}>World Hub</button>
+        <button type="button" className="secondary" data-testid="world-hub-back" onClick={onBack}>← World Map</button>
+        <strong className="realm-title">{REALM_LABELS.find((label) => label.subject === realm)?.text}</strong>
         <button type="button" className="secondary" data-testid="zoom-toggle" onClick={() => { setSelected(null); setZoom((value) => (value === "path" ? "world" : "path")); }}>
           {zoom === "path" ? "Whole World" : "Path View"}
         </button>
@@ -103,39 +109,49 @@ export function WorldMapScreen({
         }}
         onPointerUp={() => { drag.current = null; }}
         onPointerLeave={() => { drag.current = null; }}
+        onWheel={(event) => {
+          const box = scroller.current;
+          if (!box) return;
+          box.scrollLeft += event.deltaX || event.deltaY;
+          box.scrollTop += event.deltaY;
+        }}
       >
         <div className="world-scale" style={{ width: zoom === "world" ? WORLD_W * fit : WORLD_W, height: zoom === "world" ? WORLD_H * fit : WORLD_H }}>
           <div className="world-canvas" style={{ width: WORLD_W, height: WORLD_H, transform: zoom === "world" ? `scale(${fit})` : undefined }}>
-            <WorldArt />
-            {REALM_LABELS.map((label) => (
-              <div key={label.subject} className={`realm-banner realm-${label.subject.toLowerCase()}`} style={{ left: label.x, top: label.y }}>
-                {label.text}
-              </div>
-            ))}
+            <WorldArt realm={realm} />
             {nodes.map((node) => {
               const state = stateOf(content, profile, node);
+              const current = node.unitId === heroAt;
               return (
                 <button
                   key={node.unitId}
                   type="button"
-                  className={`world-node node-${state}`}
+                  className={`world-node node-${state}${current ? " node-current" : ""}`}
                   data-testid={`world-node-${state}`}
                   data-unit={node.unitId}
                   style={{ left: node.x, top: node.y }}
                   aria-label={node.title}
+                  title={node.title}
+                  onMouseEnter={() => setHover({ text: node.title, x: node.x, y: node.y })}
+                  onMouseLeave={() => setHover(null)}
+                  onFocus={() => setHover({ text: node.title, x: node.x, y: node.y })}
+                  onBlur={() => setHover(null)}
                   onClick={() => {
                     setSelected(node.unitId);
                     if (state !== "locked") setHeroAt(node.unitId);
                   }}
                 >
-                  {state === "locked" ? "🔒" : state === "completed" ? "★" : ""}
+                  {state === "locked" ? "" : state === "completed" ? "★" : ""}
                 </button>
               );
             })}
             {QUARTER_BOSSES.map((boss, index) => {
               const open = quarterOpen(profile, content.units, boss.quarter);
               const done = profile.quest?.quarterBosses?.[boss.id]?.defeated;
-              const point = BOSS_POINTS[index]!;
+              const point = bosses[index]!;
+              const missing = missingBossGear(profile.quest, boss);
+              const gate = done ? "defeated" : !open || missing.length ? "locked" : "ready";
+              const tip = `${boss.bossName} · ${gate}`;
               return (
                 <button
                   key={boss.id}
@@ -143,32 +159,41 @@ export function WorldMapScreen({
                   className={`boss-landmark${done ? " done" : ""}${open ? "" : " locked"}`}
                   data-testid={`boss-landmark-${boss.quarter}`}
                   style={{ left: point.x, top: point.y }}
+                  title={tip}
+                  aria-label={tip}
+                  onMouseEnter={() => setHover({ text: tip, x: point.x, y: point.y })}
+                  onMouseLeave={() => setHover(null)}
+                  onFocus={() => setHover({ text: tip, x: point.x, y: point.y })}
+                  onBlur={() => setHover(null)}
                   onClick={() => onBoss(boss.quarter)}
                 >
                   <span className="boss-castle" aria-hidden="true">{done ? "👑" : "🏰"}</span>
-                  <strong>{boss.dungeonName}</strong>
                 </button>
               );
             })}
             {hero ? (
-              <img
-                className="world-hero"
-                data-testid="world-hero"
-                src={battleArtUrl(heroPoseFile(loadout.style, "idle"))}
-                alt=""
-                style={{ left: hero.x - 36, top: hero.y - 108 }}
-              />
+              <>
+                <img
+                  className="world-hero"
+                  data-testid="world-hero"
+                  src={battleArtUrl(heroPoseFile(loadout.style, "idle"))}
+                  alt=""
+                  style={{ left: hero.x + 28, top: hero.y - 78 }}
+                />
+                {loadout.fox ? (
+                  <img className="world-fox" data-testid="world-fox" src={battleArtUrl("fox-idle.png")} alt="" style={{ left: hero.x + 88, top: hero.y - 36 }} />
+                ) : null}
+              </>
             ) : null}
-            {selectedNode && card && cardPos ? (
-              <div className="node-card" data-testid="node-card" style={{ left: cardPos.x, top: cardPos.y }}>
+            {hover ? <div className="node-tip" data-testid="node-tip" style={{ left: hover.x, top: hover.y - 78 }}>{hover.text}</div> : null}
+            {cardNode && card && cardPos ? (
+              <div className="node-card play-callout" data-testid="node-card" style={{ left: cardPos.x, top: cardPos.y }}>
                 <strong>{card.unitTitle}</strong>
                 <span data-testid="node-card-module">{card.moduleTitle}</span>
-                <span data-testid="node-card-stars">{"★".repeat(card.stars)}{"☆".repeat(3 - card.stars)}</span>
-                <span>+{card.gold} Gold</span>
                 {card.locked ? (
                   <em>Locked</em>
                 ) : (
-                  <button type="button" className="primary" data-testid="node-play" onClick={() => onChoose(card.moduleId)}>Play</button>
+                  <button type="button" className="primary" data-testid="node-play" onClick={() => onChoose(card.moduleId)}>PLAY!</button>
                 )}
               </div>
             ) : null}
@@ -207,44 +232,36 @@ function cardModel(content: Content, profile: Profile, node: UnitNode) {
 
 function placeCard(node: UnitNode, hero: UnitNode) {
   const width = 250;
-  const height = 176;
-  const heroBox = { x: hero.x - 40, y: hero.y - 112, w: 96, h: 112 };
+  const height = 148;
+  const heroBox = { x: hero.x + 20, y: hero.y - 86, w: 140, h: 100 };
   const candidates = [
-    { x: node.x + 52, y: node.y - height - 20 },
-    { x: node.x + 52, y: node.y + 44 },
-    { x: node.x - width - 52, y: node.y - height - 20 },
-    { x: node.x - width - 52, y: node.y + 44 },
+    { x: node.x - width / 2, y: node.y - height - 36 },
+    { x: node.x + 56, y: node.y - height - 20 },
+    { x: node.x - width - 56, y: node.y - height - 20 },
+    { x: node.x - width / 2, y: node.y + 48 },
   ];
   const clear = (box: { x: number; y: number }) => {
     const x = Math.max(16, Math.min(WORLD_W - width - 16, box.x));
     const y = Math.max(16, Math.min(WORLD_H - height - 16, box.y));
     const hitsHero = x < heroBox.x + heroBox.w && x + width > heroBox.x && y < heroBox.y + heroBox.h && y + height > heroBox.y;
-    const hitsLabel = REALM_LABELS.some((label) => x < label.x + 240 && x + width > label.x && y < label.y + 52 && y + height > label.y);
-    return hitsHero || hitsLabel ? null : { x, y };
+    return hitsHero ? null : { x, y };
   };
   for (const candidate of candidates) {
     const placed = clear(candidate);
     if (placed) return placed;
   }
-  return { x: Math.max(16, Math.min(WORLD_W - width - 16, node.x + 52)), y: Math.max(16, node.y + 120) };
+  return { x: Math.max(16, Math.min(WORLD_W - width - 16, node.x - width / 2)), y: Math.max(16, node.y - height - 36) };
 }
 
-function WorldArt() {
+function WorldArt({ realm }: { realm: Realm }) {
   return (
     <>
-      <img className="world-bg" src={mapArtUrl("world-map-bg.jpg")} alt="" />
+      <img className="world-bg" src={realmArtUrl(realm)} alt="" />
       <svg className="world-art" viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} aria-hidden="true">
-        <Road subject="Reading" color="#d9ffe8" />
-        <Road subject="Math" color="#ffe7b0" />
-        <Road subject="Logic" color="#efe6ff" />
+        <path d={pathD(realmPath(realm))} fill="none" stroke="#fff4e5" strokeWidth="8" strokeLinecap="round" strokeDasharray="14 16" opacity="0.55" />
       </svg>
     </>
   );
-}
-
-function Road({ subject, color }: { subject: Realm; color: string }) {
-  const d = pathD(realmPath(subject));
-  return <path d={d} fill="none" stroke={color} strokeWidth="10" strokeLinecap="round" strokeDasharray="16 18" opacity="0.72" />;
 }
 
 export function quarterReadyMessage(content: Content, profile: Profile, quarter: number): string | null {

@@ -221,5 +221,10 @@ for (const file of ["world-hub-3path.jpg", "world-map-bg.jpg"]) {
   try { statSync(join(mapDir, file)); }
   catch { errs.push(["missing map art", file]); }
 }
+const realmDir = join(here, "..", "public", "art", "maps");
+for (const file of ["realm-number-wilds-bg.jpg", "realm-story-woods-bg.jpg", "realm-puzzle-peaks-bg.jpg"]) {
+  try { statSync(join(realmDir, file)); }
+  catch { errs.push(["missing realm map", file]); }
+}
 console.log(errs.length ? "ERRORS" : "all checks passed", errs);
 process.exit(errs.length ? 1 : 0);

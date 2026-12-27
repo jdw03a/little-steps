@@ -33,7 +33,7 @@ type View =
   | { name: "home" }
   | { name: "progress" }
   | { name: "map"; subject: Subject }
-  | { name: "boss-gate"; quarter: number; preview?: boolean; parentProfile?: Profile }
+  | { name: "boss-gate"; quarter: number; subject?: Subject; preview?: boolean; parentProfile?: Profile }
   | { name: "choice"; moduleId: string; subject: Subject }
   | { name: "concept"; lessonId: string; subject: Subject }
   | { name: "lesson"; moduleId: string; subject: Subject }
@@ -225,7 +225,7 @@ export function App() {
             rememberChild(view.subject, moduleId);
             setView({ name: "choice", moduleId, subject: view.subject });
           }}
-          onBoss={(quarter) => setView({ name: "boss-gate", quarter })}
+          onBoss={(quarter) => setView({ name: "boss-gate", quarter, subject: view.subject })}
           onShop={() => setView({ name: "shop" })}
           onParent={() => (pinOk ? setView({ name: "parent" }) : setView({ name: "pin", next: "parent" }))}
         />
@@ -266,10 +266,10 @@ export function App() {
               return;
             }
             updateProfile(child.id, (current) => ({ ...current, live }));
-            setView({ name: "session", subject: "Math" });
+            setView({ name: "session", subject: view.subject ?? "Math" });
           }}
           onArmory={() => setView({ name: "shop" })}
-          onBack={() => setView(view.preview ? { name: "parent" } : { name: "map", subject: "Math" })}
+          onBack={() => setView(view.preview ? { name: "parent" } : { name: "map", subject: view.subject ?? "Math" })}
         />
       ) : null}
       {view.name === "choice" && profile ? (
@@ -363,7 +363,7 @@ export function App() {
               return;
             }
             if (outcome.kind === "unit-test" && outcome.quarter) {
-              setView({ name: "map", subject: "Math" });
+              setView({ name: "map", subject: view.subject });
               return;
             }
             if (outcome.kind === "unit-test" && outcome.unitId) {
