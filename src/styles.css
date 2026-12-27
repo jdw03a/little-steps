@@ -543,7 +543,7 @@ input[type="text"], input:not([type]), select, #nick {
 .world-node.node-available { background: #f5b82e; box-shadow: inset 0 8px 0 rgba(255,255,255,0.35), 0 6px 0 #b87a10; }
 .world-node.node-current { background: #f5b82e; box-shadow: 0 0 0 8px rgba(245, 184, 46, 0.7), inset 0 8px 0 rgba(255,255,255,0.35), 0 6px 0 #b87a10; animation: node-glow 1.4s ease-in-out infinite; }
 .world-node.node-locked { background: #8a99ad; box-shadow: inset 0 8px 0 rgba(255,255,255,0.18), 0 6px 0 #4a5568; }
-.world-fox { position: absolute; width: 64px; height: 64px; object-fit: contain; z-index: 4; pointer-events: none; }
+.world-fox { position: absolute; width: 64px; height: 64px; object-fit: contain; z-index: 4; pointer-events: none; transform: translate(-20%, -100%); }
 .node-tip { position: absolute; z-index: 8; transform: translate(-50%, -100%); background: #fff4e5; color: #243044; border: 3px solid #243044; border-radius: 12px; padding: 6px 10px; font-weight: 800; white-space: nowrap; pointer-events: none; }
 .play-callout { text-align: center; overflow: visible; }
 .play-callout::after {
@@ -589,7 +589,7 @@ input[type="text"], input:not([type]), select, #nick {
 .boss-castle { display: block; font-size: 2.1rem; line-height: 1; }
 .boss-landmark.locked { opacity: 0.55; }
 .boss-landmark.done { background: #f5b82e; }
-.world-hero { position: absolute; width: 92px; height: 92px; object-fit: contain; z-index: 4; transition: left 0.7s ease, top 0.7s ease; pointer-events: none; }
+.world-hero { position: absolute; width: 92px; height: 92px; object-fit: contain; z-index: 4; pointer-events: none; transform: translate(-50%, -100%); }
 .node-card { position: absolute; z-index: 6; width: 250px; background: #fff4e5; color: #243044; border: 3px solid #243044; border-radius: 18px; padding: 12px; display: grid; gap: 6px; overflow: visible; }
 .node-card .primary { background: #e25b12; color: white; font-weight: 800; }
 .boss-gate {
@@ -679,5 +679,5 @@ input[type="text"], input:not([type]), select, #nick {
   .world-hero { width: 72px; height: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .boss-cutout { animation: none; }
+  .boss-cutout, .world-hero, .world-fox, .world-node.node-current { animation: none; transition: none; }
 }

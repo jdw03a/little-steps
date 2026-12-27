@@ -12,7 +12,7 @@ import {
   quarterSubjects,
 } from "../src/engine/quarters";
 import { migrateProfile, newProfile } from "../src/model/profile";
-import { bossPoints, hubRealm, launchView, layoutUnitNodes, mapArtUrl, pointOnPath, realmArtUrl, realmPath } from "../src/ui/worldLayout";
+import { bossPoints, hubRealm, launchView, layoutUnitNodes, mapArtUrl, realmArtUrl } from "../src/ui/worldLayout";
 
 const content = loadContent();
 
@@ -73,10 +73,8 @@ describe("Build 2 world map and quarterly bosses", () => {
     expect(nodes).toHaveLength(content.units.length);
     expect(new Set(nodes.map((node) => node.unitId)).size).toBe(content.units.length);
     for (const subject of ["Math", "Reading", "Logic"] as const) {
-      const end = pointOnPath(realmPath(subject), 1);
-      const lastBoss = bossPoints(subject)[3]!;
-      expect(Math.hypot(end.x - lastBoss.x, end.y - lastBoss.y)).toBeLessThan(90);
       expect(layoutUnitNodes(content, subject)).toHaveLength(content.units.filter((unit) => unit.subject === subject).length);
+      expect(bossPoints(subject)).toHaveLength(4);
     }
     for (let index = 1; index < nodes.length; index++) {
       const prev = nodes[index - 1]!;
@@ -96,6 +94,6 @@ describe("Build 2 world map and quarterly bosses", () => {
     expect(realmArtUrl("Math", "/little-steps/")).toBe("/little-steps/art/maps/realm-number-wilds-bg.jpg");
     expect(realmArtUrl("Reading", "./")).toBe("./art/maps/realm-story-woods-bg.jpg");
     expect(realmArtUrl("Logic", "./")).toBe("./art/maps/realm-puzzle-peaks-bg.jpg");
-    expect(bossPoints("Math").map((point) => Math.round(point.x))).toEqual([710, 1273, 1610, 1626]);
+    expect(bossPoints("Math").map((point) => Math.round(point.x))).toEqual([725, 990, 1270, 1615]);
   });
 });

@@ -1,5 +1,6 @@
 import type { Content, LearningUnit } from "../content/types";
 import { quarterUnits } from "../engine/quarters";
+import verifiedPaths from "./verified-paths.json";
 
 export type Realm = "Math" | "Reading" | "Logic";
 
@@ -22,91 +23,33 @@ export interface UnitNode {
   quarter: number;
   x: number;
   y: number;
+  nx: number;
+  ny: number;
 }
 
-export const WORLD_W = 1800;
-export const WORLD_H = 1012;
+interface RealmTrail {
+  subject: Realm;
+  polyline_px: Point[];
+  polyline_norm: Point[];
+  t_start: number;
+  t_end: number;
+  sample_nodes_px: Point[];
+  bosses_px: Point[];
+  bosses_norm: Point[];
+}
 
-const REALM_BOSSES: Record<Realm, Point[]> = {
-  Math: [
-    { x: 710, y: 461 },
-    { x: 1273, y: 481 },
-    { x: 1610, y: 503 },
-    { x: 1626, y: 531 },
-  ],
-  Reading: [
-    { x: 214, y: 461 },
-    { x: 683, y: 419 },
-    { x: 1133, y: 430 },
-    { x: 1572, y: 495 },
-  ],
-  Logic: [
-    { x: 162, y: 410 },
-    { x: 630, y: 422 },
-    { x: 1043, y: 405 },
-    { x: 1552, y: 419 },
-  ],
+export const WORLD_W = verifiedPaths.canvas.width;
+export const WORLD_H = verifiedPaths.canvas.height;
+
+const REALM_KEYS: Record<Realm, keyof typeof verifiedPaths.realms> = {
+  Math: "number-wilds",
+  Reading: "story-woods",
+  Logic: "puzzle-peaks",
 };
 
-const TRAILS: Record<Realm, Point[]> = {
-  Math: [
-    { x: 157.5, y: 1000.8 }, { x: 158.9, y: 961.4 }, { x: 161.7, y: 922.0 }, { x: 165.9, y: 882.7 },
-    { x: 174.4, y: 846.1 }, { x: 191.2, y: 815.2 }, { x: 216.6, y: 792.7 }, { x: 247.5, y: 778.7 },
-    { x: 281.2, y: 767.4 }, { x: 317.8, y: 759.0 }, { x: 354.4, y: 750.6 }, { x: 390.9, y: 739.3 },
-    { x: 421.9, y: 719.6 }, { x: 444.4, y: 688.7 }, { x: 461.2, y: 652.2 }, { x: 472.5, y: 612.8 },
-    { x: 478.1, y: 573.5 }, { x: 475.3, y: 534.1 }, { x: 464.1, y: 494.8 }, { x: 450.0, y: 455.4 },
-    { x: 441.6, y: 416.0 }, { x: 444.4, y: 376.7 }, { x: 458.4, y: 340.1 }, { x: 483.8, y: 309.2 },
-    { x: 514.7, y: 283.9 }, { x: 551.2, y: 264.2 }, { x: 587.8, y: 253.0 }, { x: 624.4, y: 255.8 },
-    { x: 655.3, y: 275.5 }, { x: 677.8, y: 306.4 }, { x: 694.7, y: 343.0 }, { x: 705.9, y: 382.3 },
-    { x: 711.6, y: 424.5 }, { x: 714.4, y: 466.6 }, { x: 714.4, y: 508.8 }, { x: 717.2, y: 551.0 },
-    { x: 722.8, y: 593.1 }, { x: 734.1, y: 632.5 }, { x: 756.6, y: 666.2 }, { x: 790.3, y: 688.7 },
-    { x: 832.5, y: 702.8 }, { x: 877.5, y: 708.4 }, { x: 922.5, y: 705.6 }, { x: 967.5, y: 697.2 },
-    { x: 1012.5, y: 694.3 }, { x: 1057.5, y: 700.0 }, { x: 1102.5, y: 708.4 }, { x: 1147.5, y: 702.8 },
-    { x: 1186.9, y: 683.1 }, { x: 1220.6, y: 657.8 }, { x: 1248.8, y: 635.3 }, { x: 1271.2, y: 624.1 },
-    { x: 1290.9, y: 640.9 }, { x: 1316.2, y: 666.2 }, { x: 1350.0, y: 688.7 }, { x: 1389.4, y: 702.8 },
-    { x: 1431.6, y: 711.2 }, { x: 1473.8, y: 711.2 }, { x: 1513.1, y: 702.8 }, { x: 1546.9, y: 685.9 },
-    { x: 1572.2, y: 660.6 }, { x: 1591.9, y: 632.5 }, { x: 1605.9, y: 601.6 }, { x: 1614.4, y: 570.7 },
-    { x: 1617.2, y: 539.7 }, { x: 1620.0, y: 567.8 }, { x: 1628.4, y: 601.6 }, { x: 1639.7, y: 635.3 },
-    { x: 1642.5, y: 669.0 }, { x: 1634.1, y: 700.0 }, { x: 1622.8, y: 671.9 }, { x: 1620.0, y: 635.3 },
-    { x: 1622.8, y: 598.8 }, { x: 1625.6, y: 567.8 },
-  ],
-  Reading: [
-    { x: 278.4, y: 1000.8 }, { x: 281.2, y: 961.4 }, { x: 281.2, y: 922.0 }, { x: 275.6, y: 882.7 },
-    { x: 261.6, y: 846.1 }, { x: 239.1, y: 815.2 }, { x: 219.4, y: 787.1 }, { x: 216.6, y: 770.2 },
-    { x: 241.9, y: 764.6 }, { x: 278.4, y: 761.8 }, { x: 317.8, y: 759.0 }, { x: 357.2, y: 756.2 },
-    { x: 396.6, y: 753.4 }, { x: 435.9, y: 747.8 }, { x: 472.5, y: 736.5 }, { x: 500.6, y: 714.0 },
-    { x: 520.3, y: 685.9 }, { x: 537.2, y: 657.8 }, { x: 559.7, y: 635.3 }, { x: 590.6, y: 621.3 },
-    { x: 627.2, y: 612.8 }, { x: 666.6, y: 607.2 }, { x: 705.9, y: 607.2 }, { x: 742.5, y: 615.6 },
-    { x: 776.2, y: 632.5 }, { x: 810.0, y: 649.4 }, { x: 846.6, y: 652.2 }, { x: 883.1, y: 638.1 },
-    { x: 919.7, y: 621.3 }, { x: 959.1, y: 612.8 }, { x: 998.4, y: 610.0 }, { x: 1037.8, y: 612.8 },
-    { x: 1077.2, y: 621.3 }, { x: 1116.6, y: 635.3 }, { x: 1155.9, y: 652.2 }, { x: 1195.3, y: 671.9 },
-    { x: 1234.7, y: 691.5 }, { x: 1274.1, y: 705.6 }, { x: 1313.4, y: 711.2 }, { x: 1352.8, y: 705.6 },
-    { x: 1392.2, y: 691.5 }, { x: 1428.8, y: 671.9 }, { x: 1462.5, y: 652.2 }, { x: 1496.2, y: 635.3 },
-    { x: 1527.2, y: 624.1 }, { x: 1552.5, y: 615.6 }, { x: 1569.4, y: 604.4 }, { x: 1572.2, y: 567.8 },
-    { x: 1572.2, y: 531.3 },
-  ],
-  Logic: [
-    { x: 250.3, y: 747.8 }, { x: 227.8, y: 714.0 }, { x: 202.5, y: 677.5 }, { x: 180.0, y: 640.9 },
-    { x: 165.9, y: 604.4 }, { x: 160.3, y: 567.8 }, { x: 160.3, y: 531.3 }, { x: 163.1, y: 494.8 },
-    { x: 180.0, y: 483.5 }, { x: 219.4, y: 483.5 }, { x: 264.4, y: 486.3 }, { x: 309.4, y: 489.1 },
-    { x: 354.4, y: 491.9 }, { x: 399.4, y: 494.8 }, { x: 444.4, y: 497.6 }, { x: 489.4, y: 500.4 },
-    { x: 534.4, y: 500.4 }, { x: 579.4, y: 497.6 }, { x: 613.1, y: 489.1 }, { x: 635.6, y: 500.4 },
-    { x: 649.7, y: 528.5 }, { x: 660.9, y: 562.2 }, { x: 683.4, y: 587.5 }, { x: 720.0, y: 573.5 },
-    { x: 765.0, y: 545.4 }, { x: 815.6, y: 528.5 }, { x: 866.2, y: 522.9 }, { x: 916.9, y: 525.7 },
-    { x: 967.5, y: 534.1 }, { x: 1009.7, y: 551.0 }, { x: 1040.6, y: 579.1 }, { x: 1060.3, y: 618.4 },
-    { x: 1071.6, y: 660.6 }, { x: 1077.2, y: 702.8 }, { x: 1071.6, y: 744.9 }, { x: 1051.9, y: 781.5 },
-    { x: 1018.1, y: 806.8 }, { x: 973.1, y: 823.7 }, { x: 922.5, y: 829.3 }, { x: 871.9, y: 823.7 },
-    { x: 826.9, y: 806.8 }, { x: 790.3, y: 778.7 }, { x: 767.8, y: 742.1 }, { x: 759.4, y: 702.8 },
-    { x: 767.8, y: 663.4 }, { x: 790.3, y: 626.9 }, { x: 824.1, y: 593.1 }, { x: 866.2, y: 565.0 },
-    { x: 914.1, y: 542.5 }, { x: 964.7, y: 525.7 }, { x: 1012.5, y: 511.6 }, { x: 1043.4, y: 500.4 },
-    { x: 1063.1, y: 522.9 }, { x: 1080.0, y: 562.2 }, { x: 1091.2, y: 604.4 }, { x: 1096.9, y: 646.6 },
-    { x: 1094.1, y: 688.7 }, { x: 1082.8, y: 728.1 }, { x: 1094.1, y: 767.4 }, { x: 1130.6, y: 789.9 },
-    { x: 1181.2, y: 801.2 }, { x: 1231.9, y: 798.4 }, { x: 1279.7, y: 781.5 }, { x: 1321.9, y: 753.4 },
-    { x: 1358.4, y: 719.6 }, { x: 1392.2, y: 683.1 }, { x: 1425.9, y: 646.6 }, { x: 1459.7, y: 612.8 },
-    { x: 1493.4, y: 581.9 }, { x: 1524.4, y: 553.8 }, { x: 1546.9, y: 525.7 }, { x: 1555.3, y: 494.8 },
-    { x: 1552.5, y: 461.0 },
-  ],
-};
+function trailFor(subject: Realm): RealmTrail {
+  return verifiedPaths.realms[REALM_KEYS[subject]] as RealmTrail;
+}
 
 export const REALM_LABELS: { subject: Realm; text: string; x: number; y: number }[] = [
   { subject: "Reading", text: "Story Woods", x: 80, y: 80 },
@@ -115,7 +58,11 @@ export const REALM_LABELS: { subject: Realm; text: string; x: number; y: number 
 ];
 
 export function bossPoints(subject: Realm): Point[] {
-  return REALM_BOSSES[subject];
+  return trailFor(subject).bosses_norm.map((point) => ({ x: point.x * WORLD_W, y: point.y * WORLD_H }));
+}
+
+export function bossNormPoints(subject: Realm): Point[] {
+  return trailFor(subject).bosses_norm;
 }
 
 export function realmArtUrl(subject: Realm, base = import.meta.env.BASE_URL): string {
@@ -154,8 +101,82 @@ function polylineToCubics(points: Point[]): Cubic[] {
   return curves;
 }
 
+export function realmPolyline(subject: Realm): Point[] {
+  return trailFor(subject).polyline_px;
+}
+
 export function realmPath(subject: Realm): Cubic[] {
-  return polylineToCubics(TRAILS[subject]);
+  return polylineToCubics(realmPolyline(subject));
+}
+
+function polylineLengths(points: Point[]): { lengths: number[]; total: number } {
+  const lengths: number[] = [];
+  let total = 0;
+  for (let index = 1; index < points.length; index++) {
+    const prev = points[index - 1]!;
+    const point = points[index]!;
+    const length = Math.hypot(point.x - prev.x, point.y - prev.y);
+    lengths.push(length);
+    total += length;
+  }
+  return { lengths, total };
+}
+
+/** Point at a 0–1 fraction of the painted polyline's arc length. */
+export function pointOnPolyline(points: Point[], fraction: number): Point {
+  if (points.length === 0) return { x: 0, y: 0 };
+  if (points.length === 1) return points[0]!;
+  const { lengths, total } = polylineLengths(points);
+  let remaining = Math.max(0, Math.min(1, fraction)) * total;
+  for (let index = 0; index < lengths.length; index++) {
+    const length = lengths[index]!;
+    if (remaining > length && index < lengths.length - 1) {
+      remaining -= length;
+      continue;
+    }
+    const start = points[index]!;
+    const end = points[index + 1]!;
+    const local = length === 0 ? 0 : remaining / length;
+    return { x: start.x + (end.x - start.x) * local, y: start.y + (end.y - start.y) * local };
+  }
+  return points[points.length - 1]!;
+}
+
+export function nearestFraction(points: Point[], target: Point): number {
+  const { lengths, total } = polylineLengths(points);
+  let best = 0;
+  let bestDist = Number.POSITIVE_INFINITY;
+  let walked = 0;
+  for (let index = 0; index < lengths.length; index++) {
+    const start = points[index]!;
+    const end = points[index + 1]!;
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+    const span = dx * dx + dy * dy;
+    const local = span === 0 ? 0 : Math.max(0, Math.min(1, ((target.x - start.x) * dx + (target.y - start.y) * dy) / span));
+    const point = { x: start.x + dx * local, y: start.y + dy * local };
+    const dist = Math.hypot(target.x - point.x, target.y - point.y);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = total === 0 ? 0 : (walked + lengths[index]! * local) / total;
+    }
+    walked += lengths[index]!;
+  }
+  return best;
+}
+
+/** Points along the painted path from one spot to another, following curves and bridges. */
+export function walkRoute(subject: Realm, from: Point, to: Point): Point[] {
+  const points = realmPolyline(subject);
+  const startT = nearestFraction(points, from);
+  const endT = nearestFraction(points, to);
+  const samples = Math.max(8, Math.ceil(Math.abs(endT - startT) * 80));
+  const route: Point[] = [];
+  for (let step = 0; step <= samples; step++) {
+    const t = startT + (endT - startT) * (step / samples);
+    route.push(pointOnPolyline(points, t));
+  }
+  return route;
 }
 
 function cubicPoint(curve: Cubic, t: number): Point {
@@ -211,22 +232,37 @@ export function quarterSegment(subject: Realm, quarter: number): Cubic[] {
   return path.slice((quarter - 1) * size, quarter * size);
 }
 
+function withNorm(point: Point): Point & { nx: number; ny: number } {
+  return { x: point.x, y: point.y, nx: point.x / WORLD_W, ny: point.y / WORLD_H };
+}
+
+/** Sample nodes when the unit count matches the approved preview; otherwise space units by arc length. */
+export function trailStops(subject: Realm, count: number): Array<Point & { nx: number; ny: number }> {
+  const trail = trailFor(subject);
+  if (count === trail.sample_nodes_px.length) return trail.sample_nodes_px.map(withNorm);
+  const stops: Array<Point & { nx: number; ny: number }> = [];
+  for (let index = 0; index < count; index++) {
+    const fraction = count === 1 ? (trail.t_start + trail.t_end) / 2 : trail.t_start + (index / (count - 1)) * (trail.t_end - trail.t_start);
+    stops.push(withNorm(pointOnPolyline(trail.polyline_px, fraction)));
+  }
+  return stops;
+}
+
 export function layoutUnitNodes(content: Content, subject?: Realm): UnitNode[] {
   const nodes: UnitNode[] = [];
   const placed = new Set<string>();
   const realms = subject ? [subject] : (["Reading", "Math", "Logic"] as Realm[]);
   for (const realm of realms) {
     const units = content.units.filter((unit) => unit.subject === realm).sort((a, b) => a.order - b.order);
-    const path = realmPath(realm);
+    const stops = trailStops(realm, units.length);
     units.forEach((unit, index) => {
       if (placed.has(unit.id)) return;
       placed.add(unit.id);
-      const fraction = units.length === 1 ? 0.2 : 0.08 + (index / (units.length - 1)) * 0.78;
-      const point = pointOnPath(path, fraction);
+      const point = stops[index] ?? stops[stops.length - 1]!;
       const quarter = quarterUnits(content.units, 1).some((item) => item.id === unit.id) ? 1
         : quarterUnits(content.units, 2).some((item) => item.id === unit.id) ? 2
         : quarterUnits(content.units, 3).some((item) => item.id === unit.id) ? 3 : 4;
-      nodes.push({ unitId: unit.id, title: unit.name, subject: realm, quarter, x: point.x, y: point.y });
+      nodes.push({ unitId: unit.id, title: unit.name, subject: realm, quarter, x: point.x, y: point.y, nx: point.nx, ny: point.ny });
     });
   }
   return nodes;

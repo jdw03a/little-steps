@@ -8,11 +8,14 @@ import {
   REALM_LABELS,
   WORLD_H,
   WORLD_W,
+  bossNormPoints,
   bossPoints,
   layoutUnitNodes,
   nextPlayableModule,
   realmArtUrl,
   unitNodeState,
+  walkRoute,
+  type Point,
   type Realm,
   type UnitNode,
 } from "./worldLayout";
@@ -50,6 +53,9 @@ export function WorldMapScreen({
   const loadout = battleLoadout(profile.quest);
   const hero = nodes.find((node) => node.unitId === heroAt) ?? nodes[0];
   const selectedNode = nodes.find((node) => node.unitId === selected) ?? null;
+  const [heroPos, setHeroPos] = useState<Point>(() => (hero ? { x: hero.x, y: hero.y } : { x: 0, y: 0 }));
+  const heroPosRef = useRef(heroPos);
+  heroPosRef.current = heroPos;
 
   useEffect(() => {
     const box = scroller.current;
@@ -71,11 +77,53 @@ export function WorldMapScreen({
     box.scrollTo({ left: Math.max(0, node.x - box.clientWidth / 2), top: Math.max(0, node.y - box.clientHeight / 2), behavior: "smooth" });
   }, [heroAt, nodes, zoom]);
 
+  useEffect(() => {
+    const target = nodes.find((node) => node.unitId === heroAt);
+    if (!target) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const from = heroPosRef.current;
+    if (reduce || Math.hypot(target.x - from.x, target.y - from.y) < 1) {
+      const next = { x: target.x, y: target.y };
+      heroPosRef.current = next;
+      setHeroPos(next);
+      return;
+    }
+    const route = walkRoute(realm, from, target);
+    const lengths = route.slice(1).map((point, index) => Math.hypot(point.x - route[index]!.x, point.y - route[index]!.y));
+    const total = lengths.reduce((sum, length) => sum + length, 0);
+    const duration = Math.min(1800, Math.max(480, total * 0.85));
+    const started = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - started) / duration);
+      let remaining = t * total;
+      let point = route[route.length - 1]!;
+      for (let index = 0; index < lengths.length; index++) {
+        const length = lengths[index]!;
+        if (remaining > length && index < lengths.length - 1) {
+          remaining -= length;
+          continue;
+        }
+        const start = route[index]!;
+        const end = route[index + 1]!;
+        const local = length === 0 ? 0 : remaining / length;
+        point = { x: start.x + (end.x - start.x) * local, y: start.y + (end.y - start.y) * local };
+        break;
+      }
+      heroPosRef.current = point;
+      setHeroPos(point);
+      if (t < 1) frame = window.requestAnimationFrame(tick);
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [heroAt, nodes, realm]);
+
   const activeNode = nodes.find((node) => node.unitId === heroAt) ?? null;
   const cardNode = selectedNode ?? activeNode;
   const card = cardNode ? cardModel(content, profile, cardNode) : null;
   const cardPos = cardNode ? placeCard(cardNode) : null;
-  const bosses = bossPoints(realm);
+  const bosses = bossNormPoints(realm);
+  const bossPixels = bossPoints(realm);
 
   return (
     <div className="world-map" data-testid="world-map">
@@ -127,7 +175,7 @@ export function WorldMapScreen({
                   className={`world-node node-${state}${current ? " node-current" : ""}`}
                   data-testid={`world-node-${state}`}
                   data-unit={node.unitId}
-                  style={{ left: node.x, top: node.y }}
+                  style={{ left: `${node.nx * 100}%`, top: `${node.ny * 100}%` }}
                   aria-label={node.title}
                   title={node.title}
                   onMouseEnter={() => setHover({ text: node.title, x: node.x, y: node.y })}
@@ -147,6 +195,7 @@ export function WorldMapScreen({
               const open = quarterOpen(profile, content.units, boss.quarter);
               const done = profile.quest?.quarterBosses?.[boss.id]?.defeated;
               const point = bosses[index]!;
+              const pixel = bossPixels[index]!;
               const missing = missingBossGear(profile.quest, boss);
               const gate = done ? "defeated" : !open || missing.length ? "locked" : "ready";
               const tip = `${boss.bossName} · ${gate}`;
@@ -156,12 +205,12 @@ export function WorldMapScreen({
                   type="button"
                   className={`boss-landmark${done ? " done" : ""}${open ? "" : " locked"}`}
                   data-testid={`boss-landmark-${boss.quarter}`}
-                  style={{ left: point.x, top: point.y }}
+                  style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }}
                   title={tip}
                   aria-label={tip}
-                  onMouseEnter={() => setHover({ text: tip, x: point.x, y: point.y })}
+                  onMouseEnter={() => setHover({ text: tip, x: pixel.x, y: pixel.y })}
                   onMouseLeave={() => setHover(null)}
-                  onFocus={() => setHover({ text: tip, x: point.x, y: point.y })}
+                  onFocus={() => setHover({ text: tip, x: pixel.x, y: pixel.y })}
                   onBlur={() => setHover(null)}
                   onClick={() => onBoss(boss.quarter)}
                 >
@@ -176,10 +225,10 @@ export function WorldMapScreen({
                   data-testid="world-hero"
                   src={battleArtUrl(heroPoseFile(loadout.style, "idle"))}
                   alt=""
-                  style={{ left: hero.x + 40, top: hero.y - 86 }}
+                  style={{ left: `${(heroPos.x / WORLD_W) * 100}%`, top: `${(heroPos.y / WORLD_H) * 100}%` }}
                 />
                 {loadout.fox ? (
-                  <img className="world-fox" data-testid="world-fox" src={battleArtUrl("fox-idle.png")} alt="" style={{ left: hero.x + 108, top: hero.y - 40 }} />
+                  <img className="world-fox" data-testid="world-fox" src={battleArtUrl("fox-idle.png")} alt="" style={{ left: `${((heroPos.x + 52) / WORLD_W) * 100}%`, top: `${(heroPos.y / WORLD_H) * 100}%` }} />
                 ) : null}
               </>
             ) : null}
