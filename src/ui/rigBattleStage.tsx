@@ -37,6 +37,8 @@ export function RigBattleStage({
   failedRef.current = onLoadFailed;
   const soundRef = useRef(sound);
   soundRef.current = sound;
+  const outcomeRef = useRef(outcome);
+  outcomeRef.current = outcome;
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -61,7 +63,7 @@ export function RigBattleStage({
           if (cancelled) return;
           const t = Math.min(duration, (now - start) / 1000);
           const state = evaluateChoreography(mode, t);
-          const labels = rigCaptions(mode, t, outcome);
+          const labels = rigCaptions(mode, t, outcomeRef.current);
           state.caption = labels.caption;
           state.styleNote = labels.styleNote;
           cues.forEach((cue, index) => {
@@ -87,7 +89,7 @@ export function RigBattleStage({
       cancelled = true;
       cancelAnimationFrame(raf);
     };
-  }, [outcome, runId]);
+  }, [outcome.result, outcome.threeStar, runId]);
 
   return (
     <canvas

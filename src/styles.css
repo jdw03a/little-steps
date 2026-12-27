@@ -481,7 +481,7 @@ input[type="text"], input:not([type]), select, #nick {
 }
 .hero-portrait { display: flex; justify-content: center; margin: 4px 0 8px; }
 .hero-portrait img { width: 72px; height: 72px; object-fit: contain; }
-.battle-cutscene { display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 78vh; padding: 56px 12px 16px; position: relative; }
+.battle-cutscene { display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 78vh; padding: 88px 12px 16px; position: relative; }
 .battle-canvas { width: min(100%, 880px); height: auto; border: 3px solid #243044; border-radius: 18px; background: #243044; }
 .battle-canvas.rig-battle { width: min(100%, 960px); }
 .mute-toggle { position: absolute; top: 12px; left: 12px; }

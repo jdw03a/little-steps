@@ -137,18 +137,17 @@ export function drawHeroRig(ctx, heroImg, heroState, showPivots = false) {
     const shinAbsDeg = thighDeg - shinDeg;
     const [ax, ay, shinRot] = limbEnd(kx, ky, shinAbsDeg, SHIN_LEN);
 
-    const thighW = P.thigh.w * 0.42 * S;
-    const thighH = P.thigh.h * 0.38 * S;
-    const bootW = P.boot.w * 0.46 * S;
-    const bootH = P.boot.h * 0.46 * S;
+    const thighW = P.thigh.w * 0.46 * S;
+    const thighH = P.thigh.h * 0.50 * S;
+    const bootW = P.boot.w * 0.48 * S;
+    const bootH = P.boot.h * 0.50 * S;
 
     ctx.save();
     if (isFar) ctx.filter = "brightness(0.84)";
-    // Thigh overlaps both hip (ay=0.14) and knee (extends past kx,ky)
-    drawPart(ctx, heroImg, P.thigh, hx, hy, thighRot, thighW, thighH, 0.5, 0.14);
-    // Boot anchored at knee/top-cuff (ax=0.38, ay=0.16) so cuff overlaps thigh knee cap cleanly!
+    // Longer thigh/boot overlap keeps jumps and kneels from looking detached.
+    drawPart(ctx, heroImg, P.thigh, hx, hy, thighRot, thighW, thighH, 0.5, 0.08);
     const bootRot = shinRot * 0.55;
-    drawPart(ctx, heroImg, P.boot, kx, ky - 2 * S, bootRot, bootW, bootH, 0.36, 0.18);
+    drawPart(ctx, heroImg, P.boot, kx, ky - 2 * S, bootRot, bootW, bootH, 0.36, 0.10);
     ctx.filter = "none";
     ctx.restore();
 

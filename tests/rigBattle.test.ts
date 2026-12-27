@@ -47,6 +47,8 @@ describe("illustrated rig combat", () => {
     expect(rigArtUrl("skel-atlas.png", "./")).toBe("./art/battle/rig/skel-atlas.png");
     expect(rigStageSource).toContain("rigArtUrl(\"hero-atlas.png\")");
     expect(rigStageSource).toContain("rigArtUrl(\"skel-atlas.png\")");
+    expect(rigStageSource).toContain("[outcome.result, outcome.threeStar, runId]");
+    expect(battleStageSource).toContain("outcome.result, outcome.threeStar");
   });
 
   it("plays the approved win and loss timelines to a finished pose", () => {

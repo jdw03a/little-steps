@@ -132,7 +132,7 @@ export function BattleStage(props: {
   const [rigFailed, setRigFailed] = useState(false);
   useEffect(() => {
     setRigFailed(false);
-  }, [props.bossSrc, props.loadout, props.monster, props.preview, props.runId]);
+  }, [props.bossSrc, props.loadout.cloak, props.loadout.fox, props.loadout.style, props.loadout.weaponId, props.monster.id, props.preview, props.runId]);
   if (!rigFailed && canUseRigBattle(props)) {
     return <RigBattleStage {...props} onLoadFailed={() => setRigFailed(true)} />;
   }
@@ -389,7 +389,7 @@ function SpriteBattleStage({
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [bossSrc, loadout, monster, outcome, preview, runId]);
+  }, [bossSrc, loadout.cloak, loadout.fox, loadout.style, loadout.weaponId, monster.id, outcome.result, outcome.threeStar, preview, runId]);
 
   return <canvas ref={canvasRef} className="battle-canvas" width={preview ? PREVIEW_W : W} height={preview ? PREVIEW_H : H} data-testid={preview ? "combo-preview" : "battle-canvas"} />;
 }
