@@ -124,6 +124,7 @@ export function BattleStage({
   sound,
   preview = false,
   runId,
+  bossSrc,
   onFinished,
 }: {
   monster: MonsterConfig;
@@ -132,6 +133,7 @@ export function BattleStage({
   sound: boolean;
   preview?: boolean;
   runId: number;
+  bossSrc?: string;
   onFinished?: () => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -151,6 +153,11 @@ export function BattleStage({
       const img = new Image();
       img.src = battleArtUrl(file);
       images[file] = img;
+    }
+    if (bossSrc) {
+      const img = new Image();
+      img.src = bossSrc;
+      images.__boss = img;
     }
     const state = fresh(preview);
     const duration = preview ? 2.6 : 10.5;
@@ -360,7 +367,7 @@ export function BattleStage({
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [loadout, monster, outcome, preview, runId]);
+  }, [bossSrc, loadout, monster, outcome, preview, runId]);
 
   return <canvas ref={canvasRef} className="battle-canvas" width={preview ? PREVIEW_W : W} height={preview ? PREVIEW_H : H} data-testid={preview ? "combo-preview" : "battle-canvas"} />;
 }
@@ -422,8 +429,12 @@ function draw(
 
   const bob = Math.sin(now / 280) * 3;
   if (!preview) {
-    const enemyFile = state.enemyPose === "attack" ? monster.attack : state.enemyPose === "hurt" || state.enemyPose === "defeated" ? monster.hit : monster.idle;
-    drawSprite(ctx, images[enemyFile], state.enemyX, ground + 8 + bob * 0.3, 250, monster.baselineY, state.enemyAlpha);
+    if (images.__boss) {
+      drawSprite(ctx, images.__boss, state.enemyX, ground + 8 + bob * 0.3, 280, GROUND_BASELINE_Y, state.enemyAlpha);
+    } else {
+      const enemyFile = state.enemyPose === "attack" ? monster.attack : state.enemyPose === "hurt" || state.enemyPose === "defeated" ? monster.hit : monster.idle;
+      drawSprite(ctx, images[enemyFile], state.enemyX, ground + 8 + bob * 0.3, 250, monster.baselineY, state.enemyAlpha);
+    }
   }
   if (loadout.fox) {
     const foxFile = state.foxPose === "dash" ? "fox-dash.png" : state.foxPose === "attack" ? "fox-attack.png" : state.foxPose === "cheer" ? "fox-cheer.png" : "fox-idle.png";

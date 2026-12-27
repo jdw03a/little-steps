@@ -9,6 +9,8 @@ import { ProgressScreen } from "./progress";
 import { MapScreen } from "./trail";
 import { QUARTER_BOSSES } from "../engine/quarters";
 import { UnitList } from "./unitList";
+import { CombatPreviewList, CombatPreviewPlayer } from "./combatPreview";
+import type { CombatScene } from "./combatScenes";
 import type { Database, Profile, Settings } from "../model/types";
 import { profileToday } from "../model/profile";
 
@@ -51,6 +53,7 @@ export function ParentScreen({
   const [openDomain, setOpenDomain] = useState<string | null>("Math:CC");
   const [mapSubject, setMapSubject] = useState<"Math" | "Reading" | "Logic">(saved?.subject ?? "Math");
   const [tab, setTab] = useState<ParentTab>(saved?.tab ?? "map");
+  const [scene, setScene] = useState<CombatScene | null>(null);
   const profile = db.profiles.find((item) => item.id === profileId) ?? db.profiles[0];
   const today = profile ? profileToday(profile) : "";
   const settings = db.parent.settings;
@@ -116,6 +119,10 @@ export function ParentScreen({
     download(`little-steps-${profile.nickname}.csv`, lines.join("\n"), "text/csv");
   }
 
+  if (scene) {
+    return <CombatPreviewPlayer scene={scene} content={content} profile={profile} settings={settings} onBack={() => { setScene(null); setTab("scenes"); }} />;
+  }
+
   return (
     <div className="screen parent" data-testid="parent-dash">
       <header className="parent-head">
@@ -157,6 +164,9 @@ export function ParentScreen({
         </button>
         <button type="button" className={tab === "progress" ? "tab on" : "tab"} data-testid="parent-tab-progress" onClick={() => setTab("progress")}>
           Progress
+        </button>
+        <button type="button" className={tab === "scenes" ? "tab on" : "tab"} data-testid="parent-tab-scenes" onClick={() => setTab("scenes")}>
+          Scenes
         </button>
         <button type="button" className={tab === "settings" ? "tab on" : "tab"} data-testid="parent-tab-settings" onClick={() => setTab("settings")}>
           Settings
@@ -211,6 +221,7 @@ export function ParentScreen({
           />
         </>
       ) : null}
+      {tab === "scenes" ? <CombatPreviewList onPlay={(next) => { rememberParent({ tab: "scenes", subject: mapSubject, focusId: next.id }); setScene(next); }} /> : null}
       {tab === "progress" ? (
         <>
           <ProgressScreen

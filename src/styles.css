@@ -414,7 +414,11 @@ input[type="text"], input:not([type]), select, #nick {
 .lesson-caption { text-align: center; font-size: 1.35rem; font-weight: 700; min-height: 3.2rem; }
 .lesson-controls { display: flex; gap: 10px; align-items: center; }
 .lesson-scrub { flex: 1; }
-.parent-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.parent-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.combat-preview h2 { margin: 8px 0; }
+.combat-preview-group { margin: 16px 0; }
+.combat-preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.combat-preview-grid button { min-height: 52px; text-align: left; }
 .tab { min-height: 64px; border-radius: 18px; border: 3px solid #243044; background: #fff; font-weight: 800; }
 .tab.on { background: #243044; color: white; }
 .fold-controls { display: flex; gap: 10px; margin-bottom: 12px; }

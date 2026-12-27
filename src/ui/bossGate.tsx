@@ -20,6 +20,7 @@ export function BossGateScreen({
   settings,
   quarter,
   preview,
+  tauntOnly,
   blocked,
   onChange,
   onStart,
@@ -31,6 +32,7 @@ export function BossGateScreen({
   settings: Settings;
   quarter: number;
   preview?: boolean;
+  tauntOnly?: boolean;
   blocked?: string | null;
   onChange: (profile: Profile) => void;
   onStart: () => void;
@@ -51,7 +53,7 @@ export function BossGateScreen({
   return (
     <div className={`boss-gate boss-gate-q${boss.quarter}`} data-testid="boss-gate">
       <header className="world-hud">
-        <button type="button" className="secondary" onClick={onBack}>World Map</button>
+        <button type="button" className="secondary" onClick={onBack}>{tauntOnly ? "Back to previews" : "World Map"}</button>
         <h1>QUARTER {boss.quarter} BOSS — {boss.dungeonName.toUpperCase()}</h1>
       </header>
       <div className="boss-stage">
@@ -95,7 +97,9 @@ export function BossGateScreen({
         </ul>
         <p>+{boss.rewardGold} Gold{boss.isFinale ? " & Crown" : ""}</p>
         {blocked && !preview ? <p className="easier">{blocked}</p> : null}
-        {ready ? (
+        {tauntOnly ? (
+          <button type="button" className="primary" data-testid="taunt-done" onClick={onBack}>Back to previews</button>
+        ) : ready ? (
           <button
             type="button"
             className="primary"

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 export type SubjectName = "Math" | "Reading" | "Logic";
-export type ParentTab = "map" | "scores" | "progress" | "settings";
+export type ParentTab = "map" | "scores" | "progress" | "scenes" | "settings";
 
 export type ChildPlace = { subject: SubjectName; focusId: string };
 export type ParentPlace = { tab: ParentTab; subject: SubjectName; focusId: string };

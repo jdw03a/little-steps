@@ -327,7 +327,16 @@ export function SessionScreen({
   }, [now, live?.deadline_ms, live?.id]);
 
   if (cutscene && live && cutscene.quarter) {
-    return <BossVictory boss={bossByQuarter(cutscene.quarter)} passed={cutscene.passed} onDone={cutscene.done} />;
+    return (
+      <BossVictory
+        boss={bossByQuarter(cutscene.quarter)}
+        passed={cutscene.passed}
+        loadout={battleLoadout(profile.quest)}
+        settings={settings}
+        preview={!!live.parentTest}
+        onDone={cutscene.done}
+      />
+    );
   }
 
   if (cutscene && live) {
