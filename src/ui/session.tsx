@@ -4,7 +4,6 @@ import { speakParts, stopSpeech } from "../audio/player";
 import { hashSeed } from "../engine/rng";
 import { applyAttempt, finalizePrereqCheck, finalizeReview, scoreValue } from "../engine/mastery";
 import { abandonUnitTest, applyPracticeResult, applyUnitResult, scoreUnitTest, unitTestPassed } from "../engine/path";
-import { answerPhrases, containsPhrase } from "../engine/visibleAnswer";
 import { generateItem } from "../engine/generate";
 import { grade } from "../engine/grade";
 import { isTooFast, shouldOfferBreak } from "../engine/session";
@@ -15,14 +14,7 @@ import { profileToday } from "../model/profile";
 import { AnswerArea, Stimulus } from "./activity";
 import { BattleCutscene, MonsterAsk, heroSprites, monsterBubble } from "./battle";
 import { bossFor, grantChallengeGold, grantFirstPass, monsterFor } from "../engine/quest";
-
-function showPromptText(item: Item, enabled: boolean): boolean {
-  if (!enabled) return item.promptVisibility === "stem" || item.promptVisibility === "print";
-  if (item.promptVisibility === "stem" || item.promptVisibility === "print") return true;
-  const answerBits = answerPhrases(item);
-  if (answerBits.some((phrase) => phrase.length > 1 && containsPhrase(item.promptText, phrase))) return false;
-  return true;
-}
+import { showPromptText } from "./promptText";
 
 function RevealedSentence({ text }: { text: string }) {
   const words = text.trim().split(/\s+/);

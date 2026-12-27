@@ -12,6 +12,7 @@ import type { Item, ResponseBody } from "../engine/items";
 import type { Profile, Settings } from "../model/types";
 import { profileToday } from "../model/profile";
 import { AnswerArea, Stimulus } from "./activity";
+import { showPromptText } from "./promptText";
 
 export function UnitCheckScreen({
   content,
@@ -128,7 +129,7 @@ export function UnitCheckScreen({
           Stop
         </button>
       </header>
-      {item ? <CheckItem item={item} onAnswer={onAnswer} /> : null}
+      {item ? <CheckItem item={item} showPrompts={settings.show_prompts !== false} onAnswer={onAnswer} /> : null}
       {helper && item ? (
         <button type="button" data-testid="helper-right" onClick={() => onAnswer(correctResponse(item))}>
           Right
@@ -138,8 +139,16 @@ export function UnitCheckScreen({
   );
 }
 
-function CheckItem({ item, onAnswer }: { item: Item; onAnswer: (response: ResponseBody) => void }) {
-  const show = item.promptVisibility === "stem" || item.promptVisibility === "print";
+export function CheckItem({
+  item,
+  onAnswer,
+  showPrompts = true,
+}: {
+  item: Item;
+  onAnswer: (response: ResponseBody) => void;
+  showPrompts?: boolean;
+}) {
+  const show = showPromptText(item, showPrompts);
   return (
     <div>
       {show ? <p className="prompt" data-testid="prompt">{item.promptText}</p> : <p className="sr-only" data-testid="prompt">{item.promptText}</p>}

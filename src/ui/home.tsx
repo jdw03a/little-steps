@@ -12,6 +12,7 @@ import type { Profile, Settings } from "../model/types";
 import { AVATARS, profileToday } from "../model/profile";
 import { Picture } from "./picture";
 import { AnswerArea, Stimulus } from "./activity";
+import { showPromptText } from "./promptText";
 
 export function ProfilesScreen({
   profiles,
@@ -341,7 +342,11 @@ export function PlacementScreen({
         </button>
       </header>
       <p className="prompt">{note}</p>
-      {item.promptVisibility === "stem" || item.promptVisibility === "print" ? <p className="prompt">{item.promptText}</p> : null}
+      {showPromptText(item, settings.show_prompts !== false) ? (
+        <p className="prompt" data-testid="prompt">{item.promptText}</p>
+      ) : (
+        <p className="sr-only" data-testid="prompt">{item.promptText}</p>
+      )}
       {settings.sound ? null : null}
       <Stimulus item={item} />
       <AnswerArea item={item} onAnswer={onAnswer} />
