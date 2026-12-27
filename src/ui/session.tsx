@@ -397,7 +397,7 @@ export function SessionScreen({
         <div className="dots" aria-label="Progress">
           {live.queue.slice(0, 20).map((_, index) => {
             const point = live.points?.[index];
-            const state = index === live.index ? "now" : index < live.index ? (point === 0 ? "miss" : "done") : "";
+            const state = index === live.index ? "pip-now" : index < live.index ? (point === 0 ? "pip-miss" : "pip-done") : "";
             return <span key={index} className={`dot-pip ${state}`.trim()} />;
           })}
         </div>
