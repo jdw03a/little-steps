@@ -237,12 +237,12 @@ export function nextPlayableModule(unit: LearningUnit, complete: Record<string, 
 }
 
 export function unitNodeState(
-  unit: LearningUnit,
+  _unit: LearningUnit,
   openQuarter: boolean,
   unitIsOpen: boolean,
-  modules: Record<string, { complete?: boolean } | undefined>,
+  passed: boolean,
 ): "locked" | "available" | "completed" {
   if (!openQuarter || !unitIsOpen) return "locked";
-  if (unit.modules.every((id) => modules[id]?.complete)) return "completed";
+  if (passed) return "completed";
   return "available";
 }

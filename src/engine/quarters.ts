@@ -36,6 +36,21 @@ export function bossArtUrl(portrait: string, base = import.meta.env.BASE_URL): s
   return `${prefix}art/bosses/${file}`;
 }
 
+const BOSS_CUTOUTS: Record<number, string> = {
+  1: "boss-q1-crypt-warden-cutout.png",
+  2: "boss-q2-abyssal-shark-cutout.png",
+  3: "boss-q3-shadow-lion-cutout.png",
+  4: "boss-q4-obsidian-dragon-cutout.png",
+};
+
+export function bossCutoutFile(quarter: number): string {
+  return BOSS_CUTOUTS[quarter] ?? BOSS_CUTOUTS[1]!;
+}
+
+export function bossCutoutUrl(quarter: number, base = import.meta.env.BASE_URL): string {
+  return bossArtUrl(bossCutoutFile(quarter), base);
+}
+
 export function bossByQuarter(quarter: number): QuarterBoss {
   return QUARTER_BOSSES.find((boss) => boss.quarter === quarter) ?? QUARTER_BOSSES[0]!;
 }

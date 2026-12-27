@@ -1,4 +1,4 @@
-export type SfxName = "slash" | "bow" | "staff" | "fox" | "hit" | "victory" | "coin" | "pop" | "fire";
+export type SfxName = "slash" | "bow" | "staff" | "fox" | "hit" | "victory" | "coin" | "pop" | "fire" | "star";
 
 let shared: AudioContext | null = null;
 
@@ -49,7 +49,10 @@ export function playSfx(name: SfxName, enabled: boolean) {
       tone(ctx, 880, 1320, 0.08, "triangle", 0.07);
       tone(ctx, 1180, 1560, 0.1, "triangle", 0.06, 0.07);
     } else if (name === "pop") tone(ctx, 520, 760, 0.07, "sine", 0.06);
-    else if (name === "victory") {
+    else if (name === "star") {
+      tone(ctx, 784, 1175, 0.1, "triangle", 0.08);
+      tone(ctx, 1175, 1568, 0.16, "sine", 0.07, 0.08);
+    } else if (name === "victory") {
       tone(ctx, 523, 523, 0.14, "triangle", 0.08);
       tone(ctx, 659, 659, 0.14, "triangle", 0.08, 0.12);
       tone(ctx, 784, 988, 0.28, "triangle", 0.09, 0.24);

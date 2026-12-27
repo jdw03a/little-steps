@@ -1,7 +1,7 @@
 import type { LearningUnit, MasteryRules } from "../content/types";
 import type { ModuleProgress, Profile } from "../model/types";
 import { probeDecision, type ProbeTrial } from "./placement";
-import { fullStarPoints } from "./path";
+import { fullStarPoints, modulesComplete } from "./path";
 
 export const UNIT_CHECK_ITEM_CAP = 18;
 export const UNIT_CHECK_SKILL_CAP = 6;
@@ -60,5 +60,29 @@ export function applyUnitCheck(profile: Profile, unitId: string, knownModuleIds:
     ...profile,
     modules,
     unit_checks: { ...(profile.unit_checks ?? {}), [unitId]: { date: today, tested_out: testedOut } },
+  };
+}
+
+/** A pretest that clears every module also passes the unit, so the realm node can turn gold. */
+export function passUnitIfModulesComplete(
+  profile: Profile,
+  unit: LearningUnit,
+): { profile: Profile; newlyPassed: boolean } {
+  if (profile.units[unit.id]?.passed) return { profile, newlyPassed: false };
+  if (!modulesComplete(unit, profile.modules)) return { profile, newlyPassed: false };
+  const prev = profile.units[unit.id];
+  return {
+    newlyPassed: true,
+    profile: {
+      ...profile,
+      units: {
+        ...profile.units,
+        [unit.id]: {
+          passed: true,
+          best_ratio: Math.max(prev?.best_ratio ?? 0, 1),
+          history: prev?.history ?? [],
+        },
+      },
+    },
   };
 }

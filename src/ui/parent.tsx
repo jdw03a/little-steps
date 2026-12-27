@@ -305,6 +305,24 @@ export function ParentScreen({
         </select>
       </label>
       <label>
+        Questions per exercise
+        <select
+          data-testid="exercise-questions"
+          value={settings.exercise_questions ?? "default"}
+          onChange={(event) => {
+            const value = event.target.value;
+            const exercise_questions = value === "3" || value === "5" || value === "8" ? (Number(value) as 3 | 5 | 8) : null;
+            onSettings({ ...settings, exercise_questions });
+          }}
+        >
+          <option value="default">Default (10)</option>
+          <option value="3">3 (Quick Test)</option>
+          <option value="5">5</option>
+          <option value="8">8</option>
+        </select>
+      </label>
+      <p className="quiet">Applies to exercises only. Unit tests and pretests keep their normal length.</p>
+      <label>
         Unit test time ({settings.unit_test_minutes ?? 5} minutes)
         <input
           type="number"

@@ -96,6 +96,8 @@ export interface LiveSession {
   challenge_ok?: boolean;
   /** Grown-up preview. Gameplay runs, but nothing is written to the child. */
   parentTest?: boolean;
+  /** Scored exercise length for this practice run. Challenges are not included. */
+  scored_count?: number;
 }
 
 export interface PlacementState {
@@ -176,6 +178,8 @@ export interface Settings {
   cartoonBlood: boolean;
   /** Show the spoken prompt as text. On by default. Listening items that would reveal the answer stay hidden. */
   show_prompts: boolean;
+  /** Scored questions in one exercise. Null or omitted uses the content default of 10. */
+  exercise_questions: 3 | 5 | 8 | null;
 }
 
 export interface Database {
@@ -213,5 +217,6 @@ export function defaultSettings(): Settings {
     unit_retry_days: 1,
     cartoonBlood: true,
     show_prompts: true,
+    exercise_questions: null,
   };
 }

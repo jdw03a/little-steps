@@ -7,7 +7,7 @@ import type { Database, Profile } from "./model/types";
 import { migrateProfile, newProfile, profileToday } from "./model/profile";
 import { defaultSettings, type LiveSession } from "./model/types";
 import { unlockFrontier } from "./engine/mastery";
-import { abandonUnitTest, planModuleQuestions, planPracticeQuestions, questionsPerModule, unitTestModules, weakestModules } from "./engine/path";
+import { abandonUnitTest, exerciseQuestionCount, planModuleQuestions, planPracticeQuestions, questionsPerModule, unitTestModules, weakestModules } from "./engine/path";
 import { sealQueue, sessionSalt } from "./engine/variety";
 import { payBossRetry, restAfterBoss } from "./engine/quest";
 import { AboutScreen, ProfilesScreen } from "./ui/home";
@@ -22,6 +22,11 @@ import { WorldMapScreen, quarterReadyMessage } from "./ui/worldMap";
 import { BossGateScreen } from "./ui/bossGate";
 import { planQuarterQuestions } from "./engine/quarters";
 import { UnitCheckScreen } from "./ui/unitCheck";
+import { UnitQuestScreen } from "./ui/unitQuest";
+import { passUnitIfModulesComplete } from "./engine/unitCheck";
+import { playSfx } from "./audio/sfx";
+import { battleLoadout, monsterForSubject } from "./battle/catalog";
+import { mapBattleOutcome } from "./battle/outcome";
 import { HeroShop } from "./ui/heroShop";
 import { BattleCutscene } from "./ui/battle";
 import { recalledBattle } from "./battle/lastBattle";
@@ -33,15 +38,17 @@ type View =
   | { name: "home" }
   | { name: "progress" }
   | { name: "map"; subject: Subject }
+  | { name: "unit-quest"; unitId: string; subject: Subject; chime?: boolean }
+  | { name: "unit-pass"; unitId: string; subject: Subject }
   | { name: "boss-gate"; quarter: number; subject?: Subject; preview?: boolean; parentProfile?: Profile }
-  | { name: "choice"; moduleId: string; subject: Subject }
-  | { name: "concept"; lessonId: string; subject: Subject }
-  | { name: "lesson"; moduleId: string; subject: Subject }
+  | { name: "choice"; moduleId: string; subject: Subject; unitId: string }
+  | { name: "concept"; lessonId: string; subject: Subject; unitId: string; moduleId: string }
+  | { name: "lesson"; moduleId: string; subject: Subject; unitId: string }
   | { name: "unit-check"; subject: Subject; unitId: string }
   | { name: "shop" }
   | { name: "boss-choice"; subject: Subject; unitId: string; missed: string[] }
   | { name: "parent-play"; mode: "session" | "concept" | "check"; subject: Subject; profile: Profile; lessonId?: string; unitId?: string }
-  | { name: "session"; subject: Subject }
+  | { name: "session"; subject: Subject; unitId?: string }
   | { name: "practice-result"; subject: Subject; moduleId: string; points: number; passed: boolean; best: number }
   | { name: "unit-fail"; subject: Subject; unitId: string }
   | { name: "pin"; next: "parent" | "skip" }
@@ -119,13 +126,18 @@ export function App() {
   const profile = db.profiles.find((item) => item.id === db.active_id) ?? null;
   const helper = debug || db.parent.settings.show_helper;
 
-  function startPractice(child: Profile, moduleId: string, easier: boolean, subject: Subject) {
+  function unitIdForModule(moduleId: string): string | undefined {
+    return content.units.find((unit) => unit.modules.includes(moduleId))?.id;
+  }
+
+  function startPractice(child: Profile, moduleId: string, easier: boolean, subject: Subject, unitId?: string) {
     const mod = content.moduleById[moduleId];
     if (!mod) return;
+    const scored = exerciseQuestionCount(dbRef.current?.parent.settings ?? defaultSettings(), content.rules);
     const live: LiveSession = {
       id: `p-${Date.now()}`,
       kind: "practice",
-      queue: sealQueue(content, child, planPracticeQuestions(mod, content.rules, easier), content.rules, sessionSalt(moduleId)),
+      queue: sealQueue(content, child, planPracticeQuestions(mod, content.rules, easier, scored), content.rules, sessionSalt(moduleId)),
       index: 0,
       stars: 0,
       correct: 0,
@@ -137,13 +149,41 @@ export function App() {
       started_ms: Date.now(),
       module_id: moduleId,
       easier,
+      scored_count: scored,
     };
     const prev = child.modules[moduleId] ?? { lesson_done: true, best_score: 0, complete: false, runs: 0, review: null };
     updateProfile(child.id, (current) => ({ ...current, live, modules: { ...current.modules, [moduleId]: { ...prev, lesson_done: true } } }));
-    setView({ name: "session", subject });
+    setView({ name: "session", subject, unitId: unitId ?? unitIdForModule(moduleId) });
   }
 
-  function startGuided(child: Profile, moduleId: string, subject: Subject) {
+  function startUnitTest(child: Profile, unitId: string, subject: Subject) {
+    const unit = content.units.find((item) => item.id === unitId);
+    if (!unit) return;
+    const picked = unitTestModules(unit, content.modules);
+    const count = questionsPerModule(picked.length, content.rules);
+    const queue = sealQueue(content, child, picked.flatMap((mod) => planModuleQuestions(mod, count, false).map((item) => ({ ...item, reason: "unit-test" as const }))), content.rules, sessionSalt(unit.id));
+    const minutes = dbRef.current?.parent.settings.unit_test_minutes || content.rules.unit_test.minutes;
+    const live: LiveSession = {
+      id: `u-${Date.now()}`,
+      kind: "unit-test",
+      queue,
+      index: 0,
+      stars: 0,
+      correct: 0,
+      answered: 0,
+      points: [],
+      missed: [],
+      misses_in_a_row: 0,
+      review_tallies: {},
+      started_ms: Date.now(),
+      unit_id: unit.id,
+      deadline_ms: Date.now() + minutes * 60 * 1000,
+    };
+    updateProfile(child.id, (current) => ({ ...current, live }));
+    setView({ name: "session", subject, unitId });
+  }
+
+  function startGuided(child: Profile, moduleId: string, subject: Subject, unitId?: string) {
     const mod = content.moduleById[moduleId];
     if (!mod) return;
     const live: LiveSession = {
@@ -163,7 +203,7 @@ export function App() {
       easier: true,
     };
     updateProfile(child.id, (current) => ({ ...current, live }));
-    setView({ name: "session", subject });
+    setView({ name: "session", subject, unitId: unitId ?? unitIdForModule(moduleId) });
   }
 
   return (
@@ -195,7 +235,8 @@ export function App() {
           profile={profile}
           onResume={() => {
             const subject = (content.moduleById[profile.live?.module_id ?? ""]?.subject ?? content.units.find((unit) => unit.id === profile.live?.unit_id)?.subject ?? "Math") as Subject;
-            setView({ name: "session", subject });
+            const unitId = profile.live?.unit_id ?? (profile.live?.module_id ? unitIdForModule(profile.live.module_id) : undefined);
+            setView({ name: "session", subject, unitId });
           }}
           onPick={(subject) => setView({ name: "map", subject })}
           onHero={() => setView({ name: "shop" })}
@@ -221,9 +262,9 @@ export function App() {
           settings={db.parent.settings}
           focusSubject={view.subject}
           onBack={() => setView({ name: "home" })}
-          onChoose={(moduleId) => {
-            rememberChild(view.subject, moduleId);
-            setView({ name: "choice", moduleId, subject: view.subject });
+          onChoose={(unitId) => {
+            rememberChild(view.subject, unitId);
+            setView({ name: "unit-quest", unitId, subject: view.subject });
           }}
           onBoss={(quarter) => setView({ name: "boss-gate", quarter, subject: view.subject })}
           onShop={() => setView({ name: "shop" })}
@@ -272,6 +313,33 @@ export function App() {
           onBack={() => setView(view.preview ? { name: "parent" } : { name: "map", subject: view.subject ?? "Math" })}
         />
       ) : null}
+      {view.name === "unit-quest" && profile ? (
+        <UnitQuestScreen
+          content={content}
+          profile={profile}
+          settings={db.parent.settings}
+          unitId={view.unitId}
+          chime={view.chime}
+          onBack={() => setView({ name: "map", subject: view.subject })}
+          onPretest={() => setView({ name: "unit-check", subject: view.subject, unitId: view.unitId })}
+          onExercise={(moduleId) => setView({ name: "choice", moduleId, subject: view.subject, unitId: view.unitId })}
+          onUnitTest={() => startUnitTest(profile, view.unitId, view.subject)}
+        />
+      ) : null}
+      {view.name === "unit-pass" && profile ? (
+        <BattleCutscene
+          kind="victory"
+          monster={{ name: monsterForSubject(view.subject).name, emoji: "" }}
+          illustrated={monsterForSubject(view.subject)}
+          loadout={battleLoadout(profile.quest)}
+          outcome={mapBattleOutcome(true, true)}
+          line={mapBattleOutcome(true, true).message}
+          settings={db.parent.settings}
+          audio={content.audioById}
+          onDone={() => setView({ name: "map", subject: view.subject })}
+          onToggleSound={toggleSound}
+        />
+      ) : null}
       {view.name === "choice" && profile ? (
         <ModuleChoice
           title={content.moduleById[view.moduleId]?.name ?? "This game"}
@@ -279,12 +347,12 @@ export function App() {
           quickTip={!!content.lessons[view.moduleId]}
           onWatch={
             conceptForModule(content.conceptLessons, view.moduleId, content.moduleById[view.moduleId]?.skill_id)
-              ? () => setView({ name: "concept", lessonId: conceptForModule(content.conceptLessons, view.moduleId, content.moduleById[view.moduleId]?.skill_id)!.id, subject: view.subject })
+              ? () => setView({ name: "concept", lessonId: conceptForModule(content.conceptLessons, view.moduleId, content.moduleById[view.moduleId]?.skill_id)!.id, subject: view.subject, unitId: view.unitId, moduleId: view.moduleId })
               : undefined
           }
-          onTip={() => setView({ name: "lesson", moduleId: view.moduleId, subject: view.subject })}
-          onPlay={() => startPractice(profile, view.moduleId, false, view.subject)}
-          onBack={() => setView({ name: "map", subject: view.subject })}
+          onTip={() => setView({ name: "lesson", moduleId: view.moduleId, subject: view.subject, unitId: view.unitId })}
+          onPlay={() => startPractice(profile, view.moduleId, false, view.subject, view.unitId)}
+          onBack={() => setView({ name: "unit-quest", unitId: view.unitId, subject: view.subject })}
         />
       ) : null}
       {view.name === "concept" && profile ? (
@@ -292,7 +360,7 @@ export function App() {
           lesson={content.conceptLessons.find((lesson) => lesson.id === view.lessonId)!}
           content={content}
           settings={db.parent.settings}
-          onClose={() => setView({ name: "map", subject: view.subject })}
+          onClose={() => setView({ name: "choice", moduleId: view.moduleId, subject: view.subject, unitId: view.unitId })}
           onWatched={() =>
             updateProfile(profile.id, (current) => ({
               ...current,
@@ -307,8 +375,8 @@ export function App() {
           settings={db.parent.settings}
           moduleId={view.moduleId}
           canSkip={!!profile.modules[view.moduleId]?.lesson_done}
-          onSkip={() => startPractice(profile, view.moduleId, false, view.subject)}
-          onTry={() => startGuided(profile, view.moduleId, view.subject)}
+          onSkip={() => startPractice(profile, view.moduleId, false, view.subject, view.unitId)}
+          onTry={() => startGuided(profile, view.moduleId, view.subject, view.unitId)}
         />
       ) : null}
       {view.name === "practice-result" && profile ? (
@@ -339,12 +407,15 @@ export function App() {
           unitId={view.unitId}
           helper={helper}
           onDone={(next) => {
-            updateProfile(next.id, () => next);
-            setView({ name: "map", subject: view.subject });
+            const unit = content.units.find((item) => item.id === view.unitId);
+            const marked = unit ? passUnitIfModulesComplete(next, unit) : { profile: next, newlyPassed: false };
+            updateProfile(marked.profile.id, () => marked.profile);
+            if (marked.newlyPassed) setView({ name: "unit-pass", unitId: view.unitId, subject: view.subject });
+            else setView({ name: "unit-quest", unitId: view.unitId, subject: view.subject });
           }}
           onExit={(next) => {
             updateProfile(next.id, () => next);
-            setView({ name: "map", subject: view.subject });
+            setView({ name: "unit-quest", unitId: view.unitId, subject: view.subject });
           }}
         />
       ) : null}
@@ -359,7 +430,7 @@ export function App() {
           onFinish={(next, outcome) => {
             updateProfile(next.id, () => next);
             if (outcome.kind === "lesson" && outcome.moduleId) {
-              startPractice(next, outcome.moduleId, false, view.subject);
+              startPractice(next, outcome.moduleId, false, view.subject, view.unitId);
               return;
             }
             if (outcome.kind === "unit-test" && outcome.quarter) {
@@ -372,12 +443,18 @@ export function App() {
               return;
             }
             if (outcome.kind === "practice" && outcome.moduleId) {
-              setView({ name: "practice-result", subject: view.subject, moduleId: outcome.moduleId, points: outcome.points, passed: outcome.passed, best: outcome.best });
+              const unitId = view.unitId ?? unitIdForModule(outcome.moduleId);
+              playSfx("star", db.parent.settings.sound);
+              if (unitId) setView({ name: "unit-quest", unitId, subject: view.subject, chime: true });
+              else setView({ name: "map", subject: view.subject });
               return;
             }
             setView({ name: "map", subject: view.subject });
           }}
-          onExit={() => setView({ name: "map", subject: view.subject })}
+          onExit={() => {
+            if (view.unitId) setView({ name: "unit-quest", unitId: view.unitId, subject: view.subject });
+            else setView({ name: "map", subject: view.subject });
+          }}
         />
       ) : null}
       {view.name === "shop" && profile ? (
@@ -546,7 +623,7 @@ export function App() {
                 live: {
                   id: `parent-${Date.now()}`,
                   kind: "practice",
-                  queue: sealQueue(content, child, planPracticeQuestions(mod, content.rules, false), content.rules, sessionSalt(mod.id)),
+                  queue: sealQueue(content, child, planPracticeQuestions(mod, content.rules, false, exerciseQuestionCount(db.parent.settings, content.rules)), content.rules, sessionSalt(mod.id)),
                   index: 0,
                   stars: 0,
                   correct: 0,
@@ -558,6 +635,7 @@ export function App() {
                   started_ms: Date.now(),
                   module_id: mod.id,
                   parentTest: true,
+                  scored_count: exerciseQuestionCount(db.parent.settings, content.rules),
                 },
               },
             });

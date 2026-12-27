@@ -133,19 +133,43 @@ export function unitTestMapState(
   return { state: "available" };
 }
 
+export function exerciseQuestionCount(settings: { exercise_questions?: 3 | 5 | 8 | null }, rules: MasteryRules): number {
+  const value = settings.exercise_questions;
+  if (value === 3 || value === 5 || value === 8) return value;
+  return rules.module.questions;
+}
+
+/** Keep pass and star marks fair when an exercise asks fewer than the usual 10 questions. */
+export function scaledModuleRules(rules: MasteryRules, scored: number): MasteryRules {
+  const base = rules.module.questions || 10;
+  if (scored === base) return rules;
+  const scale = scored / base;
+  return {
+    ...rules,
+    module: {
+      ...rules.module,
+      questions: scored,
+      pass_points: rules.module.pass_points * scale,
+      stars: (rules.module.stars ?? []).map((tier) => ({ ...tier, points: tier.points * scale })),
+    },
+  };
+}
+
 export function applyPracticeResult(
   prev: ModuleProgress | undefined,
   points: number,
   today: string,
   rules: MasteryRules,
+  scoredCount = rules.module.questions,
 ): ModuleProgress {
+  const scaled = scaledModuleRules(rules, scoredCount);
   const base = prev ?? blankModuleProgress();
-  const passed = modulePassed(points, rules);
+  const passed = modulePassed(points, scaled);
   const complete = base.complete || passed;
   const best = Math.max(base.best_score, points);
   let review = base.review;
   if (passed && !base.complete) {
-    review = { step: 0, next_due: addDays(today, rules.spaced_review.gaps_days[0] ?? 1) };
+    review = { step: 0, next_due: addDays(today, scaled.spaced_review.gaps_days[0] ?? 1) };
   }
   return { lesson_done: true, best_score: best, complete, runs: base.runs + 1, review, tested_out: base.tested_out, challenge_badge: base.challenge_badge };
 }
@@ -219,9 +243,16 @@ export function challengeCountFor(rules: MasteryRules, grade = "K"): number {
   return rules.challenge?.default_count ?? 1;
 }
 
-/** Ten scored questions, then the bonus challenges for this grade. Challenges are not scored. */
-export function planPracticeQuestions(module: LearningModule, rules: MasteryRules, easier: boolean) {
-  const scored = planModuleQuestions(module, rules.module.questions, easier);
+/** Scored questions, then the bonus challenges for this grade. Challenges are not scored. Quick Test (3) skips the bonus. */
+export function planPracticeQuestions(
+  module: LearningModule,
+  rules: MasteryRules,
+  easier: boolean,
+  questions?: number | null,
+) {
+  const scoredCount = questions === 3 || questions === 5 || questions === 8 ? questions : rules.module.questions;
+  const scored = planModuleQuestions(module, scoredCount, easier);
+  if (scoredCount === 3) return scored;
   const extra = challengeCountFor(rules, module.grade ?? "K");
   const challenges = Array.from({ length: extra }, () => ({
     skill_id: module.skill_id,

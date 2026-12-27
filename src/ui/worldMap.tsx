@@ -33,7 +33,7 @@ export function WorldMapScreen({
   settings: Settings;
   focusSubject?: Realm;
   onBack: () => void;
-  onChoose: (moduleId: string) => void;
+  onChoose: (unitId: string) => void;
   onBoss: (quarter: number) => void;
   onShop: () => void;
   onParent: () => void;
@@ -195,7 +195,7 @@ export function WorldMapScreen({
                 {card.locked ? (
                   <em>Locked</em>
                 ) : (
-                  <button type="button" className="primary" data-testid="node-play" onClick={() => onChoose(card.moduleId)}>PLAY!</button>
+                  <button type="button" className="primary" data-testid="node-play" onClick={() => onChoose(cardNode.unitId)}>PLAY!</button>
                 )}
               </div>
             ) : null}
@@ -209,7 +209,7 @@ export function WorldMapScreen({
 
 function stateOf(content: Content, profile: Profile, node: UnitNode) {
   const unit = content.units.find((item) => item.id === node.unitId)!;
-  return unitNodeState(unit, quarterOpen(profile, content.units, node.quarter), unitOpen(content.units, unit, profile.units), profile.modules);
+  return unitNodeState(unit, quarterOpen(profile, content.units, node.quarter), unitOpen(content.units, unit, profile.units), profile.units[unit.id]?.passed === true);
 }
 
 function activeUnitId(content: Content, profile: Profile, nodes: UnitNode[], subject?: Realm): string {

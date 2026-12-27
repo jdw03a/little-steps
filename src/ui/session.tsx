@@ -3,7 +3,7 @@ import type { Content } from "../content/types";
 import { speakParts, stopSpeech } from "../audio/player";
 import { hashSeed } from "../engine/rng";
 import { applyAttempt, finalizePrereqCheck, finalizeReview, scoreValue } from "../engine/mastery";
-import { abandonUnitTest, applyPracticeResult, applyUnitResult, scoreUnitTest, unitTestPassed } from "../engine/path";
+import { abandonUnitTest, applyPracticeResult, applyUnitResult, scaledModuleRules, scoreUnitTest, unitTestPassed } from "../engine/path";
 import { generateItem } from "../engine/generate";
 import { grade } from "../engine/grade";
 import { isTooFast, shouldOfferBreak } from "../engine/session";
@@ -16,10 +16,11 @@ import { BattleCutscene } from "./battle";
 import { grantChallengeGold, grantFirstPass } from "../engine/quest";
 import { showPromptText } from "./promptText";
 import { battleArtUrl, battleLoadout, heroPoseFile, monsterForSubject } from "../battle/catalog";
-import { mapBattleOutcome, practiceThreeStar, unitThreeStar } from "../battle/outcome";
+import { mapBattleOutcome, unitThreeStar } from "../battle/outcome";
 import { rememberBattle } from "../battle/lastBattle";
 import { applyQuarterVictory, bossByQuarter } from "../engine/quarters";
 import { BossVictory } from "./bossVictory";
+import { feedbackAdvanceMs } from "./feedbackAdvance";
 
 function RevealedSentence({ text }: { text: string }) {
   const words = text.trim().split(/\s+/);
@@ -89,6 +90,8 @@ export function SessionScreen({
   const [hintLine, setHintLine] = useState("");
   const [cutscene, setCutscene] = useState<null | { passed: boolean; threeStar: boolean; subject: string; quarter?: number; done: () => void }>(null);
   const started = useRef(Date.now());
+  const commitRef = useRef<(correct: boolean, tries: number, hintsUsed: number) => void>(() => undefined);
+  const advanceLock = useRef(false);
 
   const live = profile.live;
   const planned = live?.queue[live.index];
@@ -146,7 +149,9 @@ export function SessionScreen({
     const pointTotal = scored.reduce((sum, value) => sum + value, 0);
     let profileNext: Profile = { ...next, live: null, sessions: [...next.sessions, { id: session.id, date: today, ms: Date.now() - session.started_ms, items: session.answered, correct: session.correct, stars: session.stars }].slice(-80) };
     if (session.kind === "practice" && session.module_id) {
-      const progress = applyPracticeResult(profileNext.modules[session.module_id], pointTotal, today, content.rules);
+      const scoredCount = session.scored_count ?? content.rules.module.questions;
+      const scoredRules = scaledModuleRules(content.rules, scoredCount);
+      const progress = applyPracticeResult(profileNext.modules[session.module_id], pointTotal, today, content.rules, scoredCount);
       if (session.challenge_ok) progress.challenge_badge = true;
       else if (profileNext.modules[session.module_id]?.challenge_badge) progress.challenge_badge = true;
       profileNext = { ...profileNext, modules: { ...profileNext.modules, [session.module_id]: progress } };
@@ -158,10 +163,9 @@ export function SessionScreen({
         }
         if (session.challenge_ok) profileNext = grantChallengeGold(profileNext, session.module_id, content.rules.quest?.challengeGold ?? 50);
       }
-      const passed = progress.complete && pointTotal >= content.rules.module.pass_points;
+      const passed = progress.complete && pointTotal >= scoredRules.module.pass_points;
       const outcome = { kind: "practice" as const, moduleId: session.module_id, points: pointTotal, passed, best: progress.best_score };
-      const subject = content.moduleById[session.module_id]?.subject ?? "Math";
-      setCutscene({ passed, threeStar: practiceThreeStar(pointTotal), subject, done: () => onFinish(profileNext, outcome) });
+      onFinish(profileNext, outcome);
       return;
     }
     if (session.kind === "lesson" && session.module_id) {
@@ -262,7 +266,8 @@ export function SessionScreen({
         liveNext.queue.splice(liveNext.index, 0, ...extra);
       }
     }
-    if (!fixedLength && !correct && liveNext.queue.length < 28) {
+    const quickTest = session.kind === "practice" && (session.scored_count ?? content.rules.module.questions) === 3;
+    if (!fixedLength && !quickTest && !correct && liveNext.queue.length < 28) {
       liveNext.queue.splice(Math.min(liveNext.queue.length, liveNext.index + 3), 0, { ...step, tier: 1, easier: true, review: false, reason: "practice" });
     }
     if (liveNext.index >= liveNext.queue.length) {
@@ -276,6 +281,23 @@ export function SessionScreen({
     onChange({ ...next, live: liveNext });
     setFeedback(null);
   }
+
+  commitRef.current = commit;
+
+  useEffect(() => {
+    advanceLock.current = false;
+    const delay = feedbackAdvanceMs(feedback);
+    if (delay == null || stopAsk || breakAsk) return;
+    const correct = feedback === "good";
+    const tries = correct ? tryNo : 2;
+    const hintsUsed = hints;
+    const timer = window.setTimeout(() => {
+      if (advanceLock.current) return;
+      advanceLock.current = true;
+      commitRef.current(correct, tries, hintsUsed);
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [feedback, live?.id, live?.index, tryNo, hints, stopAsk, breakAsk]);
 
   useEffect(() => {
     if (!live) return;
@@ -494,17 +516,11 @@ export function SessionScreen({
       {feedback === "good" ? (
         <div className="feedback good">
           <p>Yes! That is it.</p>
-          <button type="button" className="primary" data-testid="next-button" onClick={() => commit(true, tryNo, hints)}>
-            Next
-          </button>
         </div>
       ) : null}
       {feedback === "show" ? (
         <div className="feedback show">
           <p>The answer is {revealedText(item)}.</p>
-          <button type="button" className="primary" data-testid="next-button" onClick={() => commit(false, 2, hints)}>
-            Next
-          </button>
         </div>
       ) : null}
       {breakAsk ? (
