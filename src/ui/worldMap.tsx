@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Content } from "../content/types";
 import { starsFor, unitOpen } from "../engine/path";
 import { bossByQuarter, missingBossGear, quarterModulesComplete, quarterOpen, QUARTER_BOSSES } from "../engine/quarters";
@@ -11,9 +11,7 @@ import {
   bossPoints,
   layoutUnitNodes,
   nextPlayableModule,
-  pathD,
   realmArtUrl,
-  realmPath,
   unitNodeState,
   type Realm,
   type UnitNode,
@@ -76,7 +74,7 @@ export function WorldMapScreen({
   const activeNode = nodes.find((node) => node.unitId === heroAt) ?? null;
   const cardNode = selectedNode ?? activeNode;
   const card = cardNode ? cardModel(content, profile, cardNode) : null;
-  const cardPos = cardNode && hero ? placeCard(cardNode, hero) : null;
+  const cardPos = cardNode ? placeCard(cardNode) : null;
   const bosses = bossPoints(realm);
 
   return (
@@ -178,16 +176,20 @@ export function WorldMapScreen({
                   data-testid="world-hero"
                   src={battleArtUrl(heroPoseFile(loadout.style, "idle"))}
                   alt=""
-                  style={{ left: hero.x + 28, top: hero.y - 78 }}
+                  style={{ left: hero.x + 40, top: hero.y - 86 }}
                 />
                 {loadout.fox ? (
-                  <img className="world-fox" data-testid="world-fox" src={battleArtUrl("fox-idle.png")} alt="" style={{ left: hero.x + 88, top: hero.y - 36 }} />
+                  <img className="world-fox" data-testid="world-fox" src={battleArtUrl("fox-idle.png")} alt="" style={{ left: hero.x + 108, top: hero.y - 40 }} />
                 ) : null}
               </>
             ) : null}
             {hover ? <div className="node-tip" data-testid="node-tip" style={{ left: hover.x, top: hover.y - 78 }}>{hover.text}</div> : null}
             {cardNode && card && cardPos ? (
-              <div className="node-card play-callout" data-testid="node-card" style={{ left: cardPos.x, top: cardPos.y }}>
+              <div
+                className={`node-card play-callout${cardPos.flipped ? " flipped" : ""}`}
+                data-testid="node-card"
+                style={{ left: cardPos.x, top: cardPos.y, "--pointer-x": `${cardPos.pointerX}px` } as CSSProperties}
+              >
                 <strong>{card.unitTitle}</strong>
                 <span data-testid="node-card-module">{card.moduleTitle}</span>
                 {card.locked ? (
@@ -230,38 +232,21 @@ function cardModel(content: Content, profile: Profile, node: UnitNode) {
   };
 }
 
-function placeCard(node: UnitNode, hero: UnitNode) {
+function placeCard(node: UnitNode) {
   const width = 250;
   const height = 148;
-  const heroBox = { x: hero.x + 20, y: hero.y - 86, w: 140, h: 100 };
-  const candidates = [
-    { x: node.x - width / 2, y: node.y - height - 36 },
-    { x: node.x + 56, y: node.y - height - 20 },
-    { x: node.x - width - 56, y: node.y - height - 20 },
-    { x: node.x - width / 2, y: node.y + 48 },
-  ];
-  const clear = (box: { x: number; y: number }) => {
-    const x = Math.max(16, Math.min(WORLD_W - width - 16, box.x));
-    const y = Math.max(16, Math.min(WORLD_H - height - 16, box.y));
-    const hitsHero = x < heroBox.x + heroBox.w && x + width > heroBox.x && y < heroBox.y + heroBox.h && y + height > heroBox.y;
-    return hitsHero ? null : { x, y };
-  };
-  for (const candidate of candidates) {
-    const placed = clear(candidate);
-    if (placed) return placed;
-  }
-  return { x: Math.max(16, Math.min(WORLD_W - width - 16, node.x - width / 2)), y: Math.max(16, node.y - height - 36) };
+  const pointer = 16;
+  const flipped = node.y < height + pointer + 36;
+  const x = Math.max(16, Math.min(WORLD_W - width - 16, node.x - width / 2));
+  const y = flipped
+    ? Math.min(WORLD_H - height - 16, node.y + pointer + 28)
+    : Math.max(16, node.y - height - pointer - 28);
+  const pointerX = Math.max(18, Math.min(width - 18, node.x - x));
+  return { x, y, flipped, pointerX };
 }
 
 function WorldArt({ realm }: { realm: Realm }) {
-  return (
-    <>
-      <img className="world-bg" src={realmArtUrl(realm)} alt="" />
-      <svg className="world-art" viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} aria-hidden="true">
-        <path d={pathD(realmPath(realm))} fill="none" stroke="#fff4e5" strokeWidth="8" strokeLinecap="round" strokeDasharray="14 16" opacity="0.55" />
-      </svg>
-    </>
-  );
+  return <img className="world-bg" src={realmArtUrl(realm)} alt="" />;
 }
 
 export function quarterReadyMessage(content: Content, profile: Profile, quarter: number): string | null {

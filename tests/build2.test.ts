@@ -96,6 +96,6 @@ describe("Build 2 world map and quarterly bosses", () => {
     expect(realmArtUrl("Math", "/little-steps/")).toBe("/little-steps/art/maps/realm-number-wilds-bg.jpg");
     expect(realmArtUrl("Reading", "./")).toBe("./art/maps/realm-story-woods-bg.jpg");
     expect(realmArtUrl("Logic", "./")).toBe("./art/maps/realm-puzzle-peaks-bg.jpg");
-    expect(bossPoints("Math").map((point) => Math.round(point.x))).toEqual([1123, 1584, 2016, 2563]);
+    expect(bossPoints("Math").map((point) => Math.round(point.x))).toEqual([710, 1273, 1610, 1626]);
   });
 });

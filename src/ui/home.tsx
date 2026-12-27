@@ -31,7 +31,7 @@ export function ProfilesScreen({
   const [avatar, setAvatar] = useState(AVATARS[0]!);
   const [making, setMaking] = useState(profiles.length === 0);
   return (
-    <div className="screen" data-testid="profile-picker">
+    <div className="screen profile-picker" data-testid="profile-picker">
       <Mascot />
       <h1>Little Steps</h1>
       <p className="lead">Math and reading, one small step at a time.</p>
@@ -61,7 +61,7 @@ export function ProfilesScreen({
           <div className="avatar-grid">
             {AVATARS.map((item) => (
               <button key={item} type="button" className={item === avatar ? "avatar selected" : "avatar"} onClick={() => setAvatar(item)} aria-label={item}>
-                <Picture emoji={item} size={72} />
+                <Picture emoji={item} size={52} />
               </button>
             ))}
           </div>
