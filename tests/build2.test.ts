@@ -12,6 +12,7 @@ import {
   quarterSubjects,
 } from "../src/engine/quarters";
 import { migrateProfile, newProfile } from "../src/model/profile";
+import { BOSS_POINTS, layoutUnitNodes, pointOnPath, quarterSegment, realmPath } from "../src/ui/worldLayout";
 
 const content = loadContent();
 
@@ -65,5 +66,25 @@ describe("Build 2 world map and quarterly bosses", () => {
     const restored = migrateProfile(child, content);
     expect(restored.quest.gold).toBe(40);
     expect(restored.quest.owned).toEqual(expect.arrayContaining(["pet-fox", "cloak-star", "hunter-bow"]));
+  });
+
+  it("places one unit tile on each realm road and meets every boss landmark", () => {
+    const nodes = layoutUnitNodes(content);
+    expect(nodes).toHaveLength(content.units.length);
+    expect(new Set(nodes.map((node) => node.unitId)).size).toBe(content.units.length);
+    for (const subject of ["Math", "Reading", "Logic"] as const) {
+      const end = pointOnPath(realmPath(subject), 1);
+      expect(Math.hypot(end.x - BOSS_POINTS[3]!.x, end.y - BOSS_POINTS[3]!.y)).toBeLessThan(2);
+      for (const quarter of [1, 2, 3, 4]) {
+        const meet = pointOnPath(quarterSegment(subject, quarter), 1);
+        expect(Math.hypot(meet.x - BOSS_POINTS[quarter - 1]!.x, meet.y - BOSS_POINTS[quarter - 1]!.y)).toBeLessThan(2);
+      }
+    }
+    for (let index = 1; index < nodes.length; index++) {
+      const prev = nodes[index - 1]!;
+      const node = nodes[index]!;
+      if (prev.subject !== node.subject || prev.quarter !== node.quarter) continue;
+      expect(Math.hypot(node.x - prev.x, node.y - prev.y)).toBeGreaterThan(70);
+    }
   });
 });

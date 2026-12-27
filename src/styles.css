@@ -500,19 +500,25 @@ input[type="text"], input:not([type]), select, #nick {
 .world-hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 12px; background: #fff4e5; color: #243044; border-bottom: 3px solid #243044; }
 .world-hud h1 { margin: 0; font-size: 1.2rem; }
 .world-scroll { height: calc(100vh - 74px); overflow: auto; cursor: grab; touch-action: none; }
+.world-scroll.zoom-world { overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .world-canvas { position: relative; transform-origin: 0 0; }
 .world-scale { position: relative; }
 .world-canvas { transform-origin: 0 0; }
 .world-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.world-node { position: absolute; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; border: 3px solid #243044; background: #d7c4a3; font-weight: 800; z-index: 2; }
+.world-node { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 4px solid #243044; background: #f3e0b5; font-weight: 800; font-size: 1.3rem; z-index: 2; box-shadow: 0 4px 0 #8d6236; }
 .world-node.node-completed { background: #f5b82e; }
-.world-node.node-available { background: #e25b12; color: white; box-shadow: 0 0 0 8px rgba(226, 91, 18, 0.35); animation: glow 1.4s ease-in-out infinite; }
-.world-node.node-locked { background: #8d93a1; color: #243044; opacity: 0.8; }
-.boss-landmark { position: absolute; z-index: 3; width: 150px; margin-left: -75px; border: 3px solid #243044; border-radius: 16px; background: #fff4e5; color: #243044; font-weight: 800; padding: 8px; }
+.world-node.node-available { background: #e25b12; color: white; box-shadow: 0 0 0 10px rgba(226, 91, 18, 0.35), 0 4px 0 #8d6236; animation: glow 1.4s ease-in-out infinite; }
+.world-node.node-locked { background: #8d93a1; color: #243044; opacity: 0.82; }
+.realm-banner { position: absolute; z-index: 1; font-size: 42px; font-weight: 800; letter-spacing: 0.02em; pointer-events: none; text-shadow: 0 2px 0 rgba(36, 48, 68, 0.35); }
+.realm-reading { color: #e7fff6; }
+.realm-math { color: #fff4d6; }
+.realm-logic { color: #f3e9ff; }
+.boss-landmark { position: absolute; z-index: 3; width: 156px; margin: -86px 0 0 -78px; border: 3px solid #243044; border-radius: 18px; background: #fff4e5; color: #243044; font-weight: 800; padding: 8px 6px; font-size: 0.95rem; line-height: 1.15; }
+.boss-castle { display: block; font-size: 2.1rem; line-height: 1; }
 .boss-landmark.locked { opacity: 0.55; }
 .boss-landmark.done { background: #f5b82e; }
-.world-hero { position: absolute; width: 84px; height: 84px; object-fit: contain; z-index: 4; transition: left 0.7s ease, top 0.7s ease; pointer-events: none; }
-.node-card { position: absolute; z-index: 5; width: 240px; background: #fff4e5; color: #243044; border: 3px solid #243044; border-radius: 18px; padding: 12px; display: grid; gap: 6px; }
+.world-hero { position: absolute; width: 92px; height: 92px; object-fit: contain; z-index: 4; transition: left 0.7s ease, top 0.7s ease; pointer-events: none; }
+.node-card { position: absolute; z-index: 6; width: 250px; background: #fff4e5; color: #243044; border: 3px solid #243044; border-radius: 18px; padding: 12px; display: grid; gap: 6px; }
 .node-card .primary { background: #e25b12; color: white; }
 .boss-gate { min-height: 100vh; background: #1a120e; color: #fff4e5; padding-bottom: 24px; }
 .boss-gate .speaker, .boss-gate .secondary { background: #fff; color: #243044; }

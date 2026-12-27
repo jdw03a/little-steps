@@ -1,24 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Content } from "../content/types";
-import { moduleMapState, starsFor } from "../engine/path";
-import { bossByQuarter, quarterForModule, quarterModulesComplete, quarterOpen, QUARTER_BOSSES } from "../engine/quarters";
+import { starsFor, unitOpen } from "../engine/path";
+import { bossByQuarter, quarterModulesComplete, quarterOpen, QUARTER_BOSSES } from "../engine/quarters";
 import type { Profile, Settings } from "../model/types";
 import { battleArtUrl, battleLoadout, heroPoseFile } from "../battle/catalog";
-
-type Subject = "Math" | "Reading" | "Logic";
-
-interface MapNode {
-  id: string;
-  title: string;
-  subject: Subject;
-  x: number;
-  y: number;
-  quarter: number;
-}
-
-const WORLD_W = 2800;
-const WORLD_H = 1500;
-const PATH_Y: Record<Subject, number> = { Reading: 340, Math: 760, Logic: 1160 };
+import {
+  BOSS_POINTS,
+  REALM_LABELS,
+  WORLD_H,
+  WORLD_W,
+  layoutUnitNodes,
+  nextPlayableModule,
+  pathD,
+  realmPath,
+  unitNodeState,
+  type Realm,
+  type UnitNode,
+} from "./worldLayout";
 
 export function WorldMapScreen({
   content,
@@ -34,22 +32,23 @@ export function WorldMapScreen({
   content: Content;
   profile: Profile;
   settings: Settings;
-  focusSubject?: Subject;
+  focusSubject?: Realm;
   onBack: () => void;
   onChoose: (moduleId: string) => void;
   onBoss: (quarter: number) => void;
   onShop: () => void;
   onParent: () => void;
 }) {
-  const nodes = useMemo(() => layoutNodes(content), [content]);
+  const nodes = useMemo(() => layoutUnitNodes(content), [content]);
   const [zoom, setZoom] = useState<"path" | "world">("path");
   const [selected, setSelected] = useState<string | null>(null);
-  const [heroAt, setHeroAt] = useState(() => activeNodeId(content, profile, nodes));
+  const [heroAt, setHeroAt] = useState(() => activeUnitId(content, profile, nodes, focusSubject));
   const scroller = useRef<HTMLDivElement | null>(null);
-  const [fit, setFit] = useState(0.42);
+  const [fit, setFit] = useState(0.36);
   const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
   const loadout = battleLoadout(profile.quest);
-  const hero = nodes.find((node) => node.id === heroAt) ?? nodes[0];
+  const hero = nodes.find((node) => node.unitId === heroAt) ?? nodes[0];
+  const selectedNode = nodes.find((node) => node.unitId === selected) ?? null;
 
   useEffect(() => {
     const box = scroller.current;
@@ -62,7 +61,7 @@ export function WorldMapScreen({
 
   useEffect(() => {
     const box = scroller.current;
-    const node = nodes.find((item) => item.id === heroAt);
+    const node = nodes.find((item) => item.unitId === heroAt);
     if (!box || !node) return;
     if (zoom === "world") {
       box.scrollTo({ left: 0, top: 0 });
@@ -71,23 +70,14 @@ export function WorldMapScreen({
     box.scrollTo({ left: Math.max(0, node.x - box.clientWidth / 2), top: Math.max(0, node.y - box.clientHeight / 2), behavior: "smooth" });
   }, [heroAt, nodes, zoom]);
 
-  useEffect(() => {
-    if (!focusSubject) return;
-    const first = nodes.find((node) => node.subject === focusSubject && nodeState(content, profile, node).state !== "locked");
-    if (first) setHeroAt(first.id);
-    // Focus the chosen realm once when the map opens.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focusSubject]);
-
-  const selectedNode = nodes.find((node) => node.id === selected) ?? null;
-  const selectedState = selectedNode ? nodeState(content, profile, selectedNode) : null;
-  const stars = selectedNode ? starsFor(profile.modules[selectedNode.id]?.best_score ?? 0, content.rules) : 0;
+  const card = selectedNode ? cardModel(content, profile, selectedNode) : null;
+  const cardPos = selectedNode && hero ? placeCard(selectedNode, hero) : null;
 
   return (
     <div className="world-map" data-testid="world-map">
       <header className="world-hud">
         <button type="button" className="secondary" onClick={onBack}>Home</button>
-        <button type="button" className="secondary" data-testid="zoom-toggle" onClick={() => setZoom((value) => (value === "path" ? "world" : "path"))}>
+        <button type="button" className="secondary" data-testid="zoom-toggle" onClick={() => { setSelected(null); setZoom((value) => (value === "path" ? "world" : "path")); }}>
           {zoom === "path" ? "Whole World" : "Path View"}
         </button>
         <button type="button" className="secondary" data-testid="world-armory" onClick={onShop}>
@@ -114,67 +104,74 @@ export function WorldMapScreen({
         onPointerLeave={() => { drag.current = null; }}
       >
         <div className="world-scale" style={{ width: zoom === "world" ? WORLD_W * fit : WORLD_W, height: zoom === "world" ? WORLD_H * fit : WORLD_H }}>
-        <div className="world-canvas" style={{ width: WORLD_W, height: WORLD_H, transform: zoom === "world" ? `scale(${fit})` : undefined }}>
-          <WorldArt />
-          {nodes.map((node) => {
-            const state = nodeState(content, profile, node);
-            return (
-              <button
-                key={node.id}
-                type="button"
-                className={`world-node node-${state.state}`}
-                data-testid={`world-node-${state.state}`}
-                data-module={node.id}
-                style={{ left: node.x, top: node.y }}
-                aria-label={node.title}
-                onClick={() => {
-                  setSelected(node.id);
-                  if (state.state !== "locked") setHeroAt(node.id);
-                }}
-              >
-                {state.state === "locked" ? "🔒" : state.state === "completed" ? "★" : ""}
-              </button>
-            );
-          })}
-          {QUARTER_BOSSES.map((boss) => {
-            const open = quarterOpen(profile, content.units, boss.quarter);
-            const done = profile.quest?.quarterBosses?.[boss.id]?.defeated;
-            return (
-              <button
-                key={boss.id}
-                type="button"
-                className={`boss-landmark${done ? " done" : ""}${open ? "" : " locked"}`}
-                data-testid={`boss-landmark-${boss.quarter}`}
-                style={{ left: boss.quarter * 680 - 80, top: 700 }}
-                onClick={() => onBoss(boss.quarter)}
-              >
-                <span>{done ? "👑" : "🏰"}</span>
-                <strong>{boss.dungeonName}</strong>
-              </button>
-            );
-          })}
-          {hero ? (
-            <img
-              className="world-hero"
-              data-testid="world-hero"
-              src={battleArtUrl(heroPoseFile(loadout.style, "idle"))}
-              alt=""
-              style={{ left: hero.x - 42, top: hero.y - 92 }}
-            />
-          ) : null}
-          {selectedNode && selectedState ? (
-            <div className="node-card" data-testid="node-card" style={{ left: Math.min(selectedNode.x + 36, WORLD_W - 280), top: Math.max(24, selectedNode.y - 150) }}>
-              <strong>{selectedNode.title}</strong>
-              <span data-testid="node-card-stars">{"★".repeat(stars)}{"☆".repeat(3 - stars)}</span>
-              <span>+{content.rules.quest?.firstPassGold ?? 100} Gold</span>
-              {selectedState.state === "locked" ? (
-                <em>Locked</em>
-              ) : (
-                <button type="button" className="primary" data-testid="node-play" onClick={() => onChoose(selectedNode.id)}>Play</button>
-              )}
-            </div>
-          ) : null}
-        </div>
+          <div className="world-canvas" style={{ width: WORLD_W, height: WORLD_H, transform: zoom === "world" ? `scale(${fit})` : undefined }}>
+            <WorldArt />
+            {REALM_LABELS.map((label) => (
+              <div key={label.subject} className={`realm-banner realm-${label.subject.toLowerCase()}`} style={{ left: label.x, top: label.y }}>
+                {label.text}
+              </div>
+            ))}
+            {nodes.map((node) => {
+              const state = stateOf(content, profile, node);
+              return (
+                <button
+                  key={node.unitId}
+                  type="button"
+                  className={`world-node node-${state}`}
+                  data-testid={`world-node-${state}`}
+                  data-unit={node.unitId}
+                  style={{ left: node.x, top: node.y }}
+                  aria-label={node.title}
+                  onClick={() => {
+                    setSelected(node.unitId);
+                    if (state !== "locked") setHeroAt(node.unitId);
+                  }}
+                >
+                  {state === "locked" ? "🔒" : state === "completed" ? "★" : ""}
+                </button>
+              );
+            })}
+            {QUARTER_BOSSES.map((boss, index) => {
+              const open = quarterOpen(profile, content.units, boss.quarter);
+              const done = profile.quest?.quarterBosses?.[boss.id]?.defeated;
+              const point = BOSS_POINTS[index]!;
+              return (
+                <button
+                  key={boss.id}
+                  type="button"
+                  className={`boss-landmark${done ? " done" : ""}${open ? "" : " locked"}`}
+                  data-testid={`boss-landmark-${boss.quarter}`}
+                  style={{ left: point.x, top: point.y }}
+                  onClick={() => onBoss(boss.quarter)}
+                >
+                  <span className="boss-castle" aria-hidden="true">{done ? "👑" : "🏰"}</span>
+                  <strong>{boss.dungeonName}</strong>
+                </button>
+              );
+            })}
+            {hero ? (
+              <img
+                className="world-hero"
+                data-testid="world-hero"
+                src={battleArtUrl(heroPoseFile(loadout.style, "idle"))}
+                alt=""
+                style={{ left: hero.x - 36, top: hero.y - 108 }}
+              />
+            ) : null}
+            {selectedNode && card && cardPos ? (
+              <div className="node-card" data-testid="node-card" style={{ left: cardPos.x, top: cardPos.y }}>
+                <strong>{card.unitTitle}</strong>
+                <span data-testid="node-card-module">{card.moduleTitle}</span>
+                <span data-testid="node-card-stars">{"★".repeat(card.stars)}{"☆".repeat(3 - card.stars)}</span>
+                <span>+{card.gold} Gold</span>
+                {card.locked ? (
+                  <em>Locked</em>
+                ) : (
+                  <button type="button" className="primary" data-testid="node-play" onClick={() => onChoose(card.moduleId)}>Play</button>
+                )}
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
       <p className="sr-only">{settings.sound ? "World map" : "World map"}</p>
@@ -182,60 +179,152 @@ export function WorldMapScreen({
   );
 }
 
-function layoutNodes(content: Content): MapNode[] {
-  const nodes: MapNode[] = [];
-  for (const subject of ["Reading", "Math", "Logic"] as Subject[]) {
-    const modules = content.units
-      .filter((unit) => unit.subject === subject)
-      .sort((a, b) => a.order - b.order)
-      .flatMap((unit) => unit.modules);
-    modules.forEach((id) => {
-      const quarter = quarterForModule(content.units, id);
-      const inQuarter = modules.filter((moduleId) => quarterForModule(content.units, moduleId) === quarter);
-      const slot = inQuarter.indexOf(id);
-      const span = Math.max(1, inQuarter.length - 1);
-      const x = (quarter - 1) * 680 + 70 + (slot / span) * 500;
-      const wave = Math.sin((slot / Math.max(1, span)) * Math.PI) * 70;
-      nodes.push({
-        id,
-        title: content.moduleById[id]?.name ?? id,
-        subject,
-        x,
-        y: PATH_Y[subject] + (subject === "Math" ? wave : subject === "Reading" ? -wave : wave * 0.6),
-        quarter,
-      });
-    });
+function stateOf(content: Content, profile: Profile, node: UnitNode) {
+  const unit = content.units.find((item) => item.id === node.unitId)!;
+  return unitNodeState(unit, quarterOpen(profile, content.units, node.quarter), unitOpen(content.units, unit, profile.units), profile.modules);
+}
+
+function activeUnitId(content: Content, profile: Profile, nodes: UnitNode[], subject?: Realm): string {
+  const pool = subject ? nodes.filter((node) => node.subject === subject) : nodes;
+  return pool.find((node) => stateOf(content, profile, node) === "available")?.unitId ?? pool[0]?.unitId ?? nodes[0]?.unitId ?? "";
+}
+
+function cardModel(content: Content, profile: Profile, node: UnitNode) {
+  const unit = content.units.find((item) => item.id === node.unitId)!;
+  const moduleId = nextPlayableModule(unit, profile.modules);
+  const module = content.moduleById[moduleId];
+  const stars = starsFor(profile.modules[moduleId]?.best_score ?? 0, content.rules);
+  return {
+    unitTitle: unit.name,
+    moduleTitle: module?.name ?? moduleId,
+    moduleId,
+    stars,
+    gold: content.rules.quest?.firstPassGold ?? 100,
+    locked: stateOf(content, profile, node) === "locked",
+  };
+}
+
+function placeCard(node: UnitNode, hero: UnitNode) {
+  const width = 250;
+  const height = 176;
+  const heroBox = { x: hero.x - 40, y: hero.y - 112, w: 96, h: 112 };
+  const candidates = [
+    { x: node.x + 52, y: node.y - height - 20 },
+    { x: node.x + 52, y: node.y + 44 },
+    { x: node.x - width - 52, y: node.y - height - 20 },
+    { x: node.x - width - 52, y: node.y + 44 },
+  ];
+  const clear = (box: { x: number; y: number }) => {
+    const x = Math.max(16, Math.min(WORLD_W - width - 16, box.x));
+    const y = Math.max(16, Math.min(WORLD_H - height - 16, box.y));
+    const hitsHero = x < heroBox.x + heroBox.w && x + width > heroBox.x && y < heroBox.y + heroBox.h && y + height > heroBox.y;
+    const hitsLabel = REALM_LABELS.some((label) => x < label.x + 240 && x + width > label.x && y < label.y + 52 && y + height > label.y);
+    return hitsHero || hitsLabel ? null : { x, y };
+  };
+  for (const candidate of candidates) {
+    const placed = clear(candidate);
+    if (placed) return placed;
   }
-  return nodes;
-}
-
-function nodeState(content: Content, profile: Profile, node: MapNode) {
-  if (!quarterOpen(profile, content.units, node.quarter)) return { state: "locked" as const };
-  const unit = content.units.find((item) => item.modules.includes(node.id));
-  if (!unit) return { state: "locked" as const };
-  return moduleMapState(content.units, unit, node.id, profile.modules, profile.units);
-}
-
-function activeNodeId(content: Content, profile: Profile, nodes: MapNode[]): string {
-  const open = nodes.find((node) => nodeState(content, profile, node).state === "available");
-  return open?.id ?? nodes[0]?.id ?? "";
+  return { x: Math.max(16, Math.min(WORLD_W - width - 16, node.x + 52)), y: Math.max(16, node.y + 120) };
 }
 
 function WorldArt() {
   return (
     <svg className="world-art" viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} aria-hidden="true">
-      <rect width={WORLD_W} height={WORLD_H} fill="#1d6f9a" />
-      <ellipse cx="1400" cy="760" rx="1280" ry="640" fill="#3f8f4a" />
-      <path d="M80 340 C 400 180, 900 220, 1400 340 S 2300 520, 2720 300" fill="none" stroke="#1f7a62" strokeWidth="86" />
-      <path d="M80 760 C 420 640, 980 900, 1500 760 S 2300 620, 2720 780" fill="none" stroke="#d9852b" strokeWidth="92" />
-      <path d="M80 1160 C 460 1280, 980 1040, 1500 1160 S 2280 1320, 2720 1120" fill="none" stroke="#5b4b8a" strokeWidth="86" />
-      <path d="M80 340 C 400 180, 900 220, 1400 340 S 2300 520, 2720 300" fill="none" stroke="#f4e2b8" strokeWidth="18" />
-      <path d="M80 760 C 420 640, 980 900, 1500 760 S 2300 620, 2720 780" fill="none" stroke="#f6d7a1" strokeWidth="18" />
-      <path d="M80 1160 C 460 1280, 980 1040, 1500 1160 S 2280 1320, 2720 1120" fill="none" stroke="#efe6ff" strokeWidth="18" />
-      <text x="180" y="250" fill="#e7fff6" fontSize="42" fontWeight="800">Story Woods</text>
-      <text x="180" y="700" fill="#fff4d6" fontSize="42" fontWeight="800">Number Wilds</text>
-      <text x="180" y="1100" fill="#f3e9ff" fontSize="42" fontWeight="800">Puzzle Peaks</text>
+      <defs>
+        <pattern id="ocean-waves" width="80" height="40" patternUnits="userSpaceOnUse">
+          <path d="M0 22 Q 20 10 40 22 T 80 22" fill="none" stroke="#7ec8e3" strokeWidth="3" opacity="0.45" />
+        </pattern>
+      </defs>
+      <rect width={WORLD_W} height={WORLD_H} fill="#1a6f98" />
+      <rect width={WORLD_W} height={WORLD_H} fill="url(#ocean-waves)" />
+      <path
+        d="M180 220 C 420 80, 760 120, 1040 210 C 1380 90, 1760 140, 2080 230 C 2460 110, 2920 160, 3220 280 C 3360 520, 3320 860, 3240 1120 C 3340 1380, 3180 1680, 2860 1760 C 2460 1860, 1980 1780, 1620 1700 C 1240 1820, 820 1760, 480 1640 C 180 1540, 70 1180, 90 860 C 40 560, 60 340, 180 220 Z"
+        fill="#e7c98a"
+      />
+      <path
+        d="M230 270 C 460 150, 780 180, 1060 260 C 1400 150, 1760 200, 2060 280 C 2420 170, 2860 220, 3140 330 C 3260 540, 3220 860, 3160 1100 C 3240 1340, 3080 1600, 2800 1680 C 2420 1760, 1980 1700, 1640 1620 C 1260 1720, 860 1680, 540 1560 C 280 1460, 160 1140, 180 860 C 140 580, 150 380, 230 270 Z"
+        fill="#3f8f4a"
+      />
+      <path d="M260 300 C 700 180, 1200 220, 1700 300 C 2200 200, 2700 260, 3100 360 L 3000 620 C 2400 520, 1800 560, 1200 500 C 700 460, 360 520, 250 560 Z" fill="#2f7d57" />
+      <path d="M240 780 C 800 680, 1400 820, 2000 760 C 2500 700, 2900 780, 3120 860 L 3080 1120 C 2500 1040, 1900 1120, 1300 1080 C 800 1040, 360 1100, 230 1040 Z" fill="#d9842b" />
+      <path d="M250 1280 C 780 1200, 1400 1340, 1980 1280 C 2500 1220, 2920 1300, 3120 1380 L 3040 1640 C 2500 1580, 1900 1660, 1320 1600 C 820 1560, 360 1620, 240 1540 Z" fill="#5c4d86" />
+      {realmPath("Reading").length ? <Road subject="Reading" color="#1f7a62" rail="#f4e2b8" /> : null}
+      <Road subject="Math" color="#c46a1b" rail="#f6d7a1" />
+      <Road subject="Logic" color="#4c3d78" rail="#efe6ff" />
+      <Pine x={420} y={300} />
+      <Pine x={980} y={250} />
+      <Pine x={1500} y={280} />
+      <Pine x={2060} y={250} />
+      <Lantern x={640} y={430} />
+      <Lantern x={1280} y={470} />
+      <Lantern x={1900} y={430} />
+      <Hill x={520} y={860} />
+      <Hill x={1200} y={900} />
+      <Volcano x={1760} y={820} />
+      <Hill x={2500} y={900} />
+      <Peak x={560} y={1460} />
+      <Peak x={1180} y={1500} />
+      <Peak x={1880} y={1460} />
+      <Rune x={860} y={1500} />
+      <Rune x={1500} y={1540} />
+      <Rune x={2140} y={1490} />
     </svg>
+  );
+}
+
+function Road({ subject, color, rail }: { subject: Realm; color: string; rail: string }) {
+  const d = pathD(realmPath(subject));
+  return (
+    <>
+      <path d={d} fill="none" stroke={color} strokeWidth="78" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={rail} strokeWidth="22" strokeLinecap="round" />
+    </>
+  );
+}
+
+function Pine({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect x="-6" y="18" width="12" height="22" fill="#6b4226" />
+      <path d="M0 -28 L 28 18 L -28 18 Z" fill="#1f6b3a" stroke="#243044" strokeWidth="3" />
+      <path d="M0 -8 L 22 28 L -22 28 Z" fill="#2e8b4a" stroke="#243044" strokeWidth="3" />
+    </g>
+  );
+}
+
+function Lantern({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect x="-3" y="0" width="6" height="28" fill="#5c4030" />
+      <circle cx="0" cy="-6" r="12" fill="#ffe08a" stroke="#243044" strokeWidth="3" />
+    </g>
+  );
+}
+
+function Hill({ x, y }: { x: number; y: number }) {
+  return <path d={`M${x - 70} ${y + 30} Q ${x} ${y - 40} ${x + 70} ${y + 30} Z`} fill="#f0b429" stroke="#243044" strokeWidth="3" />;
+}
+
+function Volcano({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <path d={`M${x - 80} ${y + 40} L ${x} ${y - 50} L ${x + 80} ${y + 40} Z`} fill="#8a3b12" stroke="#243044" strokeWidth="3" />
+      <path d={`M${x - 16} ${y - 28} L ${x} ${y - 50} L ${x + 16} ${y - 28} Z`} fill="#ff6a2a" />
+    </g>
+  );
+}
+
+function Peak({ x, y }: { x: number; y: number }) {
+  return <path d={`M${x - 70} ${y + 36} L ${x} ${y - 54} L ${x + 70} ${y + 36} Z`} fill="#7d6bb0" stroke="#243044" strokeWidth="3" />;
+}
+
+function Rune({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`} fill="none" stroke="#efe6ff" strokeWidth="4">
+      <path d="M-16 16 L 0 -18 L 16 16" />
+      <path d="M-10 4 H 10" />
+    </g>
   );
 }
 
