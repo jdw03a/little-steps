@@ -8,6 +8,7 @@ import {
   nearestFraction,
   pointOnPolyline,
   realmPolyline,
+  standBesidePath,
   trailStops,
   walkRoute,
 } from "../src/ui/worldLayout";
@@ -70,5 +71,13 @@ describe("approved cobblestone routes", () => {
     const straight = Math.hypot(nodes[3]!.x - nodes[0]!.x, nodes[3]!.y - nodes[0]!.y);
     const walked = route.slice(1).reduce((sum, point, index) => sum + Math.hypot(point.x - route[index]!.x, point.y - route[index]!.y), 0);
     expect(walked).toBeGreaterThan(straight);
+  });
+
+  it("stands the hero beside the path so the feet stay on the cobbles", () => {
+    const node = layoutUnitNodes(content, "Math")[0]!;
+    const stand = standBesidePath("Math", node, 1);
+    const nearest = pointOnPolyline(realmPolyline("Math"), nearestFraction(realmPolyline("Math"), stand));
+    expect(Math.hypot(stand.x - node.x, stand.y - node.y)).toBeGreaterThan(40);
+    expect(Math.hypot(stand.x - nearest.x, stand.y - nearest.y)).toBeLessThan(74);
   });
 });
