@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Content } from "../content/types";
 import { starsFor, unitOpen } from "../engine/path";
 import { bossByQuarter, missingBossGear, quarterModulesComplete, quarterOpen, QUARTER_BOSSES } from "../engine/quarters";
@@ -13,7 +13,7 @@ import {
   layoutUnitNodes,
   nextPlayableModule,
   realmArtUrl,
-  standBesidePath,
+  standAlongPath,
   unitNodeState,
   walkRoute,
   type Point,
@@ -57,6 +57,8 @@ export function WorldMapScreen({
   const [heroPos, setHeroPos] = useState<Point>(() => (hero ? { x: hero.x, y: hero.y } : { x: 0, y: 0 }));
   const heroPosRef = useRef(heroPos);
   heroPosRef.current = heroPos;
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [cardHeight, setCardHeight] = useState(168);
 
   useEffect(() => {
     const box = scroller.current;
@@ -122,10 +124,14 @@ export function WorldMapScreen({
   const activeNode = nodes.find((node) => node.unitId === heroAt) ?? null;
   const cardNode = selectedNode ?? activeNode;
   const card = cardNode ? cardModel(content, profile, cardNode) : null;
-  const heroSide = heroSideFor(realm, heroPos, cardNode);
-  const heroStand = standBesidePath(realm, heroPos, heroSide);
-  const foxStand = standBesidePath(realm, heroPos, heroSide, 108);
-  const cardPos = cardNode ? placeCard(cardNode, heroStand, loadout.fox ? foxStand : null) : null;
+  const foxBehind = standAlongPath(realm, heroPos, -78);
+  const foxStand = Math.hypot(foxBehind.x - heroPos.x, foxBehind.y - heroPos.y) < 36 ? standAlongPath(realm, heroPos, 78) : foxBehind;
+  const cardPos = cardNode ? placeCard(cardNode, cardHeight) : null;
+
+  useLayoutEffect(() => {
+    const next = cardRef.current?.offsetHeight ?? 0;
+    if (next > 0 && next !== cardHeight) setCardHeight(next);
+  }, [card?.locked, card?.moduleTitle, card?.unitTitle, cardHeight, cardNode?.unitId, cardPos?.flipped]);
   const bosses = bossNormPoints(realm);
   const bossPixels = bossPoints(realm);
 
@@ -229,7 +235,7 @@ export function WorldMapScreen({
                   data-testid="world-hero"
                   src={battleArtUrl(heroPoseFile(loadout.style, "idle"))}
                   alt=""
-                  style={{ left: `${(heroStand.x / WORLD_W) * 100}%`, top: `${(heroStand.y / WORLD_H) * 100}%` }}
+                  style={{ left: `${(heroPos.x / WORLD_W) * 100}%`, top: `${(heroPos.y / WORLD_H) * 100}%` }}
                 />
                 {loadout.fox ? (
                   <img className="world-fox" data-testid="world-fox" src={battleArtUrl("fox-idle.png")} alt="" style={{ left: `${(foxStand.x / WORLD_W) * 100}%`, top: `${(foxStand.y / WORLD_H) * 100}%` }} />
@@ -239,6 +245,7 @@ export function WorldMapScreen({
             {hover ? <div className="node-tip" data-testid="node-tip" style={{ left: hover.x, top: hover.y - 78 }}>{hover.text}</div> : null}
             {cardNode && card && cardPos ? (
               <div
+                ref={cardRef}
                 className={`node-card play-callout${cardPos.flipped ? " flipped" : ""}`}
                 data-testid="node-card"
                 style={{ left: cardPos.x, top: cardPos.y, "--pointer-x": `${cardPos.pointerX}px` } as CSSProperties}
@@ -285,47 +292,15 @@ function cardModel(content: Content, profile: Profile, node: UnitNode) {
   };
 }
 
-function heroSideFor(realm: Realm, pathPoint: Point, node: UnitNode | null): 1 | -1 {
-  const left = standBesidePath(realm, pathPoint, -1);
-  const right = standBesidePath(realm, pathPoint, 1);
-  if (!node) return right.x >= pathPoint.x ? 1 : -1;
-  const card = placeCard(node);
-  const leftHit = overlaps(cardBox(card), spriteBox(left, 92));
-  const rightHit = overlaps(cardBox(card), spriteBox(right, 92));
-  if (leftHit !== rightHit) return leftHit ? 1 : -1;
-  return right.x >= left.x ? 1 : -1;
-}
-
-function spriteBox(stand: Point, size: number) {
-  return { x: stand.x - size / 2, y: stand.y - size, w: size, h: size };
-}
-
-function cardBox(card: { x: number; y: number }) {
-  return { x: card.x, y: card.y, w: 250, h: 196 };
-}
-
-function overlaps(a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }) {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-}
-
-function placeCard(node: UnitNode, heroStand?: Point, foxStand?: Point | null) {
+function placeCard(node: UnitNode, height: number) {
   const width = 250;
-  const height = 196;
-  const pointer = 112;
-  const flipped = node.y < height + pointer + 36;
-  let x = Math.max(16, Math.min(WORLD_W - width - 16, node.x - width / 2));
+  const pointer = 16;
+  const heroH = 92;
+  const flipped = node.y - heroH < height + pointer + 28;
+  const x = Math.max(16, Math.min(WORLD_W - width - 16, node.x - width / 2));
   const y = flipped
-    ? Math.min(WORLD_H - height - 16, node.y + 36)
-    : Math.max(16, node.y - height - pointer);
-  const avoid = [heroStand, foxStand].filter((point): point is Point => !!point);
-  for (const stand of avoid) {
-    const box = spriteBox(stand, stand === foxStand ? 64 : 92);
-    if (!overlaps({ x, y, w: width, h: height }, box)) continue;
-    const minX = Math.max(16, node.x - width + 22);
-    const maxX = Math.min(WORLD_W - width - 16, node.x - 22);
-    if (stand.x >= node.x) x = Math.max(minX, Math.min(maxX, box.x - width - 8));
-    else x = Math.max(minX, Math.min(maxX, box.x + box.w + 8));
-  }
+    ? Math.min(WORLD_H - height - 16, node.y + 34)
+    : Math.max(16, node.y - heroH - pointer - height);
   const pointerX = Math.max(18, Math.min(width - 18, node.x - x));
   return { x, y, flipped, pointerX };
 }

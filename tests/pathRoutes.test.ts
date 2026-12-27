@@ -8,7 +8,7 @@ import {
   nearestFraction,
   pointOnPolyline,
   realmPolyline,
-  standBesidePath,
+  standAlongPath,
   trailStops,
   walkRoute,
 } from "../src/ui/worldLayout";
@@ -73,11 +73,11 @@ describe("approved cobblestone routes", () => {
     expect(walked).toBeGreaterThan(straight);
   });
 
-  it("stands the hero beside the path so the feet stay on the cobbles", () => {
+  it("keeps a companion stand on the painted cobblestone path", () => {
     const node = layoutUnitNodes(content, "Math")[0]!;
-    const stand = standBesidePath("Math", node, 1);
-    const nearest = pointOnPolyline(realmPolyline("Math"), nearestFraction(realmPolyline("Math"), stand));
-    expect(Math.hypot(stand.x - node.x, stand.y - node.y)).toBeGreaterThan(40);
-    expect(Math.hypot(stand.x - nearest.x, stand.y - nearest.y)).toBeLessThan(74);
+    const fox = standAlongPath("Math", node, -78);
+    const nearest = pointOnPolyline(realmPolyline("Math"), nearestFraction(realmPolyline("Math"), fox));
+    expect(Math.hypot(fox.x - nearest.x, fox.y - nearest.y)).toBeLessThan(1.5);
+    expect(Math.hypot(fox.x - node.x, fox.y - node.y)).toBeGreaterThan(30);
   });
 });

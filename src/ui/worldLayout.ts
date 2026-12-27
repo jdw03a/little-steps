@@ -165,24 +165,14 @@ export function nearestFraction(points: Point[], target: Point): number {
   return best;
 }
 
-export function pathNormal(subject: Realm, point: Point): Point {
+/** A point a short distance along the painted path, so a companion stays on the cobbles. */
+export function standAlongPath(subject: Realm, point: Point, distance: number): Point {
   const points = realmPolyline(subject);
+  const { total } = polylineLengths(points);
+  if (total <= 0) return point;
   const t = nearestFraction(points, point);
-  const before = pointOnPolyline(points, Math.max(0, t - 0.01));
-  const after = pointOnPolyline(points, Math.min(1, t + 0.01));
-  const dx = after.x - before.x;
-  const dy = after.y - before.y;
-  const length = Math.hypot(dx, dy) || 1;
-  return { x: -dy / length, y: dx / length };
-}
-
-/** Stand beside the path point so the sprite stays on the cobbles and clear of the node. */
-export function standBesidePath(subject: Realm, point: Point, side: 1 | -1, distance = 70): Point {
-  const normal = pathNormal(subject, point);
-  return {
-    x: Math.max(36, Math.min(WORLD_W - 36, point.x + normal.x * distance * side)),
-    y: Math.max(36, Math.min(WORLD_H - 8, point.y + normal.y * distance * side)),
-  };
+  const next = Math.max(0, Math.min(1, t + distance / total));
+  return pointOnPolyline(points, next);
 }
 
 /** Points along the painted path from one spot to another, following curves and bridges. */

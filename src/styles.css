@@ -543,43 +543,41 @@ input[type="text"], input:not([type]), select, #nick {
 .world-node.node-available { background: #f5b82e; box-shadow: inset 0 8px 0 rgba(255,255,255,0.35), 0 6px 0 #b87a10; }
 .world-node.node-current { background: #f5b82e; box-shadow: 0 0 0 8px rgba(245, 184, 46, 0.7), inset 0 8px 0 rgba(255,255,255,0.35), 0 6px 0 #b87a10; animation: node-glow 1.4s ease-in-out infinite; }
 .world-node.node-locked { background: #8a99ad; box-shadow: inset 0 8px 0 rgba(255,255,255,0.18), 0 6px 0 #4a5568; }
-.world-fox { position: absolute; width: 64px; height: 64px; object-fit: contain; z-index: 4; pointer-events: none; transform: translate(-20%, -100%); }
+.world-fox { position: absolute; width: 64px; height: 64px; object-fit: contain; z-index: 5; pointer-events: none; transform: translate(-50%, -100%); }
 .node-tip { position: absolute; z-index: 8; transform: translate(-50%, -100%); background: #fff4e5; color: #243044; border: 3px solid #243044; border-radius: 12px; padding: 6px 10px; font-weight: 800; white-space: nowrap; pointer-events: none; }
 .play-callout { text-align: center; overflow: visible; }
 .play-callout::after {
   content: "";
   position: absolute;
   left: var(--pointer-x, 50%);
-  bottom: -140px;
-  margin-left: -2px;
-  width: 6px;
-  height: 128px;
-  background: #243044;
-  box-shadow: 0 0 0 2px #fff4e5;
+  bottom: -16px;
+  margin-left: -11px;
+  border: 11px solid transparent;
+  border-top-color: #243044;
   pointer-events: none;
 }
 .play-callout::before {
   content: "";
   position: absolute;
   left: var(--pointer-x, 50%);
-  bottom: -150px;
-  margin-left: -11px;
-  width: 0;
-  height: 0;
-  border: 11px solid transparent;
-  border-top-color: #243044;
+  bottom: -11px;
+  margin-left: -8px;
+  border: 8px solid transparent;
+  border-top-color: #fff4e5;
   z-index: 1;
   pointer-events: none;
 }
 .play-callout.flipped::after {
-  top: -132px;
-  bottom: auto;
-}
-.play-callout.flipped::before {
-  top: -150px;
+  top: -16px;
   bottom: auto;
   border-top-color: transparent;
   border-bottom-color: #243044;
+}
+.play-callout.flipped::before {
+  top: -11px;
+  bottom: auto;
+  border-top-color: transparent;
+  border-bottom-color: #fff4e5;
 }
 .play-callout .primary { background: #e25b12; color: white; font-weight: 800; }
 @keyframes node-glow { 50% { box-shadow: 0 0 0 14px rgba(245, 184, 46, 0.9), inset 0 8px 0 rgba(255,255,255,0.35), 0 6px 0 #b87a10; } }
