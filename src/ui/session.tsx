@@ -76,6 +76,7 @@ export function SessionScreen({
   const today = profileToday(profile);
   const profileRef = useRef(profile);
   profileRef.current = profile;
+  const battleGear = useMemo(() => battleLoadout(profile.quest), [profile.quest]);
   const closed = useRef(false);
   const [now, setNow] = useState(() => Date.now());
   const [feedback, setFeedback] = useState<"good" | "retry" | "show" | null>(null);
@@ -341,7 +342,7 @@ export function SessionScreen({
 
   if (cutscene && live) {
     const illustrated = monsterForSubject(cutscene.subject);
-    const loadout = battleLoadout(profile.quest);
+    const loadout = battleGear;
     const outcome = mapBattleOutcome(cutscene.passed, cutscene.threeStar);
     rememberBattle({ monster: illustrated, loadout, outcome, goldNote: outcome.message });
     return (

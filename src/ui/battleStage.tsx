@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { playSfx, unlockSfx } from "../audio/sfx";
 import {
   BATTLE_SPRITE_FILES,
@@ -9,6 +9,8 @@ import {
   type MonsterConfig,
 } from "../battle/catalog";
 import type { BattleOutcome } from "../battle/outcome";
+import { canUseRigBattle } from "../battle/rig/rigBattle";
+import { RigBattleStage } from "./rigBattleStage";
 
 type HeroPose = "idle" | "dash" | "attack" | "victory" | "hurt";
 type FoxPose = "idle" | "dash" | "attack" | "cheer";
@@ -117,7 +119,27 @@ function burst(state: StageState, x: number, y: number, color: string, count: nu
   }
 }
 
-export function BattleStage({
+export function BattleStage(props: {
+  monster: MonsterConfig;
+  loadout: BattleLoadout;
+  outcome: BattleOutcome;
+  sound: boolean;
+  preview?: boolean;
+  runId: number;
+  bossSrc?: string;
+  onFinished?: () => void;
+}) {
+  const [rigFailed, setRigFailed] = useState(false);
+  useEffect(() => {
+    setRigFailed(false);
+  }, [props.bossSrc, props.loadout.cloak, props.loadout.fox, props.loadout.style, props.loadout.weaponId, props.monster.id, props.preview, props.runId]);
+  if (!rigFailed && canUseRigBattle(props)) {
+    return <RigBattleStage {...props} onLoadFailed={() => setRigFailed(true)} />;
+  }
+  return <SpriteBattleStage {...props} />;
+}
+
+function SpriteBattleStage({
   monster,
   loadout,
   outcome,
@@ -367,7 +389,7 @@ export function BattleStage({
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [bossSrc, loadout, monster, outcome, preview, runId]);
+  }, [bossSrc, loadout.cloak, loadout.fox, loadout.style, loadout.weaponId, monster.id, outcome.result, outcome.threeStar, preview, runId]);
 
   return <canvas ref={canvasRef} className="battle-canvas" width={preview ? PREVIEW_W : W} height={preview ? PREVIEW_H : H} data-testid={preview ? "combo-preview" : "battle-canvas"} />;
 }
