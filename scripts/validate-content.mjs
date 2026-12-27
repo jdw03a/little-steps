@@ -216,5 +216,10 @@ for (const file of ["boss-q1-crypt-warden.jpg", "boss-q2-abyssal-shark.jpg", "bo
   try { statSync(join(bossDir, file)); }
   catch { errs.push(["missing boss portrait", file]); }
 }
+const mapDir = join(here, "..", "public", "art", "map");
+for (const file of ["world-hub-3path.jpg", "world-map-bg.jpg"]) {
+  try { statSync(join(mapDir, file)); }
+  catch { errs.push(["missing map art", file]); }
+}
 console.log(errs.length ? "ERRORS" : "all checks passed", errs);
 process.exit(errs.length ? 1 : 0);

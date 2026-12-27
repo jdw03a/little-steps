@@ -504,7 +504,15 @@ input[type="text"], input:not([type]), select, #nick {
 .world-canvas { position: relative; transform-origin: 0 0; }
 .world-scale { position: relative; }
 .world-canvas { transform-origin: 0 0; }
-.world-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.world-art, .world-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.world-bg { object-fit: fill; }
+.world-hub { position: relative; min-height: 100vh; overflow: hidden; background: #0e3d5c; }
+.world-hub-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hub-hud { position: relative; z-index: 3; }
+.hub-resume { position: relative; z-index: 3; display: block; margin: 12px auto; }
+.realm-plaque { position: absolute; z-index: 3; transform: translate(-50%, -50%); min-width: 180px; background: #fff4e5; color: #243044; border: 3px solid #243044; border-radius: 18px; padding: 10px 14px; font-weight: 800; box-shadow: 0 6px 0 #e25b12; }
+.realm-plaque span, .realm-plaque em { display: block; font-style: normal; }
+.realm-plaque:hover, .realm-plaque:focus-visible { transform: translate(-50%, calc(-50% - 4px)); }
 .world-node { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 4px solid #243044; background: #f3e0b5; font-weight: 800; font-size: 1.3rem; z-index: 2; box-shadow: 0 4px 0 #8d6236; }
 .world-node.node-completed { background: #f5b82e; }
 .world-node.node-available { background: #e25b12; color: white; box-shadow: 0 0 0 10px rgba(226, 91, 18, 0.35), 0 4px 0 #8d6236; animation: glow 1.4s ease-in-out infinite; }

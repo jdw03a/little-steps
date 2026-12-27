@@ -16,7 +16,8 @@ import { SessionScreen } from "./ui/session";
 import { conceptForModule, entryChoice } from "./engine/conceptLesson";
 import { ProgressScreen } from "./ui/progress";
 import { ConceptPlayer, ModuleChoice } from "./ui/conceptPlayer";
-import { LessonScreen, PathHome, PracticeResult, UnitFail } from "./ui/trail";
+import { LessonScreen, PracticeResult, UnitFail } from "./ui/trail";
+import { WorldHub } from "./ui/worldHub";
 import { WorldMapScreen, quarterReadyMessage } from "./ui/worldMap";
 import { BossGateScreen } from "./ui/bossGate";
 import { planQuarterQuestions } from "./engine/quarters";
@@ -81,7 +82,7 @@ export function App() {
         setDb(saved);
         void saveDB(saved);
       }
-      if (active) setView({ name: "home" });
+      setView({ name: "profiles" });
     });
     const on = () => setOffline(false);
     const off = () => setOffline(true);
@@ -189,18 +190,17 @@ export function App() {
         />
       ) : null}
       {view.name === "home" && profile ? (
-        <PathHome
+        <WorldHub
           content={content}
-          settings={db.parent.settings}
           profile={profile}
           onResume={() => {
             const subject = (content.moduleById[profile.live?.module_id ?? ""]?.subject ?? content.units.find((unit) => unit.id === profile.live?.unit_id)?.subject ?? "Math") as Subject;
             setView({ name: "session", subject });
           }}
           onPick={(subject) => setView({ name: "map", subject })}
-          onProgress={() => setView({ name: "progress" })}
           onHero={() => setView({ name: "shop" })}
-          onGrownups={() => (pinOk ? setView({ name: "parent" }) : setView({ name: "pin", next: "parent" }))}
+          onParent={() => (pinOk ? setView({ name: "parent" }) : setView({ name: "pin", next: "parent" }))}
+          onSwitchProfile={() => setView({ name: "profiles" })}
         />
       ) : null}
       {view.name === "progress" && profile ? (

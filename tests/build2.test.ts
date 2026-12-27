@@ -12,7 +12,7 @@ import {
   quarterSubjects,
 } from "../src/engine/quarters";
 import { migrateProfile, newProfile } from "../src/model/profile";
-import { BOSS_POINTS, layoutUnitNodes, pointOnPath, quarterSegment, realmPath } from "../src/ui/worldLayout";
+import { BOSS_POINTS, hubRealm, launchView, layoutUnitNodes, mapArtUrl, pointOnPath, quarterSegment, realmPath } from "../src/ui/worldLayout";
 
 const content = loadContent();
 
@@ -86,5 +86,15 @@ describe("Build 2 world map and quarterly bosses", () => {
       if (prev.subject !== node.subject || prev.quarter !== node.quarter) continue;
       expect(Math.hypot(node.x - prev.x, node.y - prev.y)).toBeGreaterThan(70);
     }
+  });
+
+  it("opens on profile selection and sends each hub plaque to its realm map", () => {
+    expect(launchView()).toBe("profiles");
+    expect(hubRealm("story-woods")).toBe("Reading");
+    expect(hubRealm("puzzle-peaks")).toBe("Logic");
+    expect(hubRealm("number-wilds")).toBe("Math");
+    expect(mapArtUrl("world-hub-3path.jpg", "/little-steps/")).toBe("/little-steps/art/map/world-hub-3path.jpg");
+    expect(mapArtUrl("world-map-bg.jpg", "./")).toBe("./art/map/world-map-bg.jpg");
+    expect(BOSS_POINTS.map((point) => point.x)).toEqual([1080, 1690, 2300, 2920]);
   });
 });

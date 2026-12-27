@@ -184,5 +184,8 @@ for sprite in ['hero-sword-idle.png','hero-sword-dash.png','hero-sword-attack.pn
 boss_dir=os.path.join(os.path.dirname(__file__),'..','public','art','bosses')
 for portrait in ['boss-q1-crypt-warden.jpg','boss-q2-abyssal-shark.jpg','boss-q3-shadow-lion.jpg','boss-q4-obsidian-dragon.jpg']:
     if not os.path.isfile(os.path.join(boss_dir, portrait)): errs.append(('missing boss portrait', portrait))
+map_dir=os.path.join(os.path.dirname(__file__),'..','public','art','map')
+for art in ['world-hub-3path.jpg','world-map-bg.jpg']:
+    if not os.path.isfile(os.path.join(map_dir, art)): errs.append(('missing map art', art))
 print('ERRORS' if errs else 'all checks passed',errs)
 sys.exit(1 if errs else 0)

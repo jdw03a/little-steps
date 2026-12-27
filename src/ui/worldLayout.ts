@@ -28,29 +28,44 @@ export const WORLD_W = 3400;
 export const WORLD_H = 1900;
 
 export const BOSS_POINTS: Point[] = [
-  { x: 860, y: 960 },
-  { x: 1620, y: 960 },
-  { x: 2380, y: 960 },
-  { x: 3120, y: 960 },
+  { x: 1080, y: 900 },
+  { x: 1690, y: 860 },
+  { x: 2300, y: 840 },
+  { x: 2920, y: 820 },
 ];
 
 const START: Record<Realm, Point> = {
-  Reading: { x: 240, y: 390 },
-  Math: { x: 240, y: 960 },
-  Logic: { x: 240, y: 1530 },
+  Reading: { x: 260, y: 430 },
+  Math: { x: 280, y: 980 },
+  Logic: { x: 280, y: 1480 },
 };
 
 const WAYPOINT_Y: Record<Realm, number[]> = {
-  Reading: [250, 300, 240, 310],
-  Math: [760, 1160, 740, 1180],
-  Logic: [1640, 1580, 1660, 1560],
+  Reading: [360, 400, 350, 410],
+  Math: [980, 940, 900, 880],
+  Logic: [1500, 1460, 1520, 1470],
 };
 
 export const REALM_LABELS: { subject: Realm; text: string; x: number; y: number }[] = [
-  { subject: "Reading", text: "Story Woods", x: 430, y: 168 },
-  { subject: "Math", text: "Number Wilds", x: 430, y: 690 },
-  { subject: "Logic", text: "Puzzle Peaks", x: 430, y: 1748 },
+  { subject: "Reading", text: "Story Woods", x: 420, y: 250 },
+  { subject: "Math", text: "Number Wilds", x: 420, y: 760 },
+  { subject: "Logic", text: "Puzzle Peaks", x: 420, y: 1680 },
 ];
+
+export function mapArtUrl(file: string, base = import.meta.env.BASE_URL): string {
+  const prefix = base.endsWith("/") ? base : `${base}/`;
+  return `${prefix}art/map/${file}`;
+}
+
+export function launchView(): "profiles" {
+  return "profiles";
+}
+
+export function hubRealm(plaque: "story-woods" | "puzzle-peaks" | "number-wilds"): Realm {
+  if (plaque === "story-woods") return "Reading";
+  if (plaque === "puzzle-peaks") return "Logic";
+  return "Math";
+}
 
 export function realmPath(subject: Realm): Cubic[] {
   const curves: Cubic[] = [];
@@ -140,7 +155,7 @@ export function layoutUnitNodes(content: Content): UnitNode[] {
       const segment = quarterSegment(subject, quarter);
       units.forEach((unit, index) => {
         placed.add(unit.id);
-        const fraction = units.length === 1 ? 0.46 : 0.16 + (index / (units.length - 1)) * 0.62;
+        const fraction = units.length === 1 ? 0.42 : 0.06 + (index / (units.length - 1)) * 0.78;
         const point = pointOnPath(segment, fraction);
         nodes.push({ unitId: unit.id, title: unit.name, subject, quarter, x: point.x, y: point.y });
       });
