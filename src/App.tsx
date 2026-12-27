@@ -19,6 +19,8 @@ import { ConceptPlayer, ModuleChoice } from "./ui/conceptPlayer";
 import { LessonScreen, MapScreen, PathHome, PracticeResult, UnitFail } from "./ui/trail";
 import { UnitCheckScreen } from "./ui/unitCheck";
 import { HeroShop } from "./ui/heroShop";
+import { BattleCutscene } from "./ui/battle";
+import { recalledBattle } from "./battle/lastBattle";
 import { childPlace, rememberChild } from "./ui/placeMemory";
 
 type Subject = "Math" | "Reading" | "Logic";
@@ -47,6 +49,7 @@ export function App() {
   const dbRef = useRef<Database | null>(null);
   const [view, setView] = useState<View>({ name: "profiles" });
   const [pinOk, setPinOk] = useState(false);
+  const [replaying, setReplaying] = useState(false);
   const [offline, setOffline] = useState(typeof navigator !== "undefined" ? !navigator.onLine : false);
   const debug = useMemo(() => {
     const params = new URLSearchParams(window.location.search);
@@ -90,6 +93,12 @@ export function App() {
     dbRef.current = next;
     setDb(next);
     void saveDB(next);
+  }
+
+  function toggleSound() {
+    const current = dbRef.current;
+    if (!current) return;
+    commit({ ...current, parent: { ...current.parent, settings: { ...current.parent.settings, sound: !current.parent.settings.sound } } });
   }
 
   function updateProfile(id: string, recipe: (profile: Profile) => Profile) {
@@ -277,6 +286,7 @@ export function App() {
           rules={content.rules}
           onAgain={() => startPractice(profile, view.moduleId, true, view.subject)}
           onMap={() => setView({ name: "map", subject: view.subject })}
+          onReplay={() => setReplaying(true)}
         />
       ) : null}
       {view.name === "unit-fail" && profile ? (
@@ -311,6 +321,7 @@ export function App() {
           profile={profile}
           settings={db.parent.settings}
           helper={helper}
+          onToggleSound={toggleSound}
           onChange={(next) => updateProfile(next.id, () => next)}
           onFinish={(next, outcome) => {
             updateProfile(next.id, () => next);
@@ -333,7 +344,7 @@ export function App() {
         />
       ) : null}
       {view.name === "shop" && profile ? (
-        <HeroShop content={content} profile={profile} settings={db.parent.settings} onChange={(next) => updateProfile(next.id, () => next)} onBack={() => setView({ name: "home" })} />
+        <HeroShop content={content} profile={profile} settings={db.parent.settings} onChange={(next) => updateProfile(next.id, () => next)} onBack={() => setView({ name: "home" })} onToggleSound={toggleSound} />
       ) : null}
       {view.name === "boss-choice" && profile ? (
         <div className="screen" data-testid="boss-retry">
@@ -366,6 +377,7 @@ export function App() {
               profile={view.profile}
               settings={db.parent.settings}
               helper={helper}
+              onToggleSound={toggleSound}
               onChange={(next) => setView({ ...view, profile: next })}
               onFinish={() => setView({ name: "parent" })}
               onExit={() => setView({ name: "parent" })}
@@ -512,6 +524,22 @@ export function App() {
         />
       ) : null}
       {view.name === "about" ? <AboutScreen onBack={() => setView(profile ? { name: "home" } : { name: "profiles" })} /> : null}
+      {replaying && recalledBattle() ? (
+        <div className="replay-layer">
+          <BattleCutscene
+            kind={recalledBattle()!.outcome.result === "win" ? "victory" : "defeat"}
+            monster={{ name: recalledBattle()!.monster.name, emoji: "" }}
+            illustrated={recalledBattle()!.monster}
+            loadout={recalledBattle()!.loadout}
+            outcome={recalledBattle()!.outcome}
+            line={recalledBattle()!.outcome.message}
+            settings={db.parent.settings}
+            audio={content.audioById}
+            onDone={() => setReplaying(false)}
+            onToggleSound={toggleSound}
+          />
+        </div>
+      ) : null}
       <p className="sr-only">Today for the active child is {profile ? profileToday(profile) : "not started"}.</p>
     </div>
   );

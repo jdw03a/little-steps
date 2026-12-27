@@ -435,6 +435,7 @@ export function PracticeResult({
   rules,
   onAgain,
   onMap,
+  onReplay,
 }: {
   points: number;
   passed: boolean;
@@ -442,6 +443,7 @@ export function PracticeResult({
   rules: MasteryRules;
   onAgain: () => void;
   onMap: () => void;
+  onReplay?: () => void;
 }) {
   return (
     <div className="screen" data-testid="practice-result">
@@ -455,6 +457,11 @@ export function PracticeResult({
           Try again, a little easier
         </button>
       )}
+      {onReplay ? (
+        <button type="button" className="secondary" data-testid="replay-battle" onClick={onReplay}>
+          Replay Battle
+        </button>
+      ) : null}
       <button type="button" className="secondary" onClick={onMap}>
         Back to the map
       </button>

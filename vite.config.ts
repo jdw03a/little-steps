@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => ({
       ? null
       : VitePWA({
           registerType: "autoUpdate",
-          includeAssets: ["favicon.svg", "icons/*.png", "art/openmoji/*.svg"],
+          includeAssets: ["favicon.svg", "icons/*.png", "art/openmoji/*.svg", "art/battle/*.png"],
           manifest: {
             name: "Little Steps",
             short_name: "Little Steps",

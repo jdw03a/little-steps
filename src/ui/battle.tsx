@@ -1,10 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { speakParts, stopSpeech } from "../audio/player";
+import { playSfx, unlockSfx } from "../audio/sfx";
+import { battleArtUrl, heroPoseFile, type BattleLoadout, type MonsterConfig } from "../battle/catalog";
+import type { BattleOutcome } from "../battle/outcome";
 import type { QuestPack } from "../engine/quest";
 import type { Settings } from "../model/types";
+import { BattleStage } from "./battleStage";
 
-export const VICTORY_MS = 4200;
-export const DEFEAT_MS = 2300;
+export const VICTORY_MS = 10500;
+export const DEFEAT_MS = 10500;
 
 /** What the monster may show. A riddle line, or a fill-in stem. Never the spoken question. */
 export function monsterBubble(promptVisibility: string | undefined, promptText: string, riddle: string): string {
@@ -43,52 +47,85 @@ export function MonsterAsk({
 
 export function BattleCutscene({
   kind,
-  hero,
   monster,
-  blood,
+  illustrated,
+  loadout,
+  outcome,
   line,
   settings,
   audio,
   onDone,
+  onToggleSound,
 }: {
   kind: "victory" | "defeat";
-  hero: string[];
+  hero?: string[];
   monster: { name: string; emoji: string };
-  blood: boolean;
+  illustrated: MonsterConfig;
+  loadout: BattleLoadout;
+  outcome: BattleOutcome;
+  blood?: boolean;
   line: string;
   settings: Settings;
   audio: Parameters<typeof speakParts>[1];
   onDone: () => void;
+  onToggleSound?: () => void;
 }) {
+  const [phase, setPhase] = useState<"fight" | "summary">("fight");
+  const [runId, setRunId] = useState(1);
   const doneRef = useRef(onDone);
   doneRef.current = onDone;
+
   useEffect(() => {
+    unlockSfx();
     if (settings.sound) void speakParts([{ text: line }], audio, 1);
-    const timer = window.setTimeout(() => doneRef.current(), kind === "victory" ? VICTORY_MS : DEFEAT_MS);
-    return () => {
-      window.clearTimeout(timer);
-      stopSpeech();
-    };
-  }, [audio, kind, line, settings.sound]);
+    return () => stopSpeech();
+  }, [audio, line, runId, settings.sound]);
+
+  if (phase === "summary") {
+    return (
+      <div className="battle-summary screen" data-testid="battle-summary">
+        <h1>{outcome.result === "win" ? "Victory!" : "Close!"}</h1>
+        <p className="prompt">{outcome.message}</p>
+        <p className="quiet">{illustrated.realm} · {illustrated.name}</p>
+        <img className="summary-hero" src={battleArtUrl(heroPoseFile(loadout.style, outcome.result === "win" ? "victory" : "idle"))} alt="" />
+        <button
+          type="button"
+          className="primary"
+          data-testid="replay-battle"
+          onClick={() => {
+            playSfx("pop", settings.sound);
+            setRunId((value) => value + 1);
+            setPhase("fight");
+          }}
+        >
+          Replay Battle
+        </button>
+        <button type="button" className="secondary" data-testid="battle-continue" onClick={() => doneRef.current()}>
+          Continue
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <div className={`cutscene cutscene-${kind}`} data-testid={kind === "victory" ? "cutscene-victory" : "cutscene-defeat"}>
-      <button type="button" className="secondary skip-cutscene" data-testid="skip-cutscene" onClick={onDone}>
+    <div className={`cutscene battle-cutscene cutscene-${kind}`} data-testid={kind === "victory" ? "cutscene-victory" : "cutscene-defeat"}>
+      <button type="button" className="secondary skip-cutscene" data-testid="skip-cutscene" onClick={() => setPhase("summary")}>
         Skip
       </button>
-      <div className="cut-hero" data-testid="cut-hero">
-        <span className="sprite">{hero.join("")}</span>
-        {kind === "defeat" ? <span className="spin-stars" data-testid="hero-stars">✨💫✨</span> : null}
-      </div>
-      <div className="cut-monster">
-        <span className="sprite">{monster.emoji}</span>
-        <span className="fighter-name">{monster.name}</span>
-        {kind === "victory" && blood ? (
-          <span className="blood" data-testid="cartoon-blood" aria-hidden="true"><i /><i /><i /></span>
-        ) : null}
-        {kind === "victory" && !blood ? <span className="spin-stars" data-testid="monster-poof">✨ poof</span> : null}
-        {kind === "victory" ? <span className="gold-burst" data-testid="gold-burst">🪙🪙🪙</span> : null}
-      </div>
-      <p className="narrator" data-testid="narrator">{line}</p>
+      {onToggleSound ? (
+        <button type="button" className="secondary mute-toggle" data-testid="mute-toggle" onClick={onToggleSound}>
+          {settings.sound ? "Sound on" : "Sound off"}
+        </button>
+      ) : null}
+      <BattleStage
+        monster={illustrated}
+        loadout={loadout}
+        outcome={outcome}
+        sound={settings.sound}
+        runId={runId}
+        onFinished={() => setPhase("summary")}
+      />
+      <p className="narrator" data-testid="narrator">{monster.name ? line : line}</p>
     </div>
   );
 }

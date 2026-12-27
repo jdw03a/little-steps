@@ -198,5 +198,18 @@ for (const mode of ["generated", "hybrid", "bank"]) {
   modes[mode] = plan.filter((family) => family.mode === mode).reduce((sum, family) => sum + family.skills.length, 0);
 }
 console.log("mode counts", modes);
+const battleDir = join(here, "..", "public", "art", "battle");
+const battleSprites = [
+  "hero-sword-idle.png", "hero-sword-dash.png", "hero-sword-attack.png", "hero-sword-victory.png",
+  "hero-bow-idle.png", "hero-bow-attack.png", "hero-staff-idle.png", "hero-staff-attack.png",
+  "fox-idle.png", "fox-dash.png", "fox-attack.png", "fox-cheer.png",
+  "skeleton-idle.png", "skeleton-attack.png", "skeleton-hit.png",
+  "wraith-idle.png", "wraith-attack.png", "wraith-hit.png",
+  "troll-idle.png", "troll-attack.png", "troll-hit.png",
+];
+for (const file of battleSprites) {
+  try { statSync(join(battleDir, file)); }
+  catch { errs.push(["missing battle sprite", file]); }
+}
 console.log(errs.length ? "ERRORS" : "all checks passed", errs);
 process.exit(errs.length ? 1 : 0);

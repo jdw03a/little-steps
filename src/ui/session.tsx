@@ -12,9 +12,12 @@ import type { Item, ResponseBody } from "../engine/items";
 import type { LiveSession, Profile, Settings } from "../model/types";
 import { profileToday } from "../model/profile";
 import { AnswerArea, Stimulus } from "./activity";
-import { BattleCutscene, MonsterAsk, heroSprites, monsterBubble } from "./battle";
-import { bossFor, grantChallengeGold, grantFirstPass, monsterFor } from "../engine/quest";
+import { BattleCutscene } from "./battle";
+import { grantChallengeGold, grantFirstPass } from "../engine/quest";
 import { showPromptText } from "./promptText";
+import { battleArtUrl, battleLoadout, heroPoseFile, monsterForSubject } from "../battle/catalog";
+import { mapBattleOutcome, practiceThreeStar, unitThreeStar } from "../battle/outcome";
+import { rememberBattle } from "../battle/lastBattle";
 
 function RevealedSentence({ text }: { text: string }) {
   const words = text.trim().split(/\s+/);
@@ -56,6 +59,7 @@ export function SessionScreen({
   onChange,
   onFinish,
   onExit,
+  onToggleSound,
 }: {
   content: Content;
   profile: Profile;
@@ -64,6 +68,7 @@ export function SessionScreen({
   onChange: (profile: Profile) => void;
   onFinish: (profile: Profile, outcome: { kind: LiveSession["kind"]; moduleId?: string; unitId?: string; points: number; passed: boolean; best: number; missed?: string[] }) => void;
   onExit: () => void;
+  onToggleSound?: () => void;
 }) {
   const today = profileToday(profile);
   const profileRef = useRef(profile);
@@ -80,7 +85,7 @@ export function SessionScreen({
   const [stopAsk, setStopAsk] = useState(false);
   const [pairMisses, setPairMisses] = useState(0);
   const [hintLine, setHintLine] = useState("");
-  const [cutscene, setCutscene] = useState<null | { passed: boolean; done: () => void }>(null);
+  const [cutscene, setCutscene] = useState<null | { passed: boolean; threeStar: boolean; subject: string; done: () => void }>(null);
   const started = useRef(Date.now());
 
   const live = profile.live;
@@ -153,7 +158,8 @@ export function SessionScreen({
       }
       const passed = progress.complete && pointTotal >= content.rules.module.pass_points;
       const outcome = { kind: "practice" as const, moduleId: session.module_id, points: pointTotal, passed, best: progress.best_score };
-      setCutscene({ passed, done: () => onFinish(profileNext, outcome) });
+      const subject = content.moduleById[session.module_id]?.subject ?? "Math";
+      setCutscene({ passed, threeStar: practiceThreeStar(pointTotal), subject, done: () => onFinish(profileNext, outcome) });
       return;
     }
     if (session.kind === "lesson" && session.module_id) {
@@ -168,7 +174,8 @@ export function SessionScreen({
       const progress = applyUnitResult(profileNext.units[session.unit_id], result.ratio, passed, today, session.missed ?? [], settings.unit_retry_days);
       profileNext = { ...profileNext, units: { ...profileNext.units, [session.unit_id]: progress } };
       const outcome = { kind: "unit-test" as const, unitId: session.unit_id, points: result.points, passed, best: result.ratio, missed: session.missed ?? [] };
-      setCutscene({ passed, done: () => onFinish(profileNext, outcome) });
+      const subject = content.units.find((unit) => unit.id === session.unit_id)?.subject ?? "Math";
+      setCutscene({ passed, threeStar: unitThreeStar(result.ratio), subject, done: () => onFinish(profileNext, outcome) });
       return;
     }
     onFinish(profileNext, { kind: session.kind, points: pointTotal, passed: true, best: pointTotal });
@@ -286,19 +293,22 @@ export function SessionScreen({
   }, [now, live?.deadline_ms, live?.id]);
 
   if (cutscene && live) {
-    const monster = live.kind === "unit-test" && live.unit_id
-      ? bossFor(content.units.find((unit) => unit.id === live.unit_id) ?? content.units[0]!, content.quest)
-      : monsterFor(content.moduleById[live.module_id ?? ""] ?? content.modules[0]!, content.quest, 0);
+    const illustrated = monsterForSubject(cutscene.subject);
+    const loadout = battleLoadout(profile.quest);
+    const outcome = mapBattleOutcome(cutscene.passed, cutscene.threeStar);
+    rememberBattle({ monster: illustrated, loadout, outcome, goldNote: outcome.message });
     return (
       <BattleCutscene
         kind={cutscene.passed ? "victory" : "defeat"}
-        hero={heroSprites(content.quest, profile.quest?.equipped ?? {}, (id) => content.quest.optional.find((piece) => piece.id === id)?.emoji ?? (id.startsWith("gear:") ? "🛡️" : undefined))}
-        monster={monster}
-        blood={settings.cartoonBlood !== false}
-        line={cutscene.passed ? content.quest.lines.victory : content.quest.lines.defeat}
+        monster={{ name: illustrated.name, emoji: "" }}
+        illustrated={illustrated}
+        loadout={loadout}
+        outcome={outcome}
+        line={outcome.message}
         settings={settings}
         audio={content.audioById}
         onDone={cutscene.done}
+        onToggleSound={onToggleSound}
       />
     );
   }
@@ -324,16 +334,6 @@ export function SessionScreen({
     );
   }
 
-  function askingMonster() {
-    if (live?.kind === "unit-test" && live.unit_id) {
-      const unit = content.units.find((entry) => entry.id === live.unit_id);
-      return unit ? bossFor(unit, content.quest) : { name: "Boss", emoji: "🐉" };
-    }
-    const mod = live?.module_id ? content.moduleById[live.module_id] : undefined;
-    if (!mod) return { name: "Monster", emoji: "👾" };
-    const unit = content.units.find((entry) => entry.modules.includes(mod.id));
-    return monsterFor(mod, content.quest, unit ? unit.modules.indexOf(mod.id) : 0);
-  }
   const shown = reduced
     ? { ...item, choices: item.choices.filter((choice) => item.correctIds.includes(choice.id) || choice.id === item.choices.find((c) => !item.correctIds.includes(c.id))?.id) }
     : item;
@@ -397,13 +397,9 @@ export function SessionScreen({
           ★ {live.stars}
         </div>
       </header>
-      <MonsterAsk
-        monster={askingMonster()}
-        bubble={monsterBubble(item.promptVisibility, item.promptText, content.quest.lines.riddle ?? "Answer my riddle!")}
-        talking={!audioDone}
-        reaction={feedback === "good" ? "flinch" : feedback ? "smirk" : "none"}
-        onHear={() => void speakParts(item.speak, content.audioById, settings.audio_rate)}
-      />
+      <div className="hero-portrait" data-testid="hero-portrait">
+        <img src={battleArtUrl(heroPoseFile(battleLoadout(profile.quest).style, "idle"))} alt="" />
+      </div>
       {live.deadline_ms ? <SunTimer startedMs={live.started_ms} minutes={settings.unit_test_minutes || content.rules.unit_test.minutes} /> : null}
       {live.kind === "lesson" ? <p className="easier">Try it with me.</p> : null}
       {planned.reason === "challenge" || item.challenge ? <p className="challenge-banner" data-testid="challenge-banner">Challenge!</p> : null}

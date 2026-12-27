@@ -178,5 +178,8 @@ if variety.get('distinctAnswersPerSet') is not True or variety.get('noConsecutiv
 economy=rules.get('quest') or {}
 for key in ('firstPassGold','challengeGold','gearCost','bossRetryGoldCost'):
     if not isinstance(economy.get(key), int) or economy[key] < 0: errs.append(('quest gold', key))
+battle_dir=os.path.join(os.path.dirname(__file__),'..','public','art','battle')
+for sprite in ['hero-sword-idle.png','hero-sword-dash.png','hero-sword-attack.png','hero-sword-victory.png','hero-bow-idle.png','hero-bow-attack.png','hero-staff-idle.png','hero-staff-attack.png','fox-idle.png','fox-dash.png','fox-attack.png','fox-cheer.png','skeleton-idle.png','skeleton-attack.png','skeleton-hit.png','wraith-idle.png','wraith-attack.png','wraith-hit.png','troll-idle.png','troll-attack.png','troll-hit.png']:
+    if not os.path.isfile(os.path.join(battle_dir, sprite)): errs.append(('missing battle sprite', sprite))
 print('ERRORS' if errs else 'all checks passed',errs)
 sys.exit(1 if errs else 0)

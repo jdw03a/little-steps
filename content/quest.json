@@ -22,7 +22,11 @@
     { "id": "pet-fox", "name": "Fox pet", "kind": "pet", "cost": 80, "emoji": "🦊" },
     { "id": "helm-gold", "name": "Gold helm", "kind": "helmet", "cost": 60, "emoji": "👑" },
     { "id": "cloak-star", "name": "Star cloak", "kind": "cloak", "cost": 70, "emoji": "🧣" },
-    { "id": "sword-plus", "name": "Plus sword", "kind": "weapon", "cost": 90, "emoji": "⚔️" }
+    { "id": "sword-plus", "name": "Plus sword", "kind": "weapon", "cost": 90, "emoji": "⚔️" },
+    { "id": "oak-sword", "name": "Oak Sword", "kind": "weapon", "cost": 0, "emoji": "🗡️" },
+    { "id": "hunter-bow", "name": "Hunter Bow", "kind": "weapon", "cost": 90, "emoji": "🏹" },
+    { "id": "crystal-staff", "name": "Crystal Staff", "kind": "weapon", "cost": 120, "emoji": "🪄" },
+    { "id": "flame-blade", "name": "Flame Blade", "kind": "weapon", "cost": 200, "emoji": "🔥" }
   ],
   "lines": {
     "opening": "Our hero sets out on his epic journey to find fortune and glory.",

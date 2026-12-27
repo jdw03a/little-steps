@@ -56,10 +56,10 @@ describe("monster questions", () => {
     expect(bubble.includes(String(spoken.numericAnswer ?? spoken.correctIds[0]))).toBe(false);
     const stem = generateItem(content, profile, { skillId: "M.K.MD.compare-length", templateId: "measure/length", tier: 2 }, 2);
     expect(monsterBubble(stem.promptVisibility, stem.promptText, "Answer my riddle!")).toBe(stem.promptText);
-    expect(VICTORY_MS).toBeGreaterThanOrEqual(3500);
-    expect(VICTORY_MS).toBeLessThanOrEqual(4500);
-    expect(DEFEAT_MS).toBeGreaterThanOrEqual(2000);
-    expect(DEFEAT_MS).toBeLessThanOrEqual(2500);
+    expect(VICTORY_MS).toBeGreaterThanOrEqual(10000);
+    expect(VICTORY_MS).toBeLessThanOrEqual(14000);
+    expect(DEFEAT_MS).toBeGreaterThanOrEqual(10000);
+    expect(DEFEAT_MS).toBeLessThanOrEqual(14000);
   });
 });
 
