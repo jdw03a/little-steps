@@ -728,7 +728,7 @@ function evaluateFullWinFight(t, s, breathe) {
       const u = easeInOut((t - 15.00) / 0.42);
       H.x = lerp(632, 540, u);
       H.pose = lerpPose(HERO_POSES.slashDownHit, HERO_POSES.jumpCrouch, u);
-      E.x = 804;
+      E.x = 750;
       E.pose = lerpPose(SKEL_POSES.hit, SKEL_POSES.idle, u);
     } else if (t < 16.32) {
       const u = (t - 15.42) / 0.90;
@@ -736,7 +736,7 @@ function evaluateFullWinFight(t, s, breathe) {
       H.lift = Math.sin(u * Math.PI) * 165;
       if (u < 0.68) H.pose = lerpPose(HERO_POSES.jumpCrouch, HERO_POSES.jumpApex, easeOut(u / 0.5));
       else H.pose = lerpPose(HERO_POSES.jumpApex, HERO_POSES.smashLand, easeIn((u - 0.68) / 0.32));
-      E.x = 804;
+      E.x = 750;
     } else {
       const u = (t - 16.32) / 0.83;
       H.x = 655;
@@ -748,7 +748,7 @@ function evaluateFullWinFight(t, s, breathe) {
       s.camera.shake = Math.max(0, (1 - u / 0.42) * 15);
       s.camera.flash = Math.max(0, (1 - u / 0.22) * 0.45);
       s.callouts.push({ text: "SMASH!!", x: 715, y: 185, age: clamp(u / 0.85, 0, 1), color: "#FFE066" });
-      E.x = lerp(804, 828, easeOut(u));
+      E.x = 750;
       E.pose = SKEL_POSES.hit;
       E.flash = Math.max(0, 1 - u / 0.35);
       E.rot = easeIn(u) * 1.15;
@@ -761,7 +761,7 @@ function evaluateFullWinFight(t, s, breathe) {
   const u = easeOut((t - 17.15) / 0.55);
   H.x = lerp(655, 520, u);
   H.pose = lerpPose(HERO_POSES.idle, HERO_POSES.victory, u);
-  E.x = 828;
+  E.x = 750;
   E.alpha = 0;
   s.styleNote = "Mastery Battle Won!";
   s.caption = "Victory! 3-Star Mastery defeats the Ember Skeleton Knight!";
