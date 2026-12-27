@@ -7,6 +7,7 @@ import { statusOf, type DisplayStatus } from "../content/types";
 import { average, setSkillManual } from "../engine/mastery";
 import { ProgressScreen } from "./progress";
 import { MapScreen } from "./trail";
+import { QUARTER_BOSSES } from "../engine/quarters";
 import { UnitList } from "./unitList";
 import type { Database, Profile, Settings } from "../model/types";
 import { profileToday } from "../model/profile";
@@ -33,7 +34,7 @@ export function ParentScreen({
   onProfile: (profile: Profile) => void;
   onReplace: (db: Database) => void;
   onBack: () => void;
-  onTest: (action: { kind: "module" | "lesson" | "check" | "boss"; subject: "Math" | "Reading" | "Logic"; id: string; live?: import("../model/types").LiveSession }) => void;
+  onTest: (action: { kind: "module" | "lesson" | "check" | "boss" | "quarter"; subject: "Math" | "Reading" | "Logic"; id: string; live?: import("../model/types").LiveSession }) => void;
 }) {
   const saved = parentPlace();
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -163,6 +164,13 @@ export function ParentScreen({
       </div>
       {tab === "map" ? (
         <>
+          <div className="filters" data-testid="parent-quarter-tests">
+            {QUARTER_BOSSES.map((boss) => (
+              <button key={boss.id} type="button" className="chip" data-testid={`parent-quarter-${boss.quarter}`} onClick={() => onTest({ kind: "quarter", subject: "Math", id: String(boss.quarter) })}>
+                Test {boss.dungeonName}
+              </button>
+            ))}
+          </div>
           <div className="filters">
             <button type="button" className={mapSubject === "Math" ? "chip on" : "chip"} onClick={() => setMapSubject("Math")}>Math map</button>
             <button type="button" className={mapSubject === "Reading" ? "chip on" : "chip"} onClick={() => setMapSubject("Reading")}>Reading map</button>

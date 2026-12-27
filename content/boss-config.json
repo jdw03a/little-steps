@@ -1,0 +1,71 @@
+{
+  "version": "2.0.0",
+  "phase": "Build 2 - Giant 3-Path World Map & Quarterly Gear-Gated Boss Dungeons",
+  "quarterlyCheckpoints": [
+    {
+      "quarter": 1,
+      "progressPct": 25,
+      "id": "q1-crypt-warden",
+      "bossName": "Iron-Bound Crypt Warden",
+      "dungeonName": "Sunken Crypt Gate",
+      "portrait": "assets/bosses/boss-q1-crypt-warden.jpg",
+      "requiredGear": ["oak-sword"],
+      "requiredGearLabels": ["Oak Sword & Shield"],
+      "rewardGold": 120,
+      "taunt": "Halt, little traveler! Show me your skills before you pass my iron gate!",
+      "victoryLine": "Well fought! The path ahead is yours.",
+      "defeatLine": "Not quite yet! Sharpen your skills and challenge me again!",
+      "videoUrl": null,
+      "videoReadyForBuild25": true
+    },
+    {
+      "quarter": 2,
+      "progressPct": 50,
+      "id": "q2-abyssal-shark",
+      "bossName": "Chained Abyssal Shark",
+      "dungeonName": "Spectral Tide Citadel",
+      "portrait": "assets/bosses/boss-q2-abyssal-shark.jpg",
+      "requiredGear": ["hunter-bow"],
+      "requiredGearLabels": ["Hunter Bow (90 Gold)"],
+      "rewardGold": 160,
+      "taunt": "From the deep dark tide I rise! Only a true archer can outsmart my waters!",
+      "victoryLine": "You pierced the tide! Onward to the peaks!",
+      "defeatLine": "The current was strong—train a little more and dive back in!",
+      "videoUrl": null,
+      "videoReadyForBuild25": true
+    },
+    {
+      "quarter": 3,
+      "progressPct": 75,
+      "id": "q3-shadow-lion",
+      "bossName": "Cursed Shadow-Mane Lion",
+      "dungeonName": "Obsidian Peak Keep",
+      "portrait": "assets/bosses/boss-q3-shadow-lion.jpg",
+      "requiredGear": ["crystal-staff", "cloak-star"],
+      "requiredGearLabels": ["Crystal Staff (120 Gold)", "Star Cloak (70 Gold)"],
+      "rewardGold": 200,
+      "taunt": "Hear my roar across the peaks! Bring magic and courage, or turn back now!",
+      "victoryLine": "Your light broke the shadow! The Grand Citadel awaits!",
+      "defeatLine": "A brave stand! Practice your spells and return stronger!",
+      "videoUrl": null,
+      "videoReadyForBuild25": true
+    },
+    {
+      "quarter": 4,
+      "progressPct": 100,
+      "id": "q4-obsidian-dragon",
+      "bossName": "Obsidian Ember Dragon",
+      "dungeonName": "Obsidian Citadel",
+      "portrait": "assets/bosses/boss-q4-obsidian-dragon.jpg",
+      "requiredGear": ["flame-blade", "pet-fox"],
+      "requiredGearLabels": ["Flame Blade (200 Gold)", "Fox Companion (80 Gold)"],
+      "rewardGold": 250,
+      "taunt": "Think you can cross my fiery bridge, little hero? Prove your mastery!",
+      "victoryLine": "Incredible! You conquered the Obsidian Citadel and mastered the grade!",
+      "defeatLine": "The flames were fierce, hero! Rest up, practice, and come claim your crown!",
+      "videoUrl": null,
+      "videoReadyForBuild25": true,
+      "isFinale": true
+    }
+  ]
+}

@@ -13,7 +13,7 @@ export interface QuestPack {
 }
 
 export function blankQuest(): QuestState {
-  return { gold: 0, owned: [], equipped: {}, slain: [], relocked: [], paidModules: [], paidChallenges: [], migrated: false, heardOpening: false };
+  return { gold: 0, owned: [], equipped: {}, slain: [], relocked: [], paidModules: [], paidChallenges: [], migrated: false, heardOpening: false, quarterBosses: {}, gradeCrown: false };
 }
 
 export function gearId(moduleId: string): string {

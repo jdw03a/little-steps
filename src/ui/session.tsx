@@ -18,6 +18,8 @@ import { showPromptText } from "./promptText";
 import { battleArtUrl, battleLoadout, heroPoseFile, monsterForSubject } from "../battle/catalog";
 import { mapBattleOutcome, practiceThreeStar, unitThreeStar } from "../battle/outcome";
 import { rememberBattle } from "../battle/lastBattle";
+import { applyQuarterVictory, bossByQuarter } from "../engine/quarters";
+import { BossVictory } from "./bossVictory";
 
 function RevealedSentence({ text }: { text: string }) {
   const words = text.trim().split(/\s+/);
@@ -66,7 +68,7 @@ export function SessionScreen({
   settings: Settings;
   helper: boolean;
   onChange: (profile: Profile) => void;
-  onFinish: (profile: Profile, outcome: { kind: LiveSession["kind"]; moduleId?: string; unitId?: string; points: number; passed: boolean; best: number; missed?: string[] }) => void;
+  onFinish: (profile: Profile, outcome: { kind: LiveSession["kind"]; moduleId?: string; unitId?: string; quarter?: number; points: number; passed: boolean; best: number; missed?: string[] }) => void;
   onExit: () => void;
   onToggleSound?: () => void;
 }) {
@@ -85,7 +87,7 @@ export function SessionScreen({
   const [stopAsk, setStopAsk] = useState(false);
   const [pairMisses, setPairMisses] = useState(0);
   const [hintLine, setHintLine] = useState("");
-  const [cutscene, setCutscene] = useState<null | { passed: boolean; threeStar: boolean; subject: string; done: () => void }>(null);
+  const [cutscene, setCutscene] = useState<null | { passed: boolean; threeStar: boolean; subject: string; quarter?: number; done: () => void }>(null);
   const started = useRef(Date.now());
 
   const live = profile.live;
@@ -166,6 +168,16 @@ export function SessionScreen({
       const prev = profileNext.modules[session.module_id] ?? { lesson_done: false, best_score: 0, complete: false, runs: 0, review: null };
       profileNext = { ...profileNext, modules: { ...profileNext.modules, [session.module_id]: { ...prev, lesson_done: true } } };
       onFinish(profileNext, { kind: "lesson", moduleId: session.module_id, points: 0, passed: true, best: 0 });
+      return;
+    }
+    if (session.kind === "unit-test" && session.quarter) {
+      const result = scoreUnitTest(scored, unanswered);
+      const passed = unitTestPassed(result.ratio, content.rules, settings.unit_pass_percent);
+      const boss = bossByQuarter(session.quarter);
+      let quarterProfile = profileNext;
+      if (passed && !session.parentTest) quarterProfile = applyQuarterVictory(quarterProfile, boss);
+      const outcome = { kind: "unit-test" as const, quarter: session.quarter, points: result.points, passed, best: result.ratio, missed: session.missed ?? [] };
+      setCutscene({ passed, threeStar: unitThreeStar(result.ratio), subject: "Math", quarter: session.quarter, done: () => onFinish(quarterProfile, outcome) });
       return;
     }
     if (session.kind === "unit-test" && session.unit_id) {
@@ -291,6 +303,10 @@ export function SessionScreen({
     const unanswered = Math.max(0, session.queue.length - session.answered);
     finish(current, session, unanswered);
   }, [now, live?.deadline_ms, live?.id]);
+
+  if (cutscene && live && cutscene.quarter) {
+    return <BossVictory boss={bossByQuarter(cutscene.quarter)} passed={cutscene.passed} onDone={cutscene.done} />;
+  }
 
   if (cutscene && live) {
     const illustrated = monsterForSubject(cutscene.subject);

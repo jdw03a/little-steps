@@ -16,12 +16,15 @@ import { SessionScreen } from "./ui/session";
 import { conceptForModule, entryChoice } from "./engine/conceptLesson";
 import { ProgressScreen } from "./ui/progress";
 import { ConceptPlayer, ModuleChoice } from "./ui/conceptPlayer";
-import { LessonScreen, MapScreen, PathHome, PracticeResult, UnitFail } from "./ui/trail";
+import { LessonScreen, PathHome, PracticeResult, UnitFail } from "./ui/trail";
+import { WorldMapScreen, quarterReadyMessage } from "./ui/worldMap";
+import { BossGateScreen } from "./ui/bossGate";
+import { planQuarterQuestions } from "./engine/quarters";
 import { UnitCheckScreen } from "./ui/unitCheck";
 import { HeroShop } from "./ui/heroShop";
 import { BattleCutscene } from "./ui/battle";
 import { recalledBattle } from "./battle/lastBattle";
-import { childPlace, rememberChild } from "./ui/placeMemory";
+import { rememberChild } from "./ui/placeMemory";
 
 type Subject = "Math" | "Reading" | "Logic";
 type View =
@@ -29,6 +32,7 @@ type View =
   | { name: "home" }
   | { name: "progress" }
   | { name: "map"; subject: Subject }
+  | { name: "boss-gate"; quarter: number; preview?: boolean; parentProfile?: Profile }
   | { name: "choice"; moduleId: string; subject: Subject }
   | { name: "concept"; lessonId: string; subject: Subject }
   | { name: "lesson"; moduleId: string; subject: Subject }
@@ -211,32 +215,61 @@ export function App() {
         />
       ) : null}
       {view.name === "map" && profile ? (
-        <MapScreen
+        <WorldMapScreen
           content={content}
           profile={profile}
           settings={db.parent.settings}
-          subject={view.subject}
+          focusSubject={view.subject}
           onBack={() => setView({ name: "home" })}
-          restoreId={childPlace()?.subject === view.subject ? childPlace()?.focusId : undefined}
           onChoose={(moduleId) => {
             rememberChild(view.subject, moduleId);
             setView({ name: "choice", moduleId, subject: view.subject });
           }}
-          onConcept={(lessonId) => {
-            rememberChild(view.subject, lessonId);
-            setView({ name: "concept", lessonId, subject: view.subject });
-          }}
-          onUnitCheck={(unitId) => {
-            rememberChild(view.subject, `check:${unitId}`);
-            setView({ name: "unit-check", subject: view.subject, unitId });
-          }}
+          onBoss={(quarter) => setView({ name: "boss-gate", quarter })}
           onShop={() => setView({ name: "shop" })}
-          onStart={(live) => {
-            if (live.unit_id) rememberChild(view.subject, `test:${live.unit_id}`);
-            updateProfile(profile.id, (current) => ({ ...current, live }));
-            setView({ name: "session", subject: view.subject });
+          onParent={() => (pinOk ? setView({ name: "parent" }) : setView({ name: "pin", next: "parent" }))}
+        />
+      ) : null}
+      {view.name === "boss-gate" && (view.parentProfile ?? profile) ? (
+        <BossGateScreen
+          content={content}
+          profile={view.parentProfile ?? profile!}
+          settings={db.parent.settings}
+          quarter={view.quarter}
+          preview={view.preview}
+          blocked={view.preview ? null : quarterReadyMessage(content, view.parentProfile ?? profile!, view.quarter)}
+          onChange={(next) => {
+            if (view.preview) setView({ ...view, parentProfile: next });
+            else updateProfile(next.id, () => next);
           }}
-          onLocked={() => undefined}
+          onStart={() => {
+            const child = view.parentProfile ?? profile!;
+            const queue = sealQueue(content, child, planQuarterQuestions(content, view.quarter, 12), content.rules, sessionSalt(`quarter-${view.quarter}`));
+            const live: LiveSession = {
+              id: `q-${Date.now()}`,
+              kind: "unit-test",
+              queue,
+              index: 0,
+              stars: 0,
+              correct: 0,
+              answered: 0,
+              points: [],
+              missed: [],
+              misses_in_a_row: 0,
+              review_tallies: {},
+              started_ms: Date.now(),
+              quarter: view.quarter,
+              parentTest: view.preview,
+            };
+            if (view.preview) {
+              setView({ name: "parent-play", mode: "session", subject: "Math", profile: { ...child, live } });
+              return;
+            }
+            updateProfile(child.id, (current) => ({ ...current, live }));
+            setView({ name: "session", subject: "Math" });
+          }}
+          onArmory={() => setView({ name: "shop" })}
+          onBack={() => setView(view.preview ? { name: "parent" } : { name: "map", subject: "Math" })}
         />
       ) : null}
       {view.name === "choice" && profile ? (
@@ -327,6 +360,10 @@ export function App() {
             updateProfile(next.id, () => next);
             if (outcome.kind === "lesson" && outcome.moduleId) {
               startPractice(next, outcome.moduleId, false, view.subject);
+              return;
+            }
+            if (outcome.kind === "unit-test" && outcome.quarter) {
+              setView({ name: "map", subject: "Math" });
               return;
             }
             if (outcome.kind === "unit-test" && outcome.unitId) {
@@ -448,6 +485,10 @@ export function App() {
           onTest={(action) => {
             if (!profile) return;
             const child = structuredClone(profile);
+            if (action.kind === "quarter") {
+              setView({ name: "boss-gate", quarter: Number(action.id), preview: true, parentProfile: structuredClone(profile) });
+              return;
+            }
             if (action.kind === "lesson") {
               setView({ name: "parent-play", mode: "concept", subject: action.subject, profile: child, lessonId: action.id });
               return;

@@ -89,6 +89,8 @@ export interface LiveSession {
   deadline_ms?: number;
   module_id?: string;
   unit_id?: string;
+  /** Quarterly boss exam. Scored like a unit test, then saved on the quest. */
+  quarter?: number;
   easier?: boolean;
   break_offered?: boolean;
   challenge_ok?: boolean;
@@ -145,6 +147,9 @@ export interface QuestState {
   paidChallenges: string[];
   migrated?: boolean;
   heardOpening?: boolean;
+  /** Quarterly boss results. Older saves omit this and keep playing. */
+  quarterBosses?: Record<string, { defeated: boolean; badge: string }>;
+  gradeCrown?: boolean;
 }
 
 export interface PinRecord {

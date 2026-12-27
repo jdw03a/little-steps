@@ -211,5 +211,10 @@ for (const file of battleSprites) {
   try { statSync(join(battleDir, file)); }
   catch { errs.push(["missing battle sprite", file]); }
 }
+const bossDir = join(here, "..", "public", "art", "bosses");
+for (const file of ["boss-q1-crypt-warden.jpg", "boss-q2-abyssal-shark.jpg", "boss-q3-shadow-lion.jpg", "boss-q4-obsidian-dragon.jpg"]) {
+  try { statSync(join(bossDir, file)); }
+  catch { errs.push(["missing boss portrait", file]); }
+}
 console.log(errs.length ? "ERRORS" : "all checks passed", errs);
 process.exit(errs.length ? 1 : 0);
