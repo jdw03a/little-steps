@@ -277,15 +277,17 @@ export function App() {
           profile={view.parentProfile ?? profile!}
           settings={db.parent.settings}
           quarter={view.quarter}
+          realm={view.subject ?? "Math"}
           preview={view.preview}
-          blocked={view.preview ? null : quarterReadyMessage(content, view.parentProfile ?? profile!, view.quarter)}
+          blocked={view.preview ? null : quarterReadyMessage(content, view.parentProfile ?? profile!, view.quarter, view.subject ?? "Math")}
           onChange={(next) => {
             if (view.preview) setView({ ...view, parentProfile: next });
             else updateProfile(next.id, () => next);
           }}
           onStart={() => {
             const child = view.parentProfile ?? profile!;
-            const queue = sealQueue(content, child, planQuarterQuestions(content, view.quarter, 12), content.rules, sessionSalt(`quarter-${view.quarter}`));
+            const realm = view.subject ?? "Math";
+            const queue = sealQueue(content, child, planQuarterQuestions(content, view.quarter, 12, realm), content.rules, sessionSalt(`quarter-${realm}-${view.quarter}`));
             const live: LiveSession = {
               id: `q-${Date.now()}`,
               kind: "unit-test",
@@ -300,10 +302,11 @@ export function App() {
               review_tallies: {},
               started_ms: Date.now(),
               quarter: view.quarter,
+              quarterRealm: realm,
               parentTest: view.preview,
             };
             if (view.preview) {
-              setView({ name: "parent-play", mode: "session", subject: "Math", profile: { ...child, live } });
+              setView({ name: "parent-play", mode: "session", subject: realm, profile: { ...child, live } });
               return;
             }
             updateProfile(child.id, (current) => ({ ...current, live }));
@@ -563,7 +566,7 @@ export function App() {
             if (!profile) return;
             const child = structuredClone(profile);
             if (action.kind === "quarter") {
-              setView({ name: "boss-gate", quarter: Number(action.id), preview: true, parentProfile: structuredClone(profile) });
+              setView({ name: "boss-gate", quarter: Number(action.id), subject: action.subject, preview: true, parentProfile: structuredClone(profile) });
               return;
             }
             if (action.kind === "lesson") {

@@ -35,15 +35,15 @@ describe("Build 2 world map and quarterly bosses", () => {
     expect(missingBossGear({ ...fresh, owned: ["flame-blade", "pet-fox"] }, QUARTER_BOSSES[3]!)).toEqual([]);
   });
 
-  it("builds a 12-question quarter test from Math, Reading, and Logic", () => {
-    for (const quarter of [1, 2, 3, 4]) {
-      const questions = planQuarterQuestions(content, quarter, 12);
-      expect(questions).toHaveLength(12);
-      const subjects = new Set(questions.map((question) => content.skillById[question.skill_id]?.subject));
-      expect(subjects.has("Math")).toBe(true);
-      expect(subjects.has("Reading")).toBe(true);
-      expect(subjects.has("Logic")).toBe(true);
-      expect(quarterSubjects(content, quarter).sort()).toEqual(["Logic", "Math", "Reading"]);
+  it("builds a 12-question quarter test from that path's subject only", () => {
+    for (const realm of ["Math", "Reading", "Logic"] as const) {
+      for (const quarter of [1, 2, 3, 4]) {
+        const questions = planQuarterQuestions(content, quarter, 12, realm);
+        expect(questions).toHaveLength(12);
+        const subjects = new Set(questions.map((question) => content.skillById[question.skill_id]?.subject));
+        expect([...subjects]).toEqual([realm]);
+        expect(quarterSubjects(content, quarter, realm)).toEqual([realm]);
+      }
     }
   });
 

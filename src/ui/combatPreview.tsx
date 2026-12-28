@@ -1,5 +1,5 @@
 import { battleLoadout, monsterForSubject } from "../battle/catalog";
-import { bossByQuarter } from "../engine/quarters";
+import { bossFor } from "../engine/quarters";
 import type { Content } from "../content/types";
 import type { Profile, Settings } from "../model/types";
 import { BattleCutscene } from "./battle";
@@ -68,6 +68,7 @@ export function CombatPreviewPlayer({
           profile={profile}
           settings={settings}
           quarter={scene.quarter}
+          realm={scene.realm}
           preview
           tauntOnly
           onChange={() => undefined}
@@ -78,7 +79,7 @@ export function CombatPreviewPlayer({
       ) : null}
       {scene.kind === "boss-battle" || scene.kind === "boss-victory" ? (
         <BossVictory
-          boss={bossByQuarter(scene.quarter)}
+          boss={bossFor(scene.realm, scene.quarter)}
           passed={scene.kind === "boss-victory" || scene.outcome === "win"}
           loadout={loadout}
           settings={settings}

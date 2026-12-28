@@ -27,7 +27,7 @@ export function BossVictory({
   const [phase, setPhase] = useState<"fight" | "summary">(startAt === "summary" ? "summary" : "fight");
   const mode = bossVictoryMode(boss.videoUrl);
   const outcome = mapBattleOutcome(passed, false);
-  const monster = bossArenaMonster(boss.quarter, boss.bossName);
+  const monster = bossArenaMonster(boss.quarter, boss.bossName, boss.realm ?? "Math");
 
   function replayBattle() {
     setReplay((value) => value + 1);
@@ -46,7 +46,7 @@ export function BossVictory({
           outcome={outcome}
           sound={settings.sound}
           runId={replay + 1}
-          bossSrc={bossCutoutUrl(boss.quarter)}
+          bossSrc={bossCutoutUrl(boss.quarter, boss.realm ?? "Math")}
           onFinished={() => setPhase("summary")}
         />
         <p className="narrator" data-testid="narrator">{passed ? boss.victoryLine : boss.defeatLine}</p>

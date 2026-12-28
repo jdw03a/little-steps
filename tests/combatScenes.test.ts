@@ -11,9 +11,13 @@ describe("combat and cutscene previews", () => {
     expect(monsters).toHaveLength(9);
     expect(new Set(monsters.map((scene) => scene.kind === "monster" ? scene.subject : ""))).toEqual(new Set(["Math", "Reading", "Logic"]));
     expect(monsters.filter((scene) => scene.kind === "monster" && scene.outcome === "mastery")).toHaveLength(3);
-    expect(COMBAT_SCENES.filter((scene) => scene.kind === "boss-taunt")).toHaveLength(4);
-    expect(COMBAT_SCENES.filter((scene) => scene.kind === "boss-battle")).toHaveLength(8);
-    expect(COMBAT_SCENES.filter((scene) => scene.kind === "boss-victory")).toHaveLength(4);
+    expect(COMBAT_SCENES.filter((scene) => scene.kind === "boss-taunt")).toHaveLength(12);
+    expect(COMBAT_SCENES.filter((scene) => scene.kind === "boss-battle")).toHaveLength(24);
+    expect(COMBAT_SCENES.filter((scene) => scene.kind === "boss-victory")).toHaveLength(12);
+    expect(COMBAT_SCENES.filter((scene) => scene.kind !== "monster")).toHaveLength(48);
+    expect(COMBAT_SCENES.some((scene) => scene.id === "boss-1-taunt")).toBe(true);
+    expect(COMBAT_SCENES.some((scene) => scene.id === "boss-sw-1-taunt")).toBe(true);
+    expect(COMBAT_SCENES.some((scene) => scene.id === "boss-pp-4-victory")).toBe(true);
     expect(new Set(COMBAT_SCENES.map((scene) => scene.id)).size).toBe(COMBAT_SCENES.length);
   });
 

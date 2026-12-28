@@ -1,5 +1,5 @@
-import { MONSTERS, monsterForSubject, type MonsterConfig } from "../battle/catalog";
-import { QUARTER_BOSSES } from "../engine/quarters";
+import { monsterForSubject, type MonsterConfig } from "../battle/catalog";
+import { ALL_QUARTER_BOSSES, realmLabel, type QuarterBoss, type Realm } from "../engine/quarters";
 import { mapBattleOutcome, type BattleOutcome } from "../battle/outcome";
 
 export type MonsterOutcome = "win" | "mastery" | "defeat";
@@ -17,6 +17,7 @@ export type CombatScene =
       id: string;
       kind: "boss-taunt" | "boss-battle" | "boss-victory";
       quarter: 1 | 2 | 3 | 4;
+      realm: Realm;
       outcome?: "win" | "defeat";
       label: string;
       group: string;
@@ -27,6 +28,55 @@ const MONSTER_OUTCOMES: { outcome: MonsterOutcome; label: string }[] = [
   { outcome: "mastery", label: "3-star mastery finisher" },
   { outcome: "defeat", label: "Encouraging defeat" },
 ];
+
+function bossScenePrefix(boss: QuarterBoss): string {
+  const realm = boss.realm ?? "Math";
+  if (realm === "Reading") return `boss-sw-${boss.quarter}`;
+  if (realm === "Logic") return `boss-pp-${boss.quarter}`;
+  return `boss-${boss.quarter}`;
+}
+
+function bossScenes(boss: QuarterBoss): CombatScene[] {
+  const realm = (boss.realm ?? "Math") as Realm;
+  const prefix = bossScenePrefix(boss);
+  const group = `${realmLabel(realm)} · ${boss.dungeonName}`;
+  return [
+    {
+      id: `${prefix}-taunt`,
+      kind: "boss-taunt",
+      quarter: boss.quarter,
+      realm,
+      label: `${boss.bossName}: taunt`,
+      group,
+    },
+    {
+      id: `${prefix}-battle-win`,
+      kind: "boss-battle",
+      quarter: boss.quarter,
+      realm,
+      outcome: "win",
+      label: `${boss.bossName}: battle win`,
+      group,
+    },
+    {
+      id: `${prefix}-battle-defeat`,
+      kind: "boss-battle",
+      quarter: boss.quarter,
+      realm,
+      outcome: "defeat",
+      label: `${boss.bossName}: battle defeat`,
+      group,
+    },
+    {
+      id: `${prefix}-victory`,
+      kind: "boss-victory",
+      quarter: boss.quarter,
+      realm,
+      label: `${boss.bossName}: victory scene`,
+      group,
+    },
+  ];
+}
 
 export const COMBAT_SCENES: CombatScene[] = [
   ...(["Math", "Reading", "Logic"] as const).flatMap((subject) => {
@@ -40,38 +90,7 @@ export const COMBAT_SCENES: CombatScene[] = [
       group: monster.realm,
     }));
   }),
-  ...QUARTER_BOSSES.flatMap((boss) => [
-    {
-      id: `boss-${boss.quarter}-taunt`,
-      kind: "boss-taunt" as const,
-      quarter: boss.quarter,
-      label: `${boss.bossName}: taunt`,
-      group: boss.dungeonName,
-    },
-    {
-      id: `boss-${boss.quarter}-battle-win`,
-      kind: "boss-battle" as const,
-      quarter: boss.quarter,
-      outcome: "win" as const,
-      label: `${boss.bossName}: battle win`,
-      group: boss.dungeonName,
-    },
-    {
-      id: `boss-${boss.quarter}-battle-defeat`,
-      kind: "boss-battle" as const,
-      quarter: boss.quarter,
-      outcome: "defeat" as const,
-      label: `${boss.bossName}: battle defeat`,
-      group: boss.dungeonName,
-    },
-    {
-      id: `boss-${boss.quarter}-victory`,
-      kind: "boss-victory" as const,
-      quarter: boss.quarter,
-      label: `${boss.bossName}: victory scene`,
-      group: boss.dungeonName,
-    },
-  ]),
+  ...ALL_QUARTER_BOSSES.flatMap((boss) => bossScenes(boss)),
 ];
 
 export function monsterSceneOutcome(outcome: MonsterOutcome): BattleOutcome {
@@ -80,7 +99,7 @@ export function monsterSceneOutcome(outcome: MonsterOutcome): BattleOutcome {
   return mapBattleOutcome(true, false);
 }
 
-export function bossArenaMonster(quarter: number, bossName: string): MonsterConfig {
-  const base = quarter === 2 ? MONSTERS["spectral-lantern-wraith"] : quarter === 3 ? MONSTERS["mossy-crag-troll"] : MONSTERS["ember-skeleton-knight"];
+export function bossArenaMonster(_quarter: number, bossName: string, realm: Realm = "Math"): MonsterConfig {
+  const base = monsterForSubject(realm);
   return { ...base, name: bossName };
 }

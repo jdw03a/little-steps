@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { speakParts } from "../audio/player";
 import { battleArtUrl, battleLoadout, heroPoseFile } from "../battle/catalog";
 import type { Content } from "../content/types";
-import { bossByQuarter, bossCutoutUrl, equipBossGear, goldNeededForBoss, missingBossGear } from "../engine/quarters";
+import { bossCutoutUrl, bossFor, bossGlowClass, equipBossGear, goldNeededForBoss, missingBossGear, type Realm } from "../engine/quarters";
 import type { Profile, Settings } from "../model/types";
 
 const GEAR_COST: Record<string, number> = {
@@ -19,6 +19,7 @@ export function BossGateScreen({
   profile,
   settings,
   quarter,
+  realm = "Math",
   preview,
   tauntOnly,
   blocked,
@@ -31,6 +32,7 @@ export function BossGateScreen({
   profile: Profile;
   settings: Settings;
   quarter: number;
+  realm?: Realm;
   preview?: boolean;
   tauntOnly?: boolean;
   blocked?: string | null;
@@ -39,7 +41,7 @@ export function BossGateScreen({
   onArmory: () => void;
   onBack: () => void;
 }) {
-  const boss = bossByQuarter(quarter);
+  const boss = bossFor(realm, quarter);
   const loadout = battleLoadout(profile.quest);
   const missing = missingBossGear(profile.quest, boss);
   const needGold = goldNeededForBoss(profile.quest, boss, GEAR_COST);
@@ -64,9 +66,9 @@ export function BossGateScreen({
         <div className="boss-figure">
           <div className="boss-ground" aria-hidden="true" />
           <img
-            className={`boss-cutout boss-cutout-q${boss.quarter}`}
+            className={`boss-cutout ${bossGlowClass(boss)}`}
             data-testid="boss-portrait"
-            src={bossCutoutUrl(boss.quarter)}
+            src={bossCutoutUrl(boss.quarter, realm)}
             alt={boss.bossName}
           />
           <strong>{boss.bossName}</strong>

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Content } from "../content/types";
 import { starsFor, unitOpen } from "../engine/path";
-import { bossByQuarter, missingBossGear, quarterModulesComplete, quarterOpen, QUARTER_BOSSES } from "../engine/quarters";
+import { bossFor, missingBossGear, quarterModulesComplete, quarterOpen, realmBosses, type Realm as QuarterRealm } from "../engine/quarters";
 import type { Profile, Settings } from "../model/types";
 import { battleArtUrl, battleLoadout, heroPoseFile } from "../battle/catalog";
 import {
@@ -201,8 +201,8 @@ export function WorldMapScreen({
                 </button>
               );
             })}
-            {QUARTER_BOSSES.map((boss, index) => {
-              const open = quarterOpen(profile, content.units, boss.quarter);
+            {realmBosses(realm).map((boss, index) => {
+              const open = quarterOpen(profile, content.units, boss.quarter, realm);
               const done = profile.quest?.quarterBosses?.[boss.id]?.defeated;
               const point = bosses[index]!;
               const pixel = bossPixels[index]!;
@@ -269,7 +269,7 @@ export function WorldMapScreen({
 
 function stateOf(content: Content, profile: Profile, node: UnitNode) {
   const unit = content.units.find((item) => item.id === node.unitId)!;
-  return unitNodeState(unit, quarterOpen(profile, content.units, node.quarter), unitOpen(content.units, unit, profile.units), profile.units[unit.id]?.passed === true);
+  return unitNodeState(unit, quarterOpen(profile, content.units, node.quarter, node.subject), unitOpen(content.units, unit, profile.units), profile.units[unit.id]?.passed === true);
 }
 
 function activeUnitId(content: Content, profile: Profile, nodes: UnitNode[], subject?: Realm): string {
@@ -309,12 +309,12 @@ function WorldArt({ realm }: { realm: Realm }) {
   return <img className="world-bg" src={realmArtUrl(realm)} alt="" />;
 }
 
-export function quarterReadyMessage(content: Content, profile: Profile, quarter: number): string | null {
-  if (!quarterOpen(profile, content.units, quarter)) return "Beat the earlier quarter boss first.";
-  if (!quarterModulesComplete(profile, content.units, quarter)) return "Finish this quarter's games first.";
+export function quarterReadyMessage(content: Content, profile: Profile, quarter: number, realm: QuarterRealm = "Math"): string | null {
+  if (!quarterOpen(profile, content.units, quarter, realm)) return "Beat the earlier quarter boss first.";
+  if (!quarterModulesComplete(profile, content.units, quarter, realm)) return "Finish this quarter's games first.";
   return null;
 }
 
-export function quarterBossTitle(quarter: number): string {
-  return bossByQuarter(quarter).dungeonName;
+export function quarterBossTitle(quarter: number, realm: QuarterRealm = "Math"): string {
+  return bossFor(realm, quarter).dungeonName;
 }
