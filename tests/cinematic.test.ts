@@ -63,6 +63,8 @@ describe("Crypt Warden victory cinematic", () => {
     expect(cinematicSource).toContain('data-testid="skip-cutscene"');
     expect(cinematicSource).toContain("CINEMATIC_SKIP_DELAY_MS");
     expect(cinematicSource).toContain("poster");
+    expect(cinematicSource).toContain("fetch(src)");
+    expect(cinematicSource).toContain("waitForCinematicWorker");
     expect(previewSource).toContain("bossFor(scene.realm, scene.quarter).videoUrl");
   });
 

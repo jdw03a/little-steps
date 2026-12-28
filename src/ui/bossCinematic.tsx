@@ -1,6 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import { CINEMATIC_LOAD_TIMEOUT_MS, CINEMATIC_SKIP_DELAY_MS, shouldFallbackCinematic } from "../engine/quarters";
 
+async function waitForCinematicWorker(timeoutMs = 4000): Promise<void> {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+  try {
+    await navigator.serviceWorker.ready;
+    if (navigator.serviceWorker.controller) return;
+    await new Promise<void>((resolve) => {
+      const timer = window.setTimeout(resolve, timeoutMs);
+      navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
+          window.clearTimeout(timer);
+          resolve();
+        },
+        { once: true },
+      );
+    });
+  } catch {
+    /* private mode or blocked workers */
+  }
+}
+
 async function cinematicIsCached(src: string): Promise<boolean> {
   if (typeof caches === "undefined") return false;
   try {
@@ -58,20 +79,24 @@ export function BossCinematic({
 
   useEffect(() => {
     let cancelled = false;
-    const timeout = window.setTimeout(() => {
-      const video = videoRef.current;
-      if (!playingRef.current && (!video || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA)) fail();
-    }, CINEMATIC_LOAD_TIMEOUT_MS);
+    let timeout = 0;
 
     void (async () => {
       const online = typeof navigator === "undefined" ? true : navigator.onLine;
+      if (online) await waitForCinematicWorker();
       const cached = await cinematicIsCached(src);
       if (cancelled) return;
       if (shouldFallbackCinematic({ online, cached })) {
         fail();
         return;
       }
+      // Video elements request byte ranges (206). Fetch the full file so CacheFirst can store a 200 for offline replay.
+      if (!cached && online) void fetch(src).catch(() => undefined);
       setAllowSrc(true);
+      timeout = window.setTimeout(() => {
+        const video = videoRef.current;
+        if (!playingRef.current && (!video || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA)) fail();
+      }, CINEMATIC_LOAD_TIMEOUT_MS);
     })();
 
     return () => {
