@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => ({
       ? null
       : VitePWA({
           registerType: "autoUpdate",
-          includeAssets: ["favicon.svg", "icons/*.png", "art/openmoji/*.svg", "art/battle/*.png", "art/battle/rig/*.png", "art/battle/rig/*.json", "art/bosses/*.jpg", "art/bosses/*.png", "art/map/*.jpg", "art/maps/*.jpg"],
+          includeAssets: ["favicon.svg", "icons/*.png", "art/openmoji/*.svg", "art/battle/*.png", "art/battle/rig/*.png", "art/battle/rig/*.json", "art/bosses/*.jpg", "art/bosses/*.png", "art/map/*.jpg", "art/maps/*.jpg", "art/profile/*.png", "art/profile/*.jpg", "art/profile/*.webp"],
           manifest: {
             name: "Little Steps",
             short_name: "Little Steps",
@@ -31,7 +31,7 @@ export default defineConfig(({ mode }) => ({
             ],
           },
           workbox: {
-            globPatterns: ["**/*.{js,css,html,svg,png,jpg,json,mp3,txt,woff2}"],
+            globPatterns: ["**/*.{js,css,html,svg,png,jpg,jpeg,webp,json,mp3,txt,woff2}"],
             navigateFallback: "index.html",
             maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
           },
