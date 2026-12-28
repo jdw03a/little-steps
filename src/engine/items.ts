@@ -31,8 +31,10 @@ export interface Item {
   tier: number;
   easier: boolean;
   promptText: string;
-  /** spoken: hear the question. stem: a fill-in line with a blank. print: the words on screen are the reading skill. */
-  promptVisibility?: "spoken" | "stem" | "print";
+  /** spoken: hear the question. stem: a fill-in line with a blank. print: the words on screen are the reading skill. audio: listening-only; keep the prompt off screen. */
+  promptVisibility?: "spoken" | "stem" | "print" | "audio";
+  /** Listening-only item. The prompt stays available to screen readers and the Hear it button. */
+  audioOnly?: boolean;
   speak: SpeakPart[];
   stimulus: { renderer: string; props: Record<string, unknown> };
   answerType: string;

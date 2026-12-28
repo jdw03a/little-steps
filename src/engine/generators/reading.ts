@@ -88,6 +88,8 @@ export function findLetter(ctx: GenCtx): Item {
   const choices = pickLetters(ctx, target, choiceCount(ctx, 3), upper);
   return makeItem(ctx, {
     promptText: `Find the letter ${target.upper}.`,
+    promptVisibility: "audio",
+    audioOnly: true,
     speak: [say(`Find the letter ${target.upper}.`, "aud.phrase.find_the_letter"), say(target.upper, target.name_audio)],
     stimulus: { renderer: "none", props: {} },
     answerType: "tap-choice",
@@ -301,6 +303,8 @@ function medial(ctx: GenCtx): Item {
   }));
   return makeItem(ctx, {
     promptText: `What vowel sound is in the middle of ${word.word}?`,
+    promptVisibility: "audio",
+    audioOnly: true,
     speak: [say(`What vowel sound is in the middle of ${word.word}?`), say(word.word), phonemePart(ctx.content, word.medial)],
     stimulus: { renderer: "picture", props: { emoji: word.emoji, label: word.word, hideWord: true } },
     answerType: "tap-choice",
@@ -331,6 +335,8 @@ function segment(ctx: GenCtx): Item {
   const choices = numeralChoices(ctx.rng, count, 3, 1, 5);
   return makeItem(ctx, {
     promptText: `How many sounds are in ${word.word}?`,
+    promptVisibility: "audio",
+    audioOnly: true,
     speak: [say(`How many sounds are in ${word.word}?`), say(word.word)],
     stimulus: { renderer: "picture", props: { emoji: word.emoji, label: word.word } },
     answerType: "tap-choice",
@@ -388,6 +394,8 @@ export function pictureLetter(ctx: GenCtx): Item {
   const choices = pickLetters(ctx, target, choiceCount(ctx), false);
   return makeItem(ctx, {
     promptText: prompt,
+    promptVisibility: "audio",
+    audioOnly: true,
     speak: [say(prompt), say(target.keyword.word)],
     stimulus: { renderer: "picture", props: { emoji: target.keyword.emoji, label: target.keyword.word, hideWord: true } },
     answerType: "tap-choice",
