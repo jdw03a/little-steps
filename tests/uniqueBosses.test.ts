@@ -44,7 +44,9 @@ describe("unique quarterly bosses per path", () => {
     ]);
     expect(new Set(ALL_QUARTER_BOSSES.map((boss) => boss.id)).size).toBe(12);
     expect(new Set(ALL_QUARTER_BOSSES.map((boss) => boss.bossName)).size).toBe(12);
-    expect(ALL_QUARTER_BOSSES.every((boss) => boss.videoUrl === null && boss.videoReadyForBuild25 === true)).toBe(true);
+    expect(ALL_QUARTER_BOSSES.every((boss) => boss.videoReadyForBuild25 === true)).toBe(true);
+    expect(ALL_QUARTER_BOSSES.filter((boss) => boss.id !== "q1-crypt-warden").every((boss) => boss.videoUrl === null)).toBe(true);
+    expect(bossFor("Math", 1).videoUrl).toBe("cinematics/boss-q1-crypt-warden.web.mp4");
   });
 
   it("ships the 16 new portraits and cutouts and points each realm at its own art", () => {

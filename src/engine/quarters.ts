@@ -22,6 +22,7 @@ export interface QuarterBoss {
   victoryLine: string;
   defeatLine: string;
   videoUrl: string | null;
+  videoPoster?: string | null;
   videoReadyForBuild25?: boolean;
   isFinale?: boolean;
 }
@@ -92,6 +93,33 @@ export function bossByQuarter(quarter: number): QuarterBoss {
 
 export function bossVictoryMode(videoUrl: string | null | undefined): "video" | "battle" {
   return videoUrl ? "video" : "battle";
+}
+
+/** Resolve a public cinematic file against the deployed base path. */
+export function cinematicAssetUrl(path: string | null | undefined, base = import.meta.env.BASE_URL): string | null {
+  if (!path) return null;
+  if (/^https?:\/\//i.test(path)) return path;
+  if (path.startsWith("/")) return path;
+  const prefix = !base || base === "./" ? "./" : base.endsWith("/") ? base : `${base}/`;
+  return `${prefix}${path.replace(/^\.\//, "")}`;
+}
+
+/** Win with a ready movie plays the cinematic; a loss or a missing movie keeps the sprite battle. */
+export function bossFightPresentation(passed: boolean, videoUrl: string | null | undefined): "cinematic" | "battle" {
+  return passed && videoUrl ? "cinematic" : "battle";
+}
+
+export const CINEMATIC_LOAD_TIMEOUT_MS = 8000;
+export const CINEMATIC_SKIP_DELAY_MS = 2000;
+
+export function shouldFallbackCinematic(options: {
+  online: boolean;
+  cached: boolean;
+  errored?: boolean;
+  timedOut?: boolean;
+}): boolean {
+  if (options.errored || options.timedOut) return true;
+  return !options.online && !options.cached;
 }
 
 export function quarterUnits(units: LearningUnit[], quarter: number, realm?: Realm): LearningUnit[] {

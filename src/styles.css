@@ -1056,6 +1056,37 @@ input[type="text"], input:not([type]), select, #nick {
 .boss-victory { text-align: center; }
 .boss-victory .boss-portrait { margin: 0 auto 12px; }
 .boss-victory .fallen { filter: grayscale(0.2); }
+.boss-cinematic {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #000;
+  display: grid;
+  place-items: center;
+}
+.boss-cinematic video,
+.boss-cinematic-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.boss-cinematic-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.boss-cinematic-skip,
+.boss-cinematic-play {
+  position: absolute;
+  z-index: 2;
+  min-width: 180px;
+  min-height: 84px;
+  font-size: 1.9rem;
+  border-radius: 999px;
+}
+.boss-cinematic-skip { right: 20px; bottom: 24px; }
+.boss-cinematic-play { left: 50%; top: 50%; transform: translate(-50%, -50%); }
 @media (max-width: 820px) {
   .boss-stage { grid-template-columns: 1fr; }
   .world-hero { width: 72px; height: 72px; }

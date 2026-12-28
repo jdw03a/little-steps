@@ -17,7 +17,8 @@
       "taunt": "Halt, little traveler! Show me your skills before you pass my iron gate!",
       "victoryLine": "Well fought! The path ahead is yours.",
       "defeatLine": "Not quite yet! Sharpen your skills and challenge me again!",
-      "videoUrl": null,
+      "videoUrl": "cinematics/boss-q1-crypt-warden.web.mp4",
+      "videoPoster": "cinematics/boss-q1-crypt-warden.poster.jpg",
       "videoReadyForBuild25": true
     },
     {
@@ -93,7 +94,8 @@
         "taunt": "Halt, little traveler! Show me your skills before you pass my iron gate!",
         "victoryLine": "Well fought! The path ahead is yours.",
         "defeatLine": "Not quite yet! Sharpen your skills and challenge me again!",
-        "videoUrl": null,
+        "videoUrl": "cinematics/boss-q1-crypt-warden.web.mp4",
+        "videoPoster": "cinematics/boss-q1-crypt-warden.poster.jpg",
         "videoReadyForBuild25": true
       },
       {

@@ -33,6 +33,7 @@ describe("combat and cutscene previews", () => {
     expect(bossVictorySource).toContain("bossCutoutUrl");
     expect(bossVictorySource).toContain("replayBattle");
     expect(bossVictorySource).toContain('data-testid="replay-battle"');
+    expect(bossVictorySource).toContain("BossCinematic");
   });
 
   it("keeps parent scene previews from saving progress", () => {
