@@ -36,6 +36,8 @@ npm run build
 
 After the first successful load, the app works with the wifi off. You can confirm that by turning on airplane mode and opening Little Steps again.
 
+When a new version is published, opening the GitHub Pages link or the installed app checks for that version. If a newer copy downloads while an older one is already running, the page reloads once so the latest version shows right away. Saved child progress stays in this browser.
+
 ## Put it on a free website
 
 `npm run build` writes a `dist` folder. That folder is the whole site. Upload it to any static host. These four are free for a small personal site:

@@ -4,8 +4,8 @@ import { App } from "./App";
 import "./styles.css";
 
 if (import.meta.env.PROD) {
-  void import("virtual:pwa-register").then(({ registerSW }) => {
-    registerSW({ immediate: true });
+  void import("./pwa/register").then(({ registerLittleStepsSW }) => {
+    registerLittleStepsSW();
   });
 }
 
