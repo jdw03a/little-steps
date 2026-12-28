@@ -84,7 +84,7 @@ export function CombatPreviewPlayer({
           loadout={loadout}
           settings={settings}
           preview
-          startAt={scene.kind === "boss-victory" ? "summary" : "battle"}
+          startAt={scene.kind === "boss-victory" && !bossFor(scene.realm, scene.quarter).videoUrl ? "summary" : "battle"}
           onDone={onBack}
         />
       ) : null}

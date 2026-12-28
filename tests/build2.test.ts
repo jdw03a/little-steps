@@ -17,7 +17,7 @@ import { bossPoints, hubRealm, launchView, layoutUnitNodes, mapArtUrl, realmArtU
 const content = loadContent();
 
 describe("Build 2 world map and quarterly bosses", () => {
-  it("gates Q1 through Q4 on the configured gear and keeps videoUrl empty", () => {
+  it("gates Q1 through Q4 on the configured gear and keeps later videoUrl empty", () => {
     expect(QUARTER_BOSSES).toHaveLength(4);
     expect(QUARTER_BOSSES.map((boss) => boss.requiredGear)).toEqual([
       ["oak-sword"],
@@ -25,7 +25,8 @@ describe("Build 2 world map and quarterly bosses", () => {
       ["crystal-staff", "cloak-star"],
       ["flame-blade", "pet-fox"],
     ]);
-    expect(QUARTER_BOSSES.every((boss) => boss.videoUrl === null && bossVictoryMode(boss.videoUrl) === "battle")).toBe(true);
+    expect(QUARTER_BOSSES[0]!.videoUrl).toBe("cinematics/boss-q1-crypt-warden.web.mp4");
+    expect(QUARTER_BOSSES.slice(1).every((boss) => boss.videoUrl === null && bossVictoryMode(boss.videoUrl) === "battle")).toBe(true);
     expect(bossVictoryMode("/videos/q1.mp4")).toBe("video");
     expect(bossArtUrl(QUARTER_BOSSES[0]!.portrait, "/little-steps/")).toBe("/little-steps/art/bosses/boss-q1-crypt-warden.jpg");
     const fresh = blankQuest();

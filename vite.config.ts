@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => ({
       ? null
       : VitePWA({
           registerType: "autoUpdate",
-          includeAssets: ["favicon.svg", "icons/*.png", "art/openmoji/*.svg", "art/battle/*.png", "art/battle/rig/*.png", "art/battle/rig/*.json", "art/bosses/*.jpg", "art/bosses/*.png", "art/map/*.jpg", "art/maps/*.jpg", "art/profile/*.png", "art/profile/*.jpg", "art/profile/*.webp"],
+          includeAssets: ["favicon.svg", "icons/*.png", "art/openmoji/*.svg", "art/battle/*.png", "art/battle/rig/*.png", "art/battle/rig/*.json", "art/bosses/*.jpg", "art/bosses/*.png", "art/map/*.jpg", "art/maps/*.jpg", "art/profile/*.png", "art/profile/*.jpg", "art/profile/*.webp", "cinematics/*.jpg"],
           manifest: {
             name: "Little Steps",
             short_name: "Little Steps",
@@ -32,8 +32,20 @@ export default defineConfig(({ mode }) => ({
           },
           workbox: {
             globPatterns: ["**/*.{js,css,html,svg,png,jpg,jpeg,webp,json,mp3,txt,woff2}"],
+            globIgnores: ["**/cinematics/**/*.mp4", "**/*.mp4"],
             navigateFallback: "index.html",
             maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+            runtimeCaching: [
+              {
+                urlPattern: /\/cinematics\/[^/]+\.mp4$/i,
+                handler: "CacheFirst",
+                options: {
+                  cacheName: "little-steps-cinematics",
+                  cacheableResponse: { statuses: [0, 200] },
+                  rangeRequests: true,
+                },
+              },
+            ],
           },
         }),
   ].filter(Boolean),
