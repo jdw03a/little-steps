@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { speakParts } from "../audio/player";
 import type { Content } from "../content/types";
 import { statusOf } from "../content/types";
@@ -13,6 +13,51 @@ import { AVATARS, profileToday } from "../model/profile";
 import { Picture } from "./picture";
 import { AnswerArea, Stimulus } from "./activity";
 import { showPromptText } from "./promptText";
+
+const PROFILE_ART = `${import.meta.env.BASE_URL}art/profile/`;
+
+function prefersReducedMotion(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function signSwayStyle(index: number): CSSProperties {
+  return {
+    ["--i" as string]: index,
+    animationDuration: `${3.6 + (index % 5) * 0.2}s`,
+  };
+}
+
+function SignName({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.fontSize = "";
+      const base = parseFloat(getComputedStyle(el).fontSize) || 16;
+      const min = base * 0.6;
+      let size = base;
+      el.style.fontSize = `${size}px`;
+      while (el.scrollWidth > el.clientWidth + 0.5 && size > min) {
+        size -= 0.5;
+        el.style.fontSize = `${size}px`;
+      }
+    };
+    fit();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
+    observer?.observe(el);
+    window.addEventListener("resize", fit);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, [text]);
+  return (
+    <span ref={ref} className="sign-name">
+      {text}
+    </span>
+  );
+}
 
 export function ProfilesScreen({
   profiles,
@@ -30,55 +75,109 @@ export function ProfilesScreen({
   const [nickname, setNickname] = useState("");
   const [avatar, setAvatar] = useState(AVATARS[0]!);
   const [making, setMaking] = useState(profiles.length === 0);
+  const [leavingId, setLeavingId] = useState<string | null>(null);
+  const leaving = useRef(false);
+  const leaveTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (leaveTimer.current != null) window.clearTimeout(leaveTimer.current);
+    };
+  }, []);
+
+  function choose(id: string) {
+    if (leaving.current) return;
+    leaving.current = true;
+    if (prefersReducedMotion()) {
+      onChoose(id);
+      return;
+    }
+    setLeavingId(id);
+    leaveTimer.current = window.setTimeout(() => onChoose(id), 350);
+  }
+
   return (
-    <div className="screen profile-picker" data-testid="profile-picker">
-      <Mascot />
-      <h1>Little Steps</h1>
-      <p className="lead">Math and reading, one small step at a time.</p>
-      {profiles.length > 0 && !making ? (
-        <div className="profile-grid">
-          {profiles.map((profile) => (
-            <button key={profile.id} type="button" className="profile-card" onClick={() => onChoose(profile.id)}>
-              <Picture emoji={profile.avatar} label={profile.nickname} size={96} />
-              <span>{profile.nickname}</span>
-            </button>
-          ))}
-        </div>
-      ) : null}
+    <div className={`screen profile-picker gateway${leavingId ? " gateway-leaving" : ""}`} data-testid="profile-picker">
+      <picture className="gateway-bg" aria-hidden="true">
+        <source media="(orientation: portrait) and (max-width: 900px)" srcSet={`${PROFILE_ART}bg-gateway-overlook-portrait.webp`} type="image/webp" />
+        <source media="(orientation: portrait) and (max-width: 900px)" srcSet={`${PROFILE_ART}bg-gateway-overlook-portrait.jpg`} type="image/jpeg" />
+        <source srcSet={`${PROFILE_ART}bg-gateway-overlook.webp`} type="image/webp" />
+        <img src={`${PROFILE_ART}bg-gateway-overlook.jpg`} alt="" />
+      </picture>
+      <h1 className="gateway-title">
+        <img src={`${PROFILE_ART}sign-title.png`} alt="" />
+        <span>Little Steps</span>
+      </h1>
       {making ? (
-        <form
-          className="card"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (!nickname.trim()) return;
-            onCreate(nickname.trim().slice(0, 16), avatar);
-            setNickname("");
-            setMaking(false);
-          }}
-        >
-          <label htmlFor="nick">What should we call you?</label>
-          <input id="nick" maxLength={16} value={nickname} onChange={(event) => setNickname(event.target.value)} autoComplete="off" />
-          <div className="avatar-grid">
-            {AVATARS.map((item) => (
-              <button key={item} type="button" className={item === avatar ? "avatar selected" : "avatar"} onClick={() => setAvatar(item)} aria-label={item}>
-                <Picture emoji={item} size={52} />
+        <div className="parchment-layer">
+          <form
+            className="parchment-panel"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!nickname.trim()) return;
+              onCreate(nickname.trim().slice(0, 16), avatar);
+              setNickname("");
+              setMaking(false);
+            }}
+          >
+            <label htmlFor="nick">What should we call you?</label>
+            <input id="nick" maxLength={16} value={nickname} onChange={(event) => setNickname(event.target.value)} autoComplete="off" />
+            <div className="avatar-grid">
+              {AVATARS.map((item) => (
+                <button key={item} type="button" className={item === avatar ? "avatar selected" : "avatar"} onClick={() => setAvatar(item)} aria-label={item}>
+                  <Picture emoji={item} size={52} />
+                </button>
+              ))}
+            </div>
+            <button className="primary" type="submit">
+              This is me
+            </button>
+            {profiles.length > 0 ? (
+              <button type="button" className="parchment-back" onClick={() => setMaking(false)}>
+                Back
               </button>
-            ))}
-          </div>
-          <button className="primary" type="submit">
-            This is me
-          </button>
-        </form>
+            ) : null}
+          </form>
+        </div>
       ) : (
-        <button type="button" className="primary" onClick={() => setMaking(true)}>
-          New child
-        </button>
+        <ul className="sign-row">
+          {profiles.map((profile, index) => (
+            <li key={profile.id}>
+              <button
+                type="button"
+                className={`sign sign-profile${leavingId === profile.id ? " sign-chosen" : ""}`}
+                style={signSwayStyle(index)}
+                onClick={() => choose(profile.id)}
+                aria-label={profile.nickname}
+              >
+                <img className="sign-art" src={`${PROFILE_ART}sign-profile.png`} alt="" />
+                <span className="sign-medallion">
+                  <Picture emoji={profile.avatar} size={72} />
+                </span>
+                <SignName text={profile.nickname} />
+              </button>
+            </li>
+          ))}
+          <li>
+            <button
+              type="button"
+              className="sign sign-add"
+              style={signSwayStyle(profiles.length)}
+              onClick={() => setMaking(true)}
+              aria-label="Add Player"
+            >
+              <img className="sign-art" src={`${PROFILE_ART}sign-add.png`} alt="" />
+              <SignName text="Add Player" />
+            </button>
+          </li>
+        </ul>
       )}
-      <div className="quiet-links">
-        <button type="button" onClick={onGrownups}>
-          Grown-ups
+      <div className="gateway-corner">
+        <button type="button" className="grownups-btn" onClick={onGrownups}>
+          <img src={`${PROFILE_ART}btn-grownups.png`} alt="" />
+          <span>Grown-ups</span>
         </button>
-        <button type="button" onClick={onAbout}>
+        <button type="button" className="about-link" onClick={onAbout}>
           About
         </button>
       </div>
