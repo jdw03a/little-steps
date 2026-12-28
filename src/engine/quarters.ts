@@ -4,6 +4,8 @@ import type { PlannedItem, Profile, QuestState } from "../model/types";
 import { weaponOwned } from "../battle/catalog";
 import { blankQuest } from "./quest";
 
+export type Realm = "Math" | "Reading" | "Logic";
+
 export interface QuarterBoss {
   quarter: 1 | 2 | 3 | 4;
   progressPct: number;
@@ -11,6 +13,8 @@ export interface QuarterBoss {
   bossName: string;
   dungeonName: string;
   portrait: string;
+  cutout?: string;
+  realm?: Realm;
   requiredGear: string[];
   requiredGearLabels: string[];
   rewardGold: number;
@@ -22,7 +26,27 @@ export interface QuarterBoss {
   isFinale?: boolean;
 }
 
-export const QUARTER_BOSSES = bossPack.quarterlyCheckpoints as QuarterBoss[];
+const REALMS: Realm[] = ["Math", "Reading", "Logic"];
+
+function asRealm(value: string | undefined): Realm {
+  return value === "Reading" || value === "Logic" ? value : "Math";
+}
+
+export function isRealm(value: unknown): value is Realm {
+  return value === "Math" || value === "Reading" || value === "Logic";
+}
+
+const MATH_BOSSES = bossPack.quarterlyCheckpoints as QuarterBoss[];
+const REALM_BOSSES: Record<Realm, QuarterBoss[]> = {
+  Math: ((bossPack as { realmQuarterlyCheckpoints?: { Math?: QuarterBoss[] } }).realmQuarterlyCheckpoints?.Math ?? MATH_BOSSES) as QuarterBoss[],
+  Reading: ((bossPack as { realmQuarterlyCheckpoints?: { Reading?: QuarterBoss[] } }).realmQuarterlyCheckpoints?.Reading ?? MATH_BOSSES) as QuarterBoss[],
+  Logic: ((bossPack as { realmQuarterlyCheckpoints?: { Logic?: QuarterBoss[] } }).realmQuarterlyCheckpoints?.Logic ?? MATH_BOSSES) as QuarterBoss[],
+};
+
+/** Math list, kept for existing tests and Number Wilds. */
+export const QUARTER_BOSSES = REALM_BOSSES.Math;
+
+export const ALL_QUARTER_BOSSES = REALMS.flatMap((realm) => REALM_BOSSES[realm]);
 
 const SLICES: Record<string, [number, number][]> = {
   Math: [[0, 7], [7, 14], [14, 21], [21, 28]],
@@ -43,32 +67,44 @@ const BOSS_CUTOUTS: Record<number, string> = {
   4: "boss-q4-obsidian-dragon-cutout.png",
 };
 
-export function bossCutoutFile(quarter: number): string {
-  return BOSS_CUTOUTS[quarter] ?? BOSS_CUTOUTS[1]!;
+export function realmBosses(realm: Realm = "Math"): QuarterBoss[] {
+  return REALM_BOSSES[asRealm(realm)] ?? REALM_BOSSES.Math;
 }
 
-export function bossCutoutUrl(quarter: number, base = import.meta.env.BASE_URL): string {
-  return bossArtUrl(bossCutoutFile(quarter), base);
+export function bossFor(realm: Realm | string | undefined, quarter: number): QuarterBoss {
+  const list = realmBosses(asRealm(realm));
+  return list.find((boss) => boss.quarter === quarter) ?? list[0]!;
+}
+
+export function bossCutoutFile(quarter: number, realm: Realm = "Math"): string {
+  const boss = bossFor(realm, quarter);
+  return boss.cutout ?? BOSS_CUTOUTS[quarter] ?? BOSS_CUTOUTS[1]!;
+}
+
+export function bossCutoutUrl(quarter: number, realmOrBase: Realm | string = "Math", base = import.meta.env.BASE_URL): string {
+  if (isRealm(realmOrBase)) return bossArtUrl(bossCutoutFile(quarter, realmOrBase), base);
+  return bossArtUrl(bossCutoutFile(quarter, "Math"), realmOrBase);
 }
 
 export function bossByQuarter(quarter: number): QuarterBoss {
-  return QUARTER_BOSSES.find((boss) => boss.quarter === quarter) ?? QUARTER_BOSSES[0]!;
+  return bossFor("Math", quarter);
 }
 
 export function bossVictoryMode(videoUrl: string | null | undefined): "video" | "battle" {
   return videoUrl ? "video" : "battle";
 }
 
-export function quarterUnits(units: LearningUnit[], quarter: number): LearningUnit[] {
-  return (["Math", "Reading", "Logic"] as const).flatMap((subject) => {
+export function quarterUnits(units: LearningUnit[], quarter: number, realm?: Realm): LearningUnit[] {
+  const subjects = realm ? [asRealm(realm)] : REALMS;
+  return subjects.flatMap((subject) => {
     const list = units.filter((unit) => unit.subject === subject).sort((a, b) => a.order - b.order);
     const slice = SLICES[subject]?.[quarter - 1] ?? [0, 0];
     return list.slice(slice[0], slice[1]);
   });
 }
 
-export function quarterModules(units: LearningUnit[], quarter: number): string[] {
-  return quarterUnits(units, quarter).flatMap((unit) => unit.modules);
+export function quarterModules(units: LearningUnit[], quarter: number, realm?: Realm): string[] {
+  return quarterUnits(units, quarter, realm).flatMap((unit) => unit.modules);
 }
 
 export function quarterForModule(units: LearningUnit[], moduleId: string): number {
@@ -92,20 +128,30 @@ export function goldNeededForBoss(quest: QuestState | undefined, boss: QuarterBo
   return missingBossGear(quest, boss).reduce((sum, id) => sum + (costs[id] ?? 0), 0);
 }
 
-export function quarterDefeated(quest: QuestState | undefined, quarter: number): boolean {
-  const boss = bossByQuarter(quarter);
-  return quest?.quarterBosses?.[boss.id]?.defeated === true;
+function bossDefeated(quest: QuestState | undefined, bossId: string): boolean {
+  return quest?.quarterBosses?.[bossId]?.defeated === true;
+}
+
+/** True when this realm's own quarterly boss id is marked defeated. */
+export function quarterDefeated(quest: QuestState | undefined, quarter: number, realm: Realm = "Math"): boolean {
+  return bossDefeated(quest, bossFor(realm, quarter).id);
+}
+
+/** Older saves used one shared Math boss id for every path. */
+export function legacyQuarterDefeated(quest: QuestState | undefined, quarter: number): boolean {
+  return bossDefeated(quest, bossByQuarter(quarter).id);
 }
 
 /** A later quarter stays open when the previous boss is beaten, or when older progress already reached it. */
-export function quarterOpen(profile: Profile, units: LearningUnit[], quarter: number): boolean {
+export function quarterOpen(profile: Profile, units: LearningUnit[], quarter: number, realm: Realm = "Math"): boolean {
   if (quarter <= 1) return true;
-  if (quarterDefeated(profile.quest, quarter - 1)) return true;
-  return quarterModules(units, quarter).some((id) => profile.modules[id]?.complete);
+  if (quarterDefeated(profile.quest, quarter - 1, realm)) return true;
+  if (realm !== "Math" && legacyQuarterDefeated(profile.quest, quarter - 1)) return true;
+  return quarterModules(units, quarter, realm).some((id) => profile.modules[id]?.complete);
 }
 
-export function quarterModulesComplete(profile: Profile, units: LearningUnit[], quarter: number): boolean {
-  return quarterModules(units, quarter).every((id) => profile.modules[id]?.complete);
+export function quarterModulesComplete(profile: Profile, units: LearningUnit[], quarter: number, realm: Realm = "Math"): boolean {
+  return quarterModules(units, quarter, realm).every((id) => profile.modules[id]?.complete);
 }
 
 export function equipBossGear(profile: Profile, boss: QuarterBoss): Profile {
@@ -136,21 +182,14 @@ export function applyQuarterVictory(profile: Profile, boss: QuarterBoss): Profil
   };
 }
 
-export function planQuarterQuestions(content: Content, quarter: number, count = 12): PlannedItem[] {
-  const modules = quarterUnits(content.units, quarter)
+export function planQuarterQuestions(content: Content, quarter: number, count = 12, realm: Realm = "Math"): PlannedItem[] {
+  const subject = asRealm(realm);
+  const modules = quarterUnits(content.units, quarter, subject)
     .flatMap((unit) => unit.modules.map((id) => content.moduleById[id]))
     .filter((module): module is LearningModule => !!module);
-  const bySubject: Record<string, LearningModule[]> = { Math: [], Reading: [], Logic: [] };
-  for (const module of modules) (bySubject[module.subject] ?? (bySubject[module.subject] = [])).push(module);
-  const subjects = ["Math", "Reading", "Logic"].filter((subject) => (bySubject[subject] ?? []).length > 0);
   const picked: LearningModule[] = [];
-  let cursor = 0;
-  while (picked.length < count && subjects.length > 0) {
-    const subject = subjects[cursor % subjects.length]!;
-    const pool = bySubject[subject]!;
-    const module = pool[picked.length % pool.length]!;
-    picked.push(module);
-    cursor += 1;
+  while (picked.length < count && modules.length > 0) {
+    picked.push(modules[picked.length % modules.length]!);
   }
   return picked.map((module, slot) => ({
     skill_id: module.skill_id,
@@ -163,6 +202,19 @@ export function planQuarterQuestions(content: Content, quarter: number, count = 
   }));
 }
 
-export function quarterSubjects(content: Content, quarter: number): string[] {
-  return [...new Set(quarterUnits(content.units, quarter).map((unit) => unit.subject))];
+export function quarterSubjects(content: Content, quarter: number, realm?: Realm): string[] {
+  return [...new Set(quarterUnits(content.units, quarter, realm).map((unit) => unit.subject))];
+}
+
+export function realmLabel(realm: Realm): string {
+  if (realm === "Reading") return "Story Woods";
+  if (realm === "Logic") return "Puzzle Peaks";
+  return "Number Wilds";
+}
+
+export function bossGlowClass(boss: QuarterBoss): string {
+  const realm = asRealm(boss.realm);
+  if (realm === "Reading") return `boss-cutout-sw-q${boss.quarter}`;
+  if (realm === "Logic") return `boss-cutout-pp-q${boss.quarter}`;
+  return `boss-cutout-q${boss.quarter}`;
 }

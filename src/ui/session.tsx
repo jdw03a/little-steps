@@ -18,7 +18,7 @@ import { showPromptText } from "./promptText";
 import { battleArtUrl, battleLoadout, heroPoseFile, monsterForSubject } from "../battle/catalog";
 import { mapBattleOutcome, unitThreeStar } from "../battle/outcome";
 import { rememberBattle } from "../battle/lastBattle";
-import { applyQuarterVictory, bossByQuarter } from "../engine/quarters";
+import { applyQuarterVictory, bossFor } from "../engine/quarters";
 import { BossVictory } from "./bossVictory";
 import { feedbackAdvanceMs } from "./feedbackAdvance";
 
@@ -89,7 +89,7 @@ export function SessionScreen({
   const [stopAsk, setStopAsk] = useState(false);
   const [pairMisses, setPairMisses] = useState(0);
   const [hintLine, setHintLine] = useState("");
-  const [cutscene, setCutscene] = useState<null | { passed: boolean; threeStar: boolean; subject: string; quarter?: number; done: () => void }>(null);
+  const [cutscene, setCutscene] = useState<null | { passed: boolean; threeStar: boolean; subject: string; quarter?: number; quarterRealm?: "Math" | "Reading" | "Logic"; done: () => void }>(null);
   const started = useRef(Date.now());
   const commitRef = useRef<(correct: boolean, tries: number, hintsUsed: number) => void>(() => undefined);
   const advanceLock = useRef(false);
@@ -178,11 +178,12 @@ export function SessionScreen({
     if (session.kind === "unit-test" && session.quarter) {
       const result = scoreUnitTest(scored, unanswered);
       const passed = unitTestPassed(result.ratio, content.rules, settings.unit_pass_percent);
-      const boss = bossByQuarter(session.quarter);
+      const realm = session.quarterRealm ?? "Math";
+      const boss = bossFor(realm, session.quarter);
       let quarterProfile = profileNext;
       if (passed && !session.parentTest) quarterProfile = applyQuarterVictory(quarterProfile, boss);
       const outcome = { kind: "unit-test" as const, quarter: session.quarter, points: result.points, passed, best: result.ratio, missed: session.missed ?? [] };
-      setCutscene({ passed, threeStar: unitThreeStar(result.ratio), subject: "Math", quarter: session.quarter, done: () => onFinish(quarterProfile, outcome) });
+      setCutscene({ passed, threeStar: unitThreeStar(result.ratio), subject: realm, quarter: session.quarter, quarterRealm: realm, done: () => onFinish(quarterProfile, outcome) });
       return;
     }
     if (session.kind === "unit-test" && session.unit_id) {
@@ -330,7 +331,7 @@ export function SessionScreen({
   if (cutscene && live && cutscene.quarter) {
     return (
       <BossVictory
-        boss={bossByQuarter(cutscene.quarter)}
+        boss={bossFor(cutscene.quarterRealm ?? "Math", cutscene.quarter)}
         passed={cutscene.passed}
         loadout={battleLoadout(profile.quest)}
         settings={settings}

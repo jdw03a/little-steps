@@ -91,6 +91,8 @@ export interface LiveSession {
   unit_id?: string;
   /** Quarterly boss exam. Scored like a unit test, then saved on the quest. */
   quarter?: number;
+  /** Path that started the quarter test. Older saves omit this and default to Math. */
+  quarterRealm?: "Math" | "Reading" | "Logic";
   easier?: boolean;
   break_offered?: boolean;
   challenge_ok?: boolean;

@@ -182,8 +182,15 @@ battle_dir=os.path.join(os.path.dirname(__file__),'..','public','art','battle')
 for sprite in ['hero-sword-idle.png','hero-sword-dash.png','hero-sword-attack.png','hero-sword-victory.png','hero-bow-idle.png','hero-bow-attack.png','hero-staff-idle.png','hero-staff-attack.png','fox-idle.png','fox-dash.png','fox-attack.png','fox-cheer.png','skeleton-idle.png','skeleton-attack.png','skeleton-hit.png','wraith-idle.png','wraith-attack.png','wraith-hit.png','troll-idle.png','troll-attack.png','troll-hit.png']:
     if not os.path.isfile(os.path.join(battle_dir, sprite)): errs.append(('missing battle sprite', sprite))
 boss_dir=os.path.join(os.path.dirname(__file__),'..','public','art','bosses')
-for portrait in ['boss-q1-crypt-warden.jpg','boss-q2-abyssal-shark.jpg','boss-q3-shadow-lion.jpg','boss-q4-obsidian-dragon.jpg']:
-    if not os.path.isfile(os.path.join(boss_dir, portrait)): errs.append(('missing boss portrait', portrait))
+for portrait in [
+    'boss-q1-crypt-warden.jpg','boss-q2-abyssal-shark.jpg','boss-q3-shadow-lion.jpg','boss-q4-obsidian-dragon.jpg',
+    'boss-q1-crypt-warden-cutout.png','boss-q2-abyssal-shark-cutout.png','boss-q3-shadow-lion-cutout.png','boss-q4-obsidian-dragon-cutout.png',
+    'boss-sw-q1-gravebound-stag.jpg','boss-sw-q2-moonfang-wolf.jpg','boss-sw-q3-hollow-archmage.jpg','boss-sw-q4-dread-hydra.jpg',
+    'boss-sw-q1-gravebound-stag-cutout.png','boss-sw-q2-moonfang-wolf-cutout.png','boss-sw-q3-hollow-archmage-cutout.png','boss-sw-q4-dread-hydra-cutout.png',
+    'boss-pp-q1-mirror-gargoyle.jpg','boss-pp-q2-ashen-colossus.jpg','boss-pp-q3-frost-mourner.jpg','boss-pp-q4-eclipse-lich.jpg',
+    'boss-pp-q1-mirror-gargoyle-cutout.png','boss-pp-q2-ashen-colossus-cutout.png','boss-pp-q3-frost-mourner-cutout.png','boss-pp-q4-eclipse-lich-cutout.png',
+]:
+    if not os.path.isfile(os.path.join(boss_dir, portrait)): errs.append(('missing boss art', portrait))
 map_dir=os.path.join(os.path.dirname(__file__),'..','public','art','map')
 for art in ['world-hub-3path.jpg','world-map-bg.jpg']:
     if not os.path.isfile(os.path.join(map_dir, art)): errs.append(('missing map art', art))

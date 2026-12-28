@@ -7,7 +7,7 @@ import { statusOf, type DisplayStatus } from "../content/types";
 import { average, setSkillManual } from "../engine/mastery";
 import { ProgressScreen } from "./progress";
 import { MapScreen } from "./trail";
-import { QUARTER_BOSSES } from "../engine/quarters";
+import { realmBosses, realmLabel } from "../engine/quarters";
 import { UnitList } from "./unitList";
 import { CombatPreviewList, CombatPreviewPlayer } from "./combatPreview";
 import type { CombatScene } from "./combatScenes";
@@ -174,11 +174,22 @@ export function ParentScreen({
       </div>
       {tab === "map" ? (
         <>
-          <div className="filters" data-testid="parent-quarter-tests">
-            {QUARTER_BOSSES.map((boss) => (
-              <button key={boss.id} type="button" className="chip" data-testid={`parent-quarter-${boss.quarter}`} onClick={() => onTest({ kind: "quarter", subject: "Math", id: String(boss.quarter) })}>
-                Test {boss.dungeonName}
-              </button>
+          <div className="parent-quarter-tests" data-testid="parent-quarter-tests">
+            {(["Math", "Reading", "Logic"] as const).map((realm) => (
+              <div key={realm} className="filters" data-testid={`parent-quarter-tests-${realm}`}>
+                <span className="chip-label">{realmLabel(realm)}</span>
+                {realmBosses(realm).map((boss) => (
+                  <button
+                    key={boss.id}
+                    type="button"
+                    className="chip"
+                    data-testid={realm === "Math" ? `parent-quarter-${boss.quarter}` : `parent-quarter-${realm.toLowerCase()}-${boss.quarter}`}
+                    onClick={() => onTest({ kind: "quarter", subject: realm, id: String(boss.quarter) })}
+                  >
+                    Test {boss.dungeonName}
+                  </button>
+                ))}
+              </div>
             ))}
           </div>
           <div className="filters">
