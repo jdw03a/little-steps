@@ -37,26 +37,30 @@ export function WorldHub({
         <button type="button" className="secondary" data-testid="hub-parent" onClick={onParent}>Parent</button>
       </header>
       {profile.live && onResume ? (
-        <button type="button" className="play hub-resume" data-testid="resume-session" onClick={onResume}>Resume</button>
+        <div className="hub-resume-row">
+          <button type="button" className="play hub-resume" data-testid="resume-session" onClick={onResume}>Resume</button>
+        </div>
       ) : null}
-      {PLAQUES.map((plaque) => {
-        const subject = hubRealm(plaque.id);
-        const progress = realmProgress(content, profile, subject);
-        return (
-          <button
-            key={plaque.id}
-            type="button"
-            className="realm-plaque"
-            data-testid={`hub-${plaque.id}`}
-            style={{ left: plaque.x, top: plaque.y }}
-            onClick={() => onPick(subject)}
-          >
-            <strong>{plaque.title}</strong>
-            <span>{plaque.subjectLabel}</span>
-            <em>{progress.units} units · {progress.stars} stars</em>
-          </button>
-        );
-      })}
+      <div className="hub-stage">
+        {PLAQUES.map((plaque) => {
+          const subject = hubRealm(plaque.id);
+          const progress = realmProgress(content, profile, subject);
+          return (
+            <button
+              key={plaque.id}
+              type="button"
+              className="realm-plaque"
+              data-testid={`hub-${plaque.id}`}
+              style={{ left: plaque.x, top: plaque.y }}
+              onClick={() => onPick(subject)}
+            >
+              <strong>{plaque.title}</strong>
+              <span>{plaque.subjectLabel}</span>
+              <em>{progress.units} units · {progress.stars} stars</em>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

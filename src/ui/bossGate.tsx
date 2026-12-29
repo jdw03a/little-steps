@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { speakParts } from "../audio/player";
 import { battleArtUrl, battleLoadout, heroPoseFile } from "../battle/catalog";
 import type { Content } from "../content/types";
-import { bossCutoutUrl, bossFor, bossGlowClass, equipBossGear, goldNeededForBoss, missingBossGear, type Realm } from "../engine/quarters";
+import { bossCutoutUrl, bossFor, bossGlowClass, equipBossGear, goldNeededForBoss, missingBossGear, quarterDefeated, quarterRewardLabel, type Realm } from "../engine/quarters";
 import type { Profile, Settings } from "../model/types";
 
 const GEAR_COST: Record<string, number> = {
@@ -97,7 +97,7 @@ export function BossGateScreen({
             );
           })}
         </ul>
-        <p>+{boss.rewardGold} Gold{boss.isFinale ? " & Crown" : ""}</p>
+        <p data-testid="gate-reward">{quarterRewardLabel(boss, quarterDefeated(profile.quest, quarter, realm))}</p>
         {blocked && !preview ? <p className="easier">{blocked}</p> : null}
         {tauntOnly ? (
           <button type="button" className="primary" data-testid="taunt-done" onClick={onBack}>Back to previews</button>

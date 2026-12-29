@@ -84,6 +84,7 @@ export function CombatPreviewPlayer({
           loadout={loadout}
           settings={settings}
           preview
+          allowVideo={scene.kind === "boss-victory"}
           startAt={scene.kind === "boss-victory" && !bossFor(scene.realm, scene.quarter).videoUrl ? "summary" : "battle"}
           onDone={onBack}
         />

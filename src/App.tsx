@@ -488,7 +488,7 @@ export function App() {
             <span>Parent Test Mode — progress is not saved</span>
             <button type="button" data-testid="parent-test-back" onClick={() => setView({ name: "parent" })}>Back to Parent</button>
           </div>
-          {view.mode === "session" && view.profile.live ? (
+          {view.mode === "session" ? (
             <SessionScreen
               content={content}
               profile={view.profile}

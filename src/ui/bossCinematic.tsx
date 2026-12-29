@@ -22,6 +22,12 @@ async function waitForCinematicWorker(timeoutMs = 4000): Promise<void> {
   }
 }
 
+/** Fetch the movie into the runtime cache without blocking play. */
+export function warmCinematic(src: string | null | undefined): void {
+  if (!src || typeof fetch === "undefined") return;
+  void fetch(src).catch(() => undefined);
+}
+
 async function cinematicIsCached(src: string): Promise<boolean> {
   if (typeof caches === "undefined") return false;
   try {

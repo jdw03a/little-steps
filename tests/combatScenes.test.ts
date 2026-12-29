@@ -41,6 +41,7 @@ describe("combat and cutscene previews", () => {
     expect(parentSource).toContain("CombatPreviewPlayer");
     expect(previewSource).toContain("progress is not saved");
     expect(previewSource).toContain("preview");
+    expect(previewSource).toContain('allowVideo={scene.kind === "boss-victory"}');
     expect(previewSource).not.toContain("applyQuarterVictory");
     expect(previewSource).not.toContain("updateProfile");
   });

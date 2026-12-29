@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { bossArtUrl, bossCutoutUrl, bossFightPresentation, cinematicAssetUrl, type QuarterBoss } from "../engine/quarters";
+import { bossArtUrl, bossCutoutUrl, bossFightPresentation, cinematicAssetUrl, quarterRewardLabel, type QuarterBoss } from "../engine/quarters";
 import type { BattleLoadout } from "../battle/catalog";
 import { mapBattleOutcome } from "../battle/outcome";
 import type { Settings } from "../model/types";
@@ -14,6 +14,8 @@ export function BossVictory({
   settings,
   preview = false,
   startAt = "battle",
+  allowVideo = true,
+  alreadyEarned = false,
   onDone,
 }: {
   boss: QuarterBoss;
@@ -22,12 +24,15 @@ export function BossVictory({
   settings: Settings;
   preview?: boolean;
   startAt?: "battle" | "summary";
+  /** Parent battle-win previews keep the sprite fight even when a victory movie exists. */
+  allowVideo?: boolean;
+  alreadyEarned?: boolean;
   onDone: () => void;
 }) {
   const [replay, setReplay] = useState(0);
   const [phase, setPhase] = useState<"fight" | "summary">(startAt === "summary" ? "summary" : "fight");
   const [cinematicFailed, setCinematicFailed] = useState(false);
-  const presentation = bossFightPresentation(passed, boss.videoUrl);
+  const presentation = allowVideo ? bossFightPresentation(passed, boss.videoUrl) : "battle";
   const outcome = mapBattleOutcome(passed, false);
   const monster = bossArenaMonster(boss.quarter, boss.bossName, boss.realm ?? "Math");
   const videoSrc = cinematicAssetUrl(boss.videoUrl);
@@ -89,7 +94,7 @@ export function BossVictory({
       <h1>{boss.isFinale ? "Grade Crown!" : "Quarter Badge!"}</h1>
       <img className="boss-portrait fallen" src={bossArtUrl(boss.portrait)} alt="" />
       <p className="prompt" data-testid="victory-line">{boss.victoryLine}</p>
-      {preview ? <p data-testid="boss-reward">Preview only. No gold or unlocks change.</p> : <p data-testid="boss-reward">+{boss.rewardGold} Gold{boss.isFinale ? " & Crown" : ""}</p>}
+      {preview ? <p data-testid="boss-reward">Preview only. No gold or unlocks change.</p> : <p data-testid="boss-reward">{quarterRewardLabel(boss, alreadyEarned)}</p>}
       <button type="button" className="secondary" data-testid="replay-battle" onClick={replayBattle}>
         {presentation === "cinematic" && !cinematicFailed ? "Replay Movie" : "Replay Battle"}
       </button>

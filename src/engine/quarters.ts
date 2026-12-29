@@ -210,6 +210,53 @@ export function applyQuarterVictory(profile: Profile, boss: QuarterBoss): Profil
   };
 }
 
+/** Gate and summary copy. Retakes keep the original reward logic and only change the label. */
+export function quarterRewardLabel(boss: QuarterBoss, alreadyEarned: boolean): string {
+  if (alreadyEarned) return "Already earned";
+  return `+${boss.rewardGold} Gold${boss.isFinale ? " & Crown" : ""}`;
+}
+
+/**
+ * Save a finished quarter test immediately: log the session, clear live play,
+ * and grant the boss reward once. Safe to call again after a reload, Skip, or replay.
+ */
+export function persistQuarterResult(
+  profile: Profile,
+  session: {
+    id: string;
+    started_ms: number;
+    answered: number;
+    correct: number;
+    stars: number;
+    quarter?: number;
+    quarterRealm?: Realm;
+    parentTest?: boolean;
+  },
+  passed: boolean,
+  today: string,
+  now = Date.now(),
+): Profile {
+  const alreadyLogged = profile.sessions.some((entry) => entry.id === session.id);
+  let next: Profile = {
+    ...profile,
+    live: null,
+    sessions: alreadyLogged
+      ? profile.sessions
+      : [...profile.sessions, {
+          id: session.id,
+          date: today,
+          ms: Math.max(0, now - session.started_ms),
+          items: session.answered,
+          correct: session.correct,
+          stars: session.stars,
+        }].slice(-80),
+  };
+  if (passed && !session.parentTest && session.quarter) {
+    next = applyQuarterVictory(next, bossFor(session.quarterRealm ?? "Math", session.quarter));
+  }
+  return next;
+}
+
 export function planQuarterQuestions(content: Content, quarter: number, count = 12, realm: Realm = "Math"): PlannedItem[] {
   const subject = asRealm(realm);
   const modules = quarterUnits(content.units, quarter, subject)

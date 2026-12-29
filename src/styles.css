@@ -904,10 +904,12 @@ input[type="text"], input:not([type]), select, #nick {
 .world-canvas { transform-origin: 0 0; }
 .world-art, .world-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .world-bg { object-fit: fill; }
-.world-hub { position: relative; height: 100dvh; max-height: 100dvh; overflow: hidden; background: #0e3d5c; }
+.world-hub { position: relative; display: flex; flex-direction: column; height: 100dvh; max-height: 100dvh; overflow: hidden; background: #0e3d5c; }
 .world-hub-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hub-hud { position: relative; z-index: 3; }
-.hub-resume { position: relative; z-index: 3; display: block; margin: 12px auto; }
+.hub-hud { position: relative; z-index: 4; flex: 0 0 auto; }
+.hub-resume-row { position: relative; z-index: 5; flex: 0 0 auto; padding: 8px 12px 4px; }
+.hub-resume { position: relative; z-index: 5; display: block; margin: 0 auto; min-width: 180px; min-height: 64px; }
+.hub-stage { position: relative; flex: 1 1 auto; min-height: 0; }
 .realm-plaque { position: absolute; z-index: 3; transform: translate(-50%, -50%); min-width: 180px; background: #fff4e5; color: #243044; border: 3px solid #243044; border-radius: 18px; padding: 10px 14px; font-weight: 800; box-shadow: 0 6px 0 #e25b12; }
 .realm-plaque span, .realm-plaque em { display: block; font-style: normal; }
 .realm-plaque:hover, .realm-plaque:focus-visible { transform: translate(-50%, calc(-50% - 4px)); }
