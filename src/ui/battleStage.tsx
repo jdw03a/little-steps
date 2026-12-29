@@ -9,8 +9,8 @@ import {
   type MonsterConfig,
 } from "../battle/catalog";
 import type { BattleOutcome } from "../battle/outcome";
-import { canUseRigBattle } from "../battle/rig/rigBattle";
-import { RigBattleStage } from "./rigBattleStage";
+import { selectBattleRenderer, type UnitBattleSpec } from "../battle/engineBattle";
+import { PixiBattleStage } from "./pixiBattleStage";
 
 type HeroPose = "idle" | "dash" | "attack" | "victory" | "hurt";
 type FoxPose = "idle" | "dash" | "attack" | "cheer";
@@ -127,14 +127,26 @@ export function BattleStage(props: {
   preview?: boolean;
   runId: number;
   bossSrc?: string;
+  unitBattle?: UnitBattleSpec;
   onFinished?: () => void;
+  onEngineActive?: (active: boolean) => void;
 }) {
-  const [rigFailed, setRigFailed] = useState(false);
+  const [engineFailed, setEngineFailed] = useState(false);
+  const forceSprite = typeof window !== "undefined" && Boolean((window as Window & { __LITTLE_STEPS_FORCE_SPRITE_BATTLE__?: boolean }).__LITTLE_STEPS_FORCE_SPRITE_BATTLE__);
   useEffect(() => {
-    setRigFailed(false);
-  }, [props.bossSrc, props.loadout.cloak, props.loadout.fox, props.loadout.style, props.loadout.weaponId, props.monster.id, props.preview, props.runId]);
-  if (!rigFailed && canUseRigBattle(props)) {
-    return <RigBattleStage {...props} onLoadFailed={() => setRigFailed(true)} />;
+    setEngineFailed(false);
+  }, [props.bossSrc, props.loadout.cloak, props.loadout.fox, props.loadout.style, props.loadout.weaponId, props.monster.id, props.preview, props.runId, props.unitBattle?.unitId]);
+  const renderer = selectBattleRenderer({
+    preview: props.preview,
+    bossSrc: props.bossSrc,
+    engineFailed,
+    forceSprite,
+  });
+  useEffect(() => {
+    props.onEngineActive?.(renderer === "pixi" && !!props.unitBattle);
+  }, [props.onEngineActive, props.unitBattle, renderer]);
+  if (renderer === "pixi" && props.unitBattle) {
+    return <PixiBattleStage spec={props.unitBattle} sound={props.sound} runId={props.runId} onFinished={props.onFinished} onLoadFailed={() => setEngineFailed(true)} />;
   }
   return <SpriteBattleStage {...props} />;
 }

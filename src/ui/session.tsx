@@ -90,7 +90,7 @@ export function SessionScreen({
   const [stopAsk, setStopAsk] = useState(false);
   const [pairMisses, setPairMisses] = useState(0);
   const [hintLine, setHintLine] = useState("");
-  const [cutscene, setCutscene] = useState<null | { passed: boolean; threeStar: boolean; subject: string; quarter?: number; quarterRealm?: "Math" | "Reading" | "Logic"; parentTest?: boolean; alreadyEarned?: boolean; settled?: Profile; done: () => void }>(null);
+  const [cutscene, setCutscene] = useState<null | { passed: boolean; threeStar: boolean; subject: string; unitId?: string; quarter?: number; quarterRealm?: "Math" | "Reading" | "Logic"; parentTest?: boolean; alreadyEarned?: boolean; settled?: Profile; done: () => void }>(null);
   const quarterSettled = useRef<string | null>(null);
   const started = useRef(Date.now());
   const commitRef = useRef<(correct: boolean, tries: number, hintsUsed: number) => void>(() => undefined);
@@ -207,7 +207,7 @@ export function SessionScreen({
       profileNext = { ...profileNext, units: { ...profileNext.units, [session.unit_id]: progress } };
       const outcome = { kind: "unit-test" as const, unitId: session.unit_id, points: result.points, passed, best: result.ratio, missed: session.missed ?? [] };
       const subject = content.units.find((unit) => unit.id === session.unit_id)?.subject ?? "Math";
-      setCutscene({ passed, threeStar: unitThreeStar(result.ratio), subject, done: () => onFinish(profileNext, outcome) });
+      setCutscene({ passed, threeStar: unitThreeStar(result.ratio), subject, unitId: session.unit_id, done: () => onFinish(profileNext, outcome) });
       return;
     }
     onFinish(profileNext, { kind: session.kind, points: pointTotal, passed: true, best: pointTotal });
@@ -367,7 +367,7 @@ export function SessionScreen({
     const illustrated = monsterForSubject(cutscene.subject);
     const loadout = battleGear;
     const outcome = mapBattleOutcome(cutscene.passed, cutscene.threeStar);
-    rememberBattle({ monster: illustrated, loadout, outcome, goldNote: outcome.message });
+    rememberBattle({ monster: illustrated, loadout, outcome, goldNote: outcome.message, unitId: cutscene.unitId });
     return (
       <BattleCutscene
         kind={cutscene.passed ? "victory" : "defeat"}
@@ -378,6 +378,8 @@ export function SessionScreen({
         line={outcome.message}
         settings={settings}
         audio={content.audioById}
+        units={content.units}
+        unitId={cutscene.unitId}
         onDone={cutscene.done}
         onToggleSound={onToggleSound}
       />

@@ -339,6 +339,8 @@ export function App() {
           line={mapBattleOutcome(true, true).message}
           settings={db.parent.settings}
           audio={content.audioById}
+          units={content.units}
+          unitId={view.unitId}
           onDone={() => setView({ name: "map", subject: view.subject })}
           onToggleSound={toggleSound}
         />
@@ -657,6 +659,9 @@ export function App() {
             line={recalledBattle()!.outcome.message}
             settings={db.parent.settings}
             audio={content.audioById}
+            units={content.units}
+            unitId={recalledBattle()!.unitId}
+            unitBattle={recalledBattle()!.unitBattle}
             onDone={() => setReplaying(false)}
             onToggleSound={toggleSound}
           />

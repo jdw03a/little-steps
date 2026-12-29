@@ -1,0 +1,223 @@
+{
+  "tauntLines": [
+    "You got lucky... I'll be back!",
+    "Next time won't be so easy!",
+    "I'll come back even stronger!",
+    "Wait 'til our next match!"
+  ],
+  "loseGloatLines": [
+    "Come back stronger!",
+    "Nice try — come back stronger!",
+    "Practice up and face me again!"
+  ],
+  "heroMoves": {
+    "oak_sword": [
+      {
+        "id": "quick_slash",
+        "kind": "melee",
+        "label": "SLASH!",
+        "dur": 2.35,
+        "sfxWind": "whoosh_light",
+        "sfxHit": "hit_light",
+        "dmg": 0.22
+      },
+      {
+        "id": "counter_stab",
+        "kind": "melee_stab",
+        "label": "STAB!",
+        "dur": 2.4,
+        "sfxWind": "whoosh_light",
+        "sfxHit": "hit_heavy",
+        "dmg": 0.24
+      },
+      {
+        "id": "leap_overhead_smash",
+        "kind": "leap_smash",
+        "label": "SMASH!!",
+        "dur": 2.65,
+        "sfxWind": "whoosh_heavy",
+        "sfxHit": "finisher_smash",
+        "dmg": 0.36
+      }
+    ],
+    "hunter_bow": [
+      {
+        "id": "quick_shot",
+        "kind": "ranged_bow",
+        "label": "BULLSEYE!",
+        "dur": 2.35,
+        "sfxWind": "bow_twang",
+        "sfxHit": "arrow_hit",
+        "dmg": 0.23
+      },
+      {
+        "id": "double_shot",
+        "kind": "ranged_bow",
+        "label": "PIERCE!",
+        "dur": 2.45,
+        "sfxWind": "bow_twang",
+        "sfxHit": "arrow_hit",
+        "dmg": 0.25
+      },
+      {
+        "id": "power_arrow",
+        "kind": "ranged_bow_finisher",
+        "label": "POWER SHOT!!",
+        "dur": 2.65,
+        "sfxWind": "bow_twang",
+        "sfxHit": "finisher_smash",
+        "dmg": 0.36
+      }
+    ],
+    "crystal_staff": [
+      {
+        "id": "star_bolt",
+        "kind": "ranged_staff",
+        "label": "STAR BOLT!",
+        "dur": 2.35,
+        "sfxWind": "staff_cast",
+        "sfxHit": "wraith_hit",
+        "dmg": 0.23
+      },
+      {
+        "id": "arcane_burst",
+        "kind": "ranged_staff",
+        "label": "ARCANE!",
+        "dur": 2.45,
+        "sfxWind": "staff_cast",
+        "sfxHit": "hit_heavy",
+        "dmg": 0.25
+      },
+      {
+        "id": "nova_blast",
+        "kind": "ranged_staff_finisher",
+        "label": "STAR NOVA!!",
+        "dur": 2.65,
+        "sfxWind": "staff_cast",
+        "sfxHit": "finisher_smash",
+        "dmg": 0.36
+      }
+    ],
+    "flame_blade": [
+      {
+        "id": "flame_arc",
+        "kind": "melee_flame",
+        "label": "BLAZE!",
+        "dur": 2.35,
+        "sfxWind": "flame_slash",
+        "sfxHit": "hit_heavy",
+        "dmg": 0.24
+      },
+      {
+        "id": "fox_combo",
+        "kind": "melee_flame",
+        "label": "FOX STRIKE!",
+        "dur": 2.45,
+        "sfxWind": "fox_yip",
+        "sfxHit": "flame_slash",
+        "dmg": 0.26
+      },
+      {
+        "id": "inferno_smash",
+        "kind": "leap_smash_flame",
+        "label": "INFERNO!!",
+        "dur": 2.65,
+        "sfxWind": "flame_slash",
+        "sfxHit": "finisher_smash",
+        "dmg": 0.38
+      }
+    ]
+  },
+  "enemyMoves": {
+    "skeleton": [
+      {
+        "id": "blade_clash",
+        "kind": "clash",
+        "label": "CLANG!",
+        "dur": 2.6,
+        "hitsHero": false,
+        "sfxWind": "whoosh_heavy",
+        "sfxHit": "parry_ping"
+      },
+      {
+        "id": "bone_lunge",
+        "kind": "enemy_hit",
+        "label": "HIT!",
+        "dur": 2.5,
+        "hitsHero": true,
+        "dmg": 0.24,
+        "sfxWind": "bone_rattle",
+        "sfxHit": "hero_hit"
+      },
+      {
+        "id": "overhead_cleave",
+        "kind": "clash",
+        "label": "PARRY!",
+        "dur": 2.6,
+        "hitsHero": false,
+        "sfxWind": "whoosh_heavy",
+        "sfxHit": "metal_clang"
+      }
+    ],
+    "wraith": [
+      {
+        "id": "lantern_sweep",
+        "kind": "clash",
+        "label": "PARRY!",
+        "dur": 2.6,
+        "hitsHero": false,
+        "sfxWind": "lantern_swing",
+        "sfxHit": "parry_ping"
+      },
+      {
+        "id": "ghostfire_burst",
+        "kind": "projectile_dodge",
+        "label": "DODGE!",
+        "dur": 2.7,
+        "hitsHero": false,
+        "sfxWind": "ghostfire_cast",
+        "sfxHit": "parry_ping"
+      },
+      {
+        "id": "blink_ambush",
+        "kind": "blink_ambush",
+        "label": "AMBUSH!",
+        "dur": 2.9,
+        "hitsHero": true,
+        "dmg": 0.26,
+        "sfxWind": "spectral_blink",
+        "sfxHit": "hero_hit"
+      }
+    ],
+    "troll": [
+      {
+        "id": "ground_slam",
+        "kind": "shockwave_jump",
+        "label": "JUMP!",
+        "dur": 2.7,
+        "hitsHero": false,
+        "sfxWind": "troll_roar",
+        "sfxHit": "rock_slam"
+      },
+      {
+        "id": "boulder_hurl",
+        "kind": "boulder_deflect",
+        "label": "DEFLECT!",
+        "dur": 2.8,
+        "hitsHero": false,
+        "sfxWind": "boulder_rumble",
+        "sfxHit": "rock_impact"
+      },
+      {
+        "id": "heavy_charge",
+        "kind": "enemy_hit",
+        "label": "CHARGE!",
+        "dur": 2.6,
+        "hitsHero": true,
+        "dmg": 0.28,
+        "sfxWind": "troll_roar",
+        "sfxHit": "hero_hit"
+      }
+    ]
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "paths": {
+    "number-wilds": {
+      "id": "number-wilds",
+      "label": "Number Wilds",
+      "family": "skeleton",
+      "theme": "crypt",
+      "bgWebp": "assets/bg/crypt-bg.webp",
+      "bgJpg": "assets/bg/crypt-bg.jpg",
+      "music": "assets/audio/music/crypt-loop"
+    },
+    "story-woods": {
+      "id": "story-woods",
+      "label": "Story Woods",
+      "family": "wraith",
+      "theme": "woods",
+      "bgWebp": "assets/bg/story-woods-bg.webp",
+      "bgJpg": "assets/bg/story-woods-bg.jpg",
+      "music": "assets/audio/music/story-woods-loop"
+    },
+    "puzzle-peaks": {
+      "id": "puzzle-peaks",
+      "label": "Puzzle Peaks",
+      "family": "troll",
+      "theme": "peaks",
+      "bgWebp": "assets/bg/puzzle-peaks-bg.webp",
+      "bgJpg": "assets/bg/puzzle-peaks-bg.jpg",
+      "music": "assets/audio/music/puzzle-peaks-loop"
+    }
+  },
+  "heroGear": {
+    "oak_sword": {
+      "id": "oak_sword",
+      "name": "Oak Sword & Shield",
+      "tier": "Q1",
+      "weaponType": "sword",
+      "weaponPart": "sword",
+      "weaponAtlas": "hero",
+      "hasShield": true,
+      "hasStarCloak": false,
+      "hasFox": false,
+      "slashColor": 16769126,
+      "projectile": null
+    },
+    "hunter_bow": {
+      "id": "hunter_bow",
+      "name": "Hunter Bow",
+      "tier": "Q2",
+      "weaponType": "bow",
+      "weaponPart": "hunter_bow",
+      "weaponAtlas": "gear",
+      "hasShield": false,
+      "hasStarCloak": false,
+      "hasFox": false,
+      "slashColor": 16103470,
+      "projectile": "arrow"
+    },
+    "crystal_staff": {
+      "id": "crystal_staff",
+      "name": "Crystal Staff + Star Cloak",
+      "tier": "Q3",
+      "weaponType": "staff",
+      "weaponPart": "crystal_staff",
+      "weaponAtlas": "gear",
+      "hasShield": false,
+      "hasStarCloak": true,
+      "hasFox": false,
+      "slashColor": 5697791,
+      "projectile": "star_bolt"
+    },
+    "flame_blade": {
+      "id": "flame_blade",
+      "name": "Flame Blade + Fox Companion",
+      "tier": "Q4",
+      "weaponType": "flame_sword",
+      "weaponPart": "flame_blade",
+      "weaponAtlas": "gear",
+      "hasShield": true,
+      "hasStarCloak": false,
+      "hasFox": true,
+      "slashColor": 16743209,
+      "projectile": null
+    }
+  },
+  "families": {
+    "skeleton": {
+      "atlas": "assets/atlases/skel-atlas-v2",
+      "defeatType": "shatter",
+      "tierOrder": [
+        "scout",
+        "ember",
+        "brute"
+      ],
+      "variants": {
+        "scout": {
+          "id": "scout",
+          "name": "Bone Scout",
+          "subtitle": "Quick & Twitchy • 0.80×",
+          "scale": 0.8,
+          "shoulderSpread": 0.9,
+          "speedMult": 1.25,
+          "heavyShake": 0,
+          "auraColor": 3055195,
+          "slashColor": 8320418,
+          "weaponScale": 0.78,
+          "weaponOffsetY": 0,
+          "parts": {
+            "head": "scout_head",
+            "weapon": "scout_weapon",
+            "cape": "scout_cape",
+            "pauldron": "scout_pauldron",
+            "chestplate": null,
+            "shield": null,
+            "belt": null
+          }
+        },
+        "ember": {
+          "id": "ember",
+          "name": "Ember Knight",
+          "subtitle": "Balanced & Armored • 1.00×",
+          "scale": 1,
+          "shoulderSpread": 1,
+          "speedMult": 1,
+          "heavyShake": 0.38,
+          "auraColor": 14834450,
+          "slashColor": 16749622,
+          "weaponScale": 1,
+          "weaponOffsetY": 0,
+          "parts": {
+            "head": "ember_head",
+            "weapon": "ember_weapon",
+            "cape": "ember_cape",
+            "pauldron": "ember_pauldron",
+            "chestplate": "ember_chestplate",
+            "shield": "ember_shield",
+            "belt": "belt"
+          }
+        },
+        "brute": {
+          "id": "brute",
+          "name": "Grave Brute",
+          "subtitle": "Hulking & Heavy • 1.30×",
+          "scale": 1.3,
+          "shoulderSpread": 1.18,
+          "speedMult": 0.8,
+          "heavyShake": 1,
+          "auraColor": 16103470,
+          "slashColor": 16734751,
+          "weaponScale": 1.18,
+          "weaponOffsetY": -6,
+          "parts": {
+            "head": "brute_head",
+            "weapon": "brute_weapon",
+            "cape": "brute_cape",
+            "pauldron": "brute_pauldron",
+            "chestplate": "brute_chestplate",
+            "shield": null,
+            "belt": "belt"
+          }
+        }
+      }
+    },
+    "wraith": {
+      "atlas": "assets/atlases/wraith-atlas-v2",
+      "defeatType": "dissolve",
+      "tierOrder": [
+        "wisp",
+        "lantern",
+        "banshee"
+      ],
+      "variants": {
+        "wisp": {
+          "id": "wisp",
+          "name": "Wisp Wraith",
+          "subtitle": "Small & Nimble • 0.80×",
+          "scale": 0.8,
+          "hoverBase": 48,
+          "tatterLen": 0.78,
+          "wispLen": 0.82,
+          "auraColor": 8186879,
+          "lanternGlow": 5697791,
+          "slashColor": 8186879,
+          "parts": {
+            "head": "wisp_head",
+            "mantle": "wisp_mantle",
+            "lantern": "wisp_lantern",
+            "scythe": null
+          }
+        },
+        "lantern": {
+          "id": "lantern",
+          "name": "Lantern Wraith",
+          "subtitle": "Drifting & Blinking • 1.00×",
+          "scale": 1,
+          "hoverBase": 56,
+          "tatterLen": 1,
+          "wispLen": 1,
+          "auraColor": 3729663,
+          "lanternGlow": 3729663,
+          "slashColor": 5108735,
+          "parts": {
+            "head": "lantern_head",
+            "mantle": "lantern_mantle",
+            "lantern": "lantern",
+            "scythe": null
+          }
+        },
+        "banshee": {
+          "id": "banshee",
+          "name": "Hollow Banshee",
+          "subtitle": "Crowned & Scythe-Bearing • 1.30×",
+          "scale": 1.3,
+          "hoverBase": 64,
+          "tatterLen": 1.28,
+          "wispLen": 1.32,
+          "auraColor": 16103470,
+          "lanternGlow": 6488020,
+          "slashColor": 8186879,
+          "parts": {
+            "head": "banshee_head",
+            "mantle": "banshee_mantle",
+            "lantern": "banshee_lantern",
+            "scythe": "banshee_scythe"
+          }
+        }
+      }
+    },
+    "troll": {
+      "atlas": "assets/atlases/troll-atlas-v2",
+      "defeatType": "crumble",
+      "tierOrder": [
+        "pebble",
+        "crag",
+        "mountain"
+      ],
+      "variants": {
+        "pebble": {
+          "id": "pebble",
+          "name": "Pebble Troll",
+          "subtitle": "Scrappy & Bouncy • 0.80×",
+          "scale": 0.8,
+          "shoulderSpread": 0.9,
+          "heavyShake": 0.25,
+          "auraColor": 3055195,
+          "parts": {
+            "head": "pebble_head",
+            "pauldron": null,
+            "club": null
+          }
+        },
+        "crag": {
+          "id": "crag",
+          "name": "Crag Troll",
+          "subtitle": "Heavy Boulder-Hurler • 1.00×",
+          "scale": 1,
+          "shoulderSpread": 1,
+          "heavyShake": 0.65,
+          "auraColor": 14834450,
+          "parts": {
+            "head": "crag_head",
+            "pauldron": null,
+            "club": null
+          }
+        },
+        "mountain": {
+          "id": "mountain",
+          "name": "Mountain Troll",
+          "subtitle": "Crystal-Crowned Giant • 1.30×",
+          "scale": 1.3,
+          "shoulderSpread": 1.18,
+          "heavyShake": 1,
+          "auraColor": 3729663,
+          "parts": {
+            "head": "mountain_head",
+            "pauldron": "mountain_pauldron",
+            "club": "mountain_club"
+          }
+        }
+      }
+    }
+  }
+}

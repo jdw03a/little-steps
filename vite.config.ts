@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => ({
       ? null
       : VitePWA({
           registerType: "autoUpdate",
-          includeAssets: ["favicon.svg", "icons/*.png", "art/openmoji/*.svg", "art/battle/*.png", "art/battle/rig/*.png", "art/battle/rig/*.json", "art/bosses/*.jpg", "art/bosses/*.png", "art/map/*.jpg", "art/maps/*.jpg", "art/profile/*.png", "art/profile/*.jpg", "art/profile/*.webp", "cinematics/*.jpg"],
+          includeAssets: ["favicon.svg", "icons/*.png", "art/openmoji/*.svg", "art/battle/*.png", "art/bosses/*.jpg", "art/bosses/*.png", "art/map/*.jpg", "art/maps/*.jpg", "art/profile/*.png", "art/profile/*.jpg", "art/profile/*.webp", "cinematics/*.jpg", "AUDIO-CREDITS.md", "assets/atlases/hero-atlas-v2.png", "assets/atlases/hero-atlas-v2.json", "assets/atlases/gear-atlas.png", "assets/atlases/gear-atlas.json", "assets/audio/sfx/*.ogg", "assets/audio/sfx/*.mp3"],
           manifest: {
             name: "Little Steps",
             short_name: "Little Steps",
@@ -31,8 +31,16 @@ export default defineConfig(({ mode }) => ({
             ],
           },
           workbox: {
-            globPatterns: ["**/*.{js,css,html,svg,png,jpg,jpeg,webp,json,mp3,txt,woff2}"],
-            globIgnores: ["**/cinematics/**/*.mp4", "**/*.mp4"],
+            globPatterns: ["**/*.{js,css,html,svg,png,jpg,jpeg,webp,json,mp3,ogg,txt,woff2}"],
+            globIgnores: [
+              "**/cinematics/**/*.mp4",
+              "**/*.mp4",
+              "**/assets/atlases/skel-atlas-v2.png",
+              "**/assets/atlases/wraith-atlas-v2.png",
+              "**/assets/atlases/troll-atlas-v2.png",
+              "**/assets/bg/**",
+              "**/assets/audio/music/**",
+            ],
             navigateFallback: "index.html",
             maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
             runtimeCaching: [
@@ -43,6 +51,15 @@ export default defineConfig(({ mode }) => ({
                   cacheName: "little-steps-cinematics",
                   cacheableResponse: { statuses: [0, 200] },
                   rangeRequests: true,
+                },
+              },
+              {
+                urlPattern: /\/assets\/(?:atlases\/(?:skel|wraith|troll)-atlas-v2\.(?:png|json)|bg\/.+|audio\/music\/.+)$/i,
+                handler: "CacheFirst",
+                options: {
+                  cacheName: "little-steps-battle-runtime",
+                  cacheableResponse: { statuses: [0, 200] },
+                  expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 365 },
                 },
               },
             ],
