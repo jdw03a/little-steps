@@ -2,7 +2,7 @@ import { monsterForSubject, type MonsterConfig } from "../battle/catalog";
 import { ALL_QUARTER_BOSSES, realmLabel, type QuarterBoss, type Realm } from "../engine/quarters";
 import { mapBattleOutcome, type BattleOutcome } from "../battle/outcome";
 
-export type MonsterOutcome = "win" | "mastery" | "defeat";
+export type MonsterOutcome = "win-flee" | "win-destroy" | "lose";
 
 export type CombatScene =
   | {
@@ -10,6 +10,7 @@ export type CombatScene =
       kind: "monster";
       subject: "Math" | "Reading" | "Logic";
       outcome: MonsterOutcome;
+      ending: "flee" | "destroy";
       label: string;
       group: string;
     }
@@ -23,10 +24,10 @@ export type CombatScene =
       group: string;
     };
 
-const MONSTER_OUTCOMES: { outcome: MonsterOutcome; label: string }[] = [
-  { outcome: "win", label: "Normal win" },
-  { outcome: "mastery", label: "3-star mastery finisher" },
-  { outcome: "defeat", label: "Encouraging defeat" },
+const MONSTER_OUTCOMES: { outcome: MonsterOutcome; ending: "flee" | "destroy"; label: string }[] = [
+  { outcome: "win-flee", ending: "flee", label: "Win — rival flees" },
+  { outcome: "win-destroy", ending: "destroy", label: "Win — rival destroyed" },
+  { outcome: "lose", ending: "flee", label: "Encouraging defeat" },
 ];
 
 function bossScenePrefix(boss: QuarterBoss): string {
@@ -86,6 +87,7 @@ export const COMBAT_SCENES: CombatScene[] = [
       kind: "monster" as const,
       subject,
       outcome: item.outcome,
+      ending: item.ending,
       label: `${monster.name}: ${item.label}`,
       group: monster.realm,
     }));
@@ -94,8 +96,7 @@ export const COMBAT_SCENES: CombatScene[] = [
 ];
 
 export function monsterSceneOutcome(outcome: MonsterOutcome): BattleOutcome {
-  if (outcome === "defeat") return mapBattleOutcome(false, false);
-  if (outcome === "mastery") return mapBattleOutcome(true, true);
+  if (outcome === "lose") return mapBattleOutcome(false, false);
   return mapBattleOutcome(true, false);
 }
 

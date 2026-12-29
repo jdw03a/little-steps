@@ -1,14 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { speakParts, stopSpeech } from "../audio/player";
 import { playSfx, unlockSfx } from "../audio/sfx";
 import { battleArtUrl, heroPoseFile, type BattleLoadout, type MonsterConfig } from "../battle/catalog";
+import { unitBattleSpec, type UnitBattleSpec } from "../battle/engineBattle";
 import type { BattleOutcome } from "../battle/outcome";
+import type { LearningUnit } from "../content/types";
 import type { QuestPack } from "../engine/quest";
 import type { Settings } from "../model/types";
 import { BattleStage } from "./battleStage";
 
 export const VICTORY_MS = 10500;
 export const DEFEAT_MS = 10500;
+export const UNIT_BATTLE_SKIP_MS = 2000;
 
 /** What the monster may show. A riddle line, or a fill-in stem. Never the spoken question. */
 export function monsterBubble(promptVisibility: string | undefined, promptText: string, riddle: string): string {
@@ -54,6 +57,9 @@ export function BattleCutscene({
   line,
   settings,
   audio,
+  units,
+  unitId,
+  unitBattle,
   onDone,
   onToggleSound,
 }: {
@@ -67,19 +73,43 @@ export function BattleCutscene({
   line: string;
   settings: Settings;
   audio: Parameters<typeof speakParts>[1];
+  units?: LearningUnit[];
+  unitId?: string;
+  unitBattle?: UnitBattleSpec;
   onDone: () => void;
   onToggleSound?: () => void;
 }) {
   const [phase, setPhase] = useState<"fight" | "summary">("fight");
   const [runId, setRunId] = useState(1);
+  const [engineActive, setEngineActive] = useState(false);
+  const [skipReady, setSkipReady] = useState(false);
   const doneRef = useRef(onDone);
   doneRef.current = onDone;
+  const spec = useMemo(() => {
+    if (unitBattle) return unitBattle;
+    if (!units) return undefined;
+    return unitBattleSpec({
+      units,
+      unitId,
+      subject: illustrated.subject,
+      loadout,
+      outcome: outcome.result,
+    });
+  }, [illustrated.subject, loadout, outcome.result, unitBattle, unitId, units]);
 
   useEffect(() => {
     unlockSfx();
+    void import("../battle/engine/audioPlayer.js").then((mod) => mod.unlockBattleAudio()).catch(() => undefined);
     if (settings.sound) void speakParts([{ text: line }], audio, 1);
     return () => stopSpeech();
   }, [audio, line, runId, settings.sound]);
+
+  useEffect(() => {
+    setSkipReady(false);
+    if (phase !== "fight") return;
+    const timer = window.setTimeout(() => setSkipReady(true), UNIT_BATTLE_SKIP_MS);
+    return () => window.clearTimeout(timer);
+  }, [phase, runId]);
 
   if (phase === "summary") {
     return (
@@ -109,9 +139,11 @@ export function BattleCutscene({
 
   return (
     <div className={`cutscene battle-cutscene cutscene-${kind}`} data-testid={kind === "victory" ? "cutscene-victory" : "cutscene-defeat"}>
-      <button type="button" className="secondary skip-cutscene" data-testid="skip-cutscene" onClick={() => setPhase("summary")}>
-        Skip
-      </button>
+      {!engineActive && skipReady ? (
+        <button type="button" className="secondary skip-cutscene" data-testid="skip-cutscene" onClick={() => setPhase("summary")}>
+          Skip
+        </button>
+      ) : null}
       {onToggleSound ? (
         <button type="button" className="secondary mute-toggle" data-testid="mute-toggle" onClick={onToggleSound}>
           {settings.sound ? "Sound on" : "Sound off"}
@@ -123,6 +155,8 @@ export function BattleCutscene({
         outcome={outcome}
         sound={settings.sound}
         runId={runId}
+        unitBattle={spec}
+        onEngineActive={setEngineActive}
         onFinished={() => setPhase("summary")}
       />
       <p className="narrator" data-testid="narrator">{monster.name ? line : line}</p>

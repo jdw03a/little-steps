@@ -10,7 +10,9 @@ describe("combat and cutscene previews", () => {
     const monsters = COMBAT_SCENES.filter((scene) => scene.kind === "monster");
     expect(monsters).toHaveLength(9);
     expect(new Set(monsters.map((scene) => scene.kind === "monster" ? scene.subject : ""))).toEqual(new Set(["Math", "Reading", "Logic"]));
-    expect(monsters.filter((scene) => scene.kind === "monster" && scene.outcome === "mastery")).toHaveLength(3);
+    expect(monsters.filter((scene) => scene.kind === "monster" && scene.outcome === "win-flee")).toHaveLength(3);
+    expect(monsters.filter((scene) => scene.kind === "monster" && scene.outcome === "win-destroy")).toHaveLength(3);
+    expect(monsters.filter((scene) => scene.kind === "monster" && scene.outcome === "lose")).toHaveLength(3);
     expect(COMBAT_SCENES.filter((scene) => scene.kind === "boss-taunt")).toHaveLength(12);
     expect(COMBAT_SCENES.filter((scene) => scene.kind === "boss-battle")).toHaveLength(24);
     expect(COMBAT_SCENES.filter((scene) => scene.kind === "boss-victory")).toHaveLength(12);
@@ -21,10 +23,10 @@ describe("combat and cutscene previews", () => {
     expect(new Set(COMBAT_SCENES.map((scene) => scene.id)).size).toBe(COMBAT_SCENES.length);
   });
 
-  it("maps preview outcomes to a win, a 3-star finisher, and an encouraging defeat", () => {
-    expect(monsterSceneOutcome("win")).toMatchObject({ result: "win", threeStar: false });
-    expect(monsterSceneOutcome("mastery")).toMatchObject({ result: "win", threeStar: true });
-    expect(monsterSceneOutcome("defeat")).toMatchObject({ result: "lose", message: "Close! Let's train and try again!" });
+  it("maps preview outcomes to a win-flee, a win-destroy, and an encouraging defeat", () => {
+    expect(monsterSceneOutcome("win-flee")).toMatchObject({ result: "win", threeStar: false });
+    expect(monsterSceneOutcome("win-destroy")).toMatchObject({ result: "win", threeStar: false });
+    expect(monsterSceneOutcome("lose")).toMatchObject({ result: "lose", message: "Close! Let's train and try again!" });
   });
 
   it("plays the 2D boss battle when no movie is ready, including replay", () => {

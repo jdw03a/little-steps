@@ -313,6 +313,9 @@ export function AboutScreen({ onBack }: { onBack: () => void }) {
       <p>
         Every prompt is read aloud. Until you add your own recordings, the browser speaks the words. Letter sounds are marked “Sound helper” and use a phrase such as “sss, as in sun,” because a computer voice is poor at isolated sounds. Drop in a recording and it will play instead.
       </p>
+      <p>
+        Battle sound effects and path music were made for Little Steps. The credit note is in AUDIO-CREDITS.md.
+      </p>
       <button type="button" className="primary" onClick={onBack}>
         Back
       </button>

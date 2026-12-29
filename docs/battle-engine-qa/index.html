@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Little Steps — Battle Engine QA Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #090d16; color: #fff4e5; font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; min-height: 100vh; }
+    #controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 16px; background: #121a2b; border-bottom: 2px solid #243044; }
+    #controls label { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    #controls select, #controls input, #controls button { background: #1d283f; color: #fff4e5; border: 1.5px solid #384a6e; border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: 13px; }
+    #controls button { background: #e25b12; border-color: #f5b82e; cursor: pointer; }
+    #stage { flex: 1; width: 100%; max-width: 1280px; aspect-ratio: 16/9; margin: 0 auto; background: #0b0e18; }
+    body.headless #controls { display: none; }
+    body.headless #stage { max-width: none; width: 1280px; height: 720px; }
+  </style>
+</head>
+<body>
+  <div id="controls">
+    <label>Path
+      <select id="selPath">
+        <option value="number-wilds">Number Wilds (Skeletons)</option>
+        <option value="story-woods">Story Woods (Wraiths)</option>
+        <option value="puzzle-peaks">Puzzle Peaks (Trolls)</option>
+      </select>
+    </label>
+    <label>Unit Pos
+      <select id="selPos">
+        <option value="0,3,0">Early (0.8× • Rival Flees)</option>
+        <option value="1,3,0">Mid (1.0× • Rival Flees)</option>
+        <option value="2,3,1">Final Unit (1.3× • Destroyed!)</option>
+      </select>
+    </label>
+    <label>Hero Gear
+      <select id="selGear">
+        <option value="oak_sword">Q1 Oak Sword & Shield</option>
+        <option value="hunter_bow">Q2 Hunter Bow</option>
+        <option value="crystal_staff">Q3 Crystal Staff + Star Cloak</option>
+        <option value="flame_blade">Q4 Flame Blade + Fox</option>
+      </select>
+    </label>
+    <label>Outcome
+      <select id="selOutcome">
+        <option value="win">WIN</option>
+        <option value="lose">LOSE (Kid-Friendly)</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="chkRM" /> Reduced Motion</label>
+    <button id="btnPlay">Play Battle</button>
+  </div>
+  <div id="stage"></div>
+  <script type="module">
+    import { createBattleSession } from "../../src/battle/engine/renderer.js";
+    const qs = new URLSearchParams(location.search);
+    const stage = document.getElementById("stage");
+    const headless = qs.get("headless") === "1";
+    if (headless) document.body.classList.add("headless");
+
+    let activeSession = null;
+    let rafId = 0;
+
+    async function launch(cfg) {
+      cancelAnimationFrame(rafId);
+      if (activeSession) activeSession.destroy();
+      activeSession = await createBattleSession(stage, { assetBaseUrl: "/", headless, ...cfg });
+      window.__BATTLE_ENGINE__ = activeSession;
+      window.__BATTLE_READY__ = true;
+      if (!headless) {
+        activeSession.reset();
+        const t0 = performance.now();
+        let prev = t0;
+        const loop = (now) => {
+          const t = (now - t0) / 1000;
+          const dt = Math.min(0.05, Math.max(0.004, (now - prev) / 1000));
+          prev = now;
+          activeSession.stepTo(Math.min(t, activeSession.duration), dt);
+          if (t < activeSession.duration) rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    if (headless || qs.has("mode") || qs.has("path")) {
+      const cfg = {
+        mode: qs.get("mode") || "generated",
+        unitId: qs.get("unitId") || "qa-unit-1",
+        path: qs.get("path") || "number-wilds",
+        unitIndex: Number(qs.get("unitIndex") ?? 0),
+        unitCount: Number(qs.get("unitCount") ?? 3),
+        isLastUnitBeforeBoss: qs.get("final") === "1",
+        gear: qs.get("gear") || "oak_sword",
+        outcome: qs.get("outcome") || "win",
+        reducedMotion: qs.get("rm") === "1"
+      };
+      launch(cfg);
+    }
+
+    document.getElementById("btnPlay").addEventListener("click", () => {
+      const [ui, uc, fin] = document.getElementById("selPos").value.split(",").map(Number);
+      launch({
+        mode: "generated",
+        unitId: "qa-" + document.getElementById("selPath").value + "-" + ui,
+        path: document.getElementById("selPath").value,
+        unitIndex: ui, unitCount: uc, isLastUnitBeforeBoss: fin === 1,
+        gear: document.getElementById("selGear").value,
+        outcome: document.getElementById("selOutcome").value,
+        reducedMotion: document.getElementById("chkRM").checked
+      });
+    });
+  </script>
+</body>
+</html>

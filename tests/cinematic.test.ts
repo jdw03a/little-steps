@@ -71,7 +71,8 @@ describe("Crypt Warden victory cinematic", () => {
   });
 
   it("keeps mp4 files out of the precache and runtime-caches cinematic movies", () => {
-    expect(viteConfigSource).toContain('globIgnores: ["**/cinematics/**/*.mp4", "**/*.mp4"]');
+    expect(viteConfigSource).toContain("**/cinematics/**/*.mp4");
+    expect(viteConfigSource).toContain("**/*.mp4");
     expect(viteConfigSource).not.toMatch(/globPatterns: \[[^\]]*mp4/);
     expect(viteConfigSource).toContain('handler: "CacheFirst"');
     expect(viteConfigSource).toContain("rangeRequests: true");

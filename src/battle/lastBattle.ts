@@ -1,4 +1,5 @@
 import type { BattleLoadout, MonsterConfig } from "./catalog";
+import type { UnitBattleSpec } from "./engineBattle";
 import type { BattleOutcome } from "./outcome";
 
 export interface BattleLaunch {
@@ -6,6 +7,8 @@ export interface BattleLaunch {
   loadout: BattleLoadout;
   outcome: BattleOutcome;
   goldNote: string;
+  unitBattle?: UnitBattleSpec;
+  unitId?: string;
 }
 
 let last: BattleLaunch | null = null;

@@ -1,0 +1,192 @@
+{
+  "frames": {
+    "flame_blade": {
+      "frame": {
+        "x": 6,
+        "y": 6,
+        "w": 179,
+        "h": 330
+      },
+      "sourceSize": {
+        "w": 179,
+        "h": 330
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 179,
+        "h": 330
+      }
+    },
+    "hunter_bow": {
+      "frame": {
+        "x": 191,
+        "y": 6,
+        "w": 120,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 120,
+        "h": 320
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 120,
+        "h": 320
+      }
+    },
+    "crystal_staff": {
+      "frame": {
+        "x": 317,
+        "y": 6,
+        "w": 104,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 104,
+        "h": 320
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 104,
+        "h": 320
+      }
+    },
+    "star_cloak": {
+      "frame": {
+        "x": 427,
+        "y": 6,
+        "w": 287,
+        "h": 310
+      },
+      "sourceSize": {
+        "w": 287,
+        "h": 310
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 287,
+        "h": 310
+      }
+    },
+    "fox_head": {
+      "frame": {
+        "x": 720,
+        "y": 6,
+        "w": 217,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 217,
+        "h": 260
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 217,
+        "h": 260
+      }
+    },
+    "fox_leg": {
+      "frame": {
+        "x": 6,
+        "y": 342,
+        "w": 128,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 260
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 260
+      }
+    },
+    "fox_body": {
+      "frame": {
+        "x": 140,
+        "y": 342,
+        "w": 340,
+        "h": 209
+      },
+      "sourceSize": {
+        "w": 340,
+        "h": 209
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 340,
+        "h": 209
+      }
+    },
+    "fox_tail": {
+      "frame": {
+        "x": 486,
+        "y": 342,
+        "w": 260,
+        "h": 178
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 178
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 178
+      }
+    },
+    "star_bolt": {
+      "frame": {
+        "x": 752,
+        "y": 342,
+        "w": 261,
+        "h": 167
+      },
+      "sourceSize": {
+        "w": 261,
+        "h": 167
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 261,
+        "h": 167
+      }
+    },
+    "hunter_arrow": {
+      "frame": {
+        "x": 6,
+        "y": 608,
+        "w": 298,
+        "h": 65
+      },
+      "sourceSize": {
+        "w": 298,
+        "h": 65
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 298,
+        "h": 65
+      }
+    }
+  },
+  "meta": {
+    "image": "gear-atlas.png",
+    "size": {
+      "w": 1019,
+      "h": 679
+    },
+    "scale": "1"
+  }
+}

@@ -1,4 +1,5 @@
 import { battleLoadout, monsterForSubject } from "../battle/catalog";
+import { previewUnitBattleSpec } from "../battle/engineBattle";
 import { bossFor } from "../engine/quarters";
 import type { Content } from "../content/types";
 import type { Profile, Settings } from "../model/types";
@@ -51,7 +52,7 @@ export function CombatPreviewPlayer({
       </div>
       {scene.kind === "monster" ? (
         <BattleCutscene
-          kind={scene.outcome === "defeat" ? "defeat" : "victory"}
+          kind={scene.outcome === "lose" ? "defeat" : "victory"}
           monster={{ name: monsterForSubject(scene.subject).name, emoji: "" }}
           illustrated={monsterForSubject(scene.subject)}
           loadout={loadout}
@@ -59,6 +60,14 @@ export function CombatPreviewPlayer({
           line={monsterSceneOutcome(scene.outcome).message}
           settings={settings}
           audio={content.audioById}
+          units={content.units}
+          unitBattle={previewUnitBattleSpec({
+            units: content.units,
+            subject: scene.subject,
+            loadout,
+            outcome: scene.outcome === "lose" ? "lose" : "win",
+            ending: scene.ending,
+          })}
           onDone={onBack}
         />
       ) : null}
