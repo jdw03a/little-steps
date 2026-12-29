@@ -126,4 +126,16 @@ describe("pixi unit battle engine", () => {
     expect(preview.isLastUnitBeforeBoss).toBe(true);
     expect(preview.unitId).toBe("math-7");
   });
+
+  it("lets Parent Scenes preview a Puzzle Peaks flee even though that quarter has one unit", () => {
+    const flee = previewUnitBattleSpec({ units: content.units, subject: "Logic", loadout: starter, outcome: "win", ending: "flee" });
+    const destroy = previewUnitBattleSpec({ units: content.units, subject: "Logic", loadout: starter, outcome: "win", ending: "destroy" });
+    expect(flee.isLastUnitBeforeBoss).toBe(false);
+    expect(destroy.isLastUnitBeforeBoss).toBe(true);
+    const fleeFight = generateFight(flee);
+    const destroyFight = generateFight(destroy);
+    expect(fleeFight.evaluate(fleeFight.duration).crumbleTrigger).toBe(false);
+    expect(fleeFight.evaluate(fleeFight.duration).enemy.x).toBeGreaterThan(1200);
+    expect(destroyFight.evaluate(destroyFight.duration).crumbleTrigger).toBe(true);
+  });
 });

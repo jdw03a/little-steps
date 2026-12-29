@@ -854,6 +854,12 @@ input[type="text"], input:not([type]), select, #nick {
 .battle-canvas { width: min(100%, 880px); height: auto; border: 3px solid #243044; border-radius: 18px; background: #243044; }
 .pixi-battle-stage { width: min(100%, 1280px); aspect-ratio: 16 / 9; max-height: min(72vh, 720px); border: 3px solid #243044; border-radius: 18px; background: #0b0e18; overflow: hidden; }
 .pixi-battle-stage canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
+.battle-engine-skip { min-width: 110px; min-height: 48px; }
+@media (max-width: 700px) {
+  .pixi-battle-stage { aspect-ratio: auto; max-height: none; overflow: visible; border: 0; background: transparent; }
+  .pixi-battle-stage .battle-engine-narrow > div:first-child { border: 3px solid #243044; border-radius: 18px; overflow: hidden; background: #0b0e18; }
+  .battle-engine-narrow .battle-engine-skip { margin-left: auto; margin-right: auto; }
+}
 .mute-toggle { position: absolute; top: 12px; left: 12px; }
 .battle-summary { text-align: center; }
 .summary-hero { width: 160px; height: 160px; object-fit: contain; }

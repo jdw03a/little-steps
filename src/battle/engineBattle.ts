@@ -87,8 +87,14 @@ export function previewUnitBattleSpec(options: {
   const list = quarterUnits(options.units, 1, realm);
   const unit = options.ending === "destroy" ? list[list.length - 1] : list[0];
   const position = unitQuarterPosition(options.units, unit?.id);
+  // Puzzle Peaks quarters can contain a single unit, so the preview ending
+  // has to win over that unit's real last-before-boss flag.
+  const previewFlee = options.outcome === "win" && options.ending === "flee";
   return {
     ...position,
+    unitIndex: previewFlee ? 0 : position.unitIndex,
+    unitCount: previewFlee ? Math.max(position.unitCount, 3) : position.unitCount,
+    isLastUnitBeforeBoss: options.outcome === "win" && options.ending === "destroy",
     gear: engineGearFromLoadout(options.loadout),
     outcome: options.outcome,
   };

@@ -70,9 +70,41 @@ export async function mountBattle(container, config = {}) {
   const skipBtn = document.createElement("button");
   skipBtn.textContent = "Skip ›";
   skipBtn.type = "button";
+  skipBtn.className = "battle-engine-skip";
   skipBtn.setAttribute("data-testid", "skip-cutscene");
   skipBtn.style.cssText = "position:absolute;right:18px;bottom:52px;min-width:110px;min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid #f5b82e;background:rgba(16,24,41,0.92);color:#fff4e5;font:800 18px system-ui,sans-serif;cursor:pointer;display:none;z-index:10;";
   wrapper.appendChild(skipBtn);
+
+  const placeSkip = () => {
+    const narrow = container.clientWidth > 0 && container.clientWidth < 640;
+    wrapper.classList.toggle("battle-engine-narrow", narrow);
+    if (narrow) {
+      wrapper.style.overflow = "visible";
+      wrapper.style.height = "auto";
+      wrapper.style.background = "transparent";
+      stageEl.style.width = "100%";
+      stageEl.style.height = "auto";
+      stageEl.style.aspectRatio = "16 / 9";
+      skipBtn.style.position = "static";
+      skipBtn.style.margin = "10px auto 0";
+      skipBtn.style.right = "auto";
+      skipBtn.style.bottom = "auto";
+    } else {
+      wrapper.style.overflow = "hidden";
+      wrapper.style.height = "100%";
+      wrapper.style.background = "#0b0e18";
+      stageEl.style.width = "100%";
+      stageEl.style.height = "100%";
+      stageEl.style.aspectRatio = "";
+      skipBtn.style.position = "absolute";
+      skipBtn.style.margin = "0";
+      skipBtn.style.right = "18px";
+      skipBtn.style.bottom = "52px";
+    }
+  };
+  placeSkip();
+  const skipResize = typeof ResizeObserver === "function" ? new ResizeObserver(placeSkip) : null;
+  skipResize?.observe(container);
 
   return new Promise((resolve) => {
     let rafId = 0;
@@ -87,6 +119,7 @@ export async function mountBattle(container, config = {}) {
       cancelAnimationFrame(rafId);
       wrapper.removeEventListener("pointerdown", unlock);
       config.signal?.removeEventListener("abort", onAbort);
+      skipResize?.disconnect();
       session.destroy();
       resolve({
         completed: !wasSkipped,
