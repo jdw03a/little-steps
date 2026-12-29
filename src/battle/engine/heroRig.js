@@ -166,7 +166,7 @@ export class HeroRig {
       const sz = sizeByHeight(this.GP.hunter_bow, 136 * S);
       this.swordSprite.texture = this.gtex.hunter_bow;
       this.swordSprite.width = sz.w; this.swordSprite.height = sz.h;
-      this.swordSprite.anchor.set(0.62, 0.50);
+      this.swordSprite.anchor.set(0.85, 0.50);
     } else if (this.gearId === "crystal_staff" && this.gtex.crystal_staff) {
       const sz = sizeByHeight(this.GP.crystal_staff, 166 * S);
       this.swordSprite.texture = this.gtex.crystal_staff;
@@ -339,14 +339,17 @@ export class HeroRig {
     const swordAngleRad = (p.swordUA + p.swordFA + p.weapon) * D;
     let swordRot = Math.PI - swordAngleRad;
     if (this.gearId === "hunter_bow") {
-      // Keep bow held upright aiming right, slight pitch on draw
+      // Align bow leather grip (anchor 0.85, 0.50) directly inside the closed fist center
+      const handRot = fFaRot + Math.PI * 0.5;
+      const gripX = fHdX + Math.cos(handRot) * 10 * S;
+      const gripY = fHdY + Math.sin(handRot) * 10 * S;
       swordRot = (heroState.bowDraw || 0) * -0.14 + 0.08;
-      this.swordSprite.position.set(fHdX + 12 * S, fHdY - 4 * S);
+      this.swordSprite.position.set(gripX, gripY);
       this.swordSprite.rotation = swordRot;
       if (this.bowArrowSprite) {
         const draw = heroState.bowDraw || 0;
         this.bowArrowSprite.visible = draw > 0.05;
-        this.bowArrowSprite.position.set(fHdX + (14 - draw * 18) * S, fHdY - 4 * S);
+        this.bowArrowSprite.position.set(gripX + (4 - draw * 16) * S, gripY);
         this.bowArrowSprite.rotation = swordRot;
       }
     } else if (this.gearId === "crystal_staff") {

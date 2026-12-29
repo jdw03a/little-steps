@@ -391,5 +391,9 @@ export class SkeletonRig {
     }
     this.lastWorldParts = parts;
   }
+
+  getWorldParts() {
+    return this.lastWorldParts || [];
+  }
 }
 
