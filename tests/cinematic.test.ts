@@ -65,7 +65,9 @@ describe("Crypt Warden victory cinematic", () => {
     expect(cinematicSource).toContain("poster");
     expect(cinematicSource).toContain("fetch(src)");
     expect(cinematicSource).toContain("waitForCinematicWorker");
+    expect(cinematicSource).toContain("warmCinematic");
     expect(previewSource).toContain("bossFor(scene.realm, scene.quarter).videoUrl");
+    expect(previewSource).toContain('allowVideo={scene.kind === "boss-victory"}');
   });
 
   it("keeps mp4 files out of the precache and runtime-caches cinematic movies", () => {

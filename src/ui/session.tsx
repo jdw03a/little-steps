@@ -18,8 +18,9 @@ import { showPromptText } from "./promptText";
 import { battleArtUrl, battleLoadout, heroPoseFile, monsterForSubject } from "../battle/catalog";
 import { mapBattleOutcome, unitThreeStar } from "../battle/outcome";
 import { rememberBattle } from "../battle/lastBattle";
-import { applyQuarterVictory, bossFor } from "../engine/quarters";
+import { bossFor, cinematicAssetUrl, persistQuarterResult, quarterDefeated } from "../engine/quarters";
 import { BossVictory } from "./bossVictory";
+import { warmCinematic } from "./bossCinematic";
 import { feedbackAdvanceMs } from "./feedbackAdvance";
 
 function RevealedSentence({ text }: { text: string }) {
@@ -89,7 +90,8 @@ export function SessionScreen({
   const [stopAsk, setStopAsk] = useState(false);
   const [pairMisses, setPairMisses] = useState(0);
   const [hintLine, setHintLine] = useState("");
-  const [cutscene, setCutscene] = useState<null | { passed: boolean; threeStar: boolean; subject: string; quarter?: number; quarterRealm?: "Math" | "Reading" | "Logic"; done: () => void }>(null);
+  const [cutscene, setCutscene] = useState<null | { passed: boolean; threeStar: boolean; subject: string; quarter?: number; quarterRealm?: "Math" | "Reading" | "Logic"; parentTest?: boolean; alreadyEarned?: boolean; settled?: Profile; done: () => void }>(null);
+  const quarterSettled = useRef<string | null>(null);
   const started = useRef(Date.now());
   const commitRef = useRef<(correct: boolean, tries: number, hintsUsed: number) => void>(() => undefined);
   const advanceLock = useRef(false);
@@ -176,14 +178,26 @@ export function SessionScreen({
       return;
     }
     if (session.kind === "unit-test" && session.quarter) {
+      if (quarterSettled.current === session.id) return;
+      quarterSettled.current = session.id;
       const result = scoreUnitTest(scored, unanswered);
       const passed = unitTestPassed(result.ratio, content.rules, settings.unit_pass_percent);
       const realm = session.quarterRealm ?? "Math";
-      const boss = bossFor(realm, session.quarter);
-      let quarterProfile = profileNext;
-      if (passed && !session.parentTest) quarterProfile = applyQuarterVictory(quarterProfile, boss);
+      const alreadyEarned = quarterDefeated(next.quest, session.quarter, realm);
+      const quarterProfile = persistQuarterResult(next, session, passed, today);
       const outcome = { kind: "unit-test" as const, quarter: session.quarter, points: result.points, passed, best: result.ratio, missed: session.missed ?? [] };
-      setCutscene({ passed, threeStar: unitThreeStar(result.ratio), subject: realm, quarter: session.quarter, quarterRealm: realm, done: () => onFinish(quarterProfile, outcome) });
+      onChange(quarterProfile);
+      setCutscene({
+        passed,
+        threeStar: unitThreeStar(result.ratio),
+        subject: realm,
+        quarter: session.quarter,
+        quarterRealm: realm,
+        parentTest: !!session.parentTest,
+        alreadyEarned,
+        settled: quarterProfile,
+        done: () => onFinish(quarterProfile, outcome),
+      });
       return;
     }
     if (session.kind === "unit-test" && session.unit_id) {
@@ -302,6 +316,12 @@ export function SessionScreen({
   }, [feedback, live?.id, live?.index, tryNo, hints, stopAsk, breakAsk]);
 
   useEffect(() => {
+    if (!live?.quarter) return;
+    const boss = bossFor(live.quarterRealm ?? "Math", live.quarter);
+    warmCinematic(cinematicAssetUrl(boss.videoUrl));
+  }, [live?.id, live?.quarter, live?.quarterRealm]);
+
+  useEffect(() => {
     if (!live) return;
     const warn = (event: BeforeUnloadEvent) => {
       event.preventDefault();
@@ -328,14 +348,16 @@ export function SessionScreen({
     finish(current, session, unanswered);
   }, [now, live?.deadline_ms, live?.id]);
 
-  if (cutscene && live && cutscene.quarter) {
+  if (cutscene && cutscene.quarter) {
+    const settled = cutscene.settled ?? profile;
     return (
       <BossVictory
         boss={bossFor(cutscene.quarterRealm ?? "Math", cutscene.quarter)}
         passed={cutscene.passed}
-        loadout={battleLoadout(profile.quest)}
+        loadout={battleLoadout(settled.quest)}
         settings={settings}
-        preview={!!live.parentTest}
+        preview={!!cutscene.parentTest}
+        alreadyEarned={!!cutscene.alreadyEarned}
         onDone={cutscene.done}
       />
     );
