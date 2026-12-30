@@ -2,7 +2,8 @@ import { Application, Assets, Container, Sprite, Graphics, Text, TextStyle } fro
 import SKINS from "./data/skins.json";
 import { BattleCamera, STAGE_W, STAGE_H } from "./camera.js";
 import { BattleAudioPlayer } from "./audioPlayer.js";
-import { createVfxTextures, SlashTrail, ParticleSystem, BoneShatterSystem, WraithDissolveSystem } from "./vfx.js";
+import { createVfxTextures, SlashTrail, ParticleSystem, BoneShatterSystem, WraithDissolveSystem, GroundCrackLayer, RubbleSystem } from "./vfx.js";
+import { isEnhancedPath } from "./enhanced.js";
 import { HeroRig } from "./heroRig.js";
 import { FoxCompanionRig } from "./foxRig.js";
 import { SkeletonRig } from "./skeletonRig.js";
@@ -14,10 +15,22 @@ import {
   WRAITH_PREVIEW_DURATION, evalWraithPreview,
   TROLL_PREVIEW_DURATION, evalTrollPreview,
   GEAR_SHOWCASE_DURATION, evalGearShowcase,
+  TROLL_BOULDER_DEMO_DURATION, evalTrollBoulderDemo,
   generateFight
 } from "./choreography.js";
 
 export const GROUND_Y = 584;
+
+// Per-background ground line (world units). The old GROUND_Y = 584 landed on the back
+// ledge / balustrade of each backdrop; these sit on the middle-front of the paved floor.
+export const GROUND_Y_BY_PATH = {
+  "number-wilds": 672,
+  "story-woods": 676,
+  "puzzle-peaks": 672
+};
+export function groundYForPath(pathId) {
+  return GROUND_Y_BY_PATH[pathId] ?? GROUND_Y;
+}
 
 export function isWebGLAvailable() {
   if (typeof document === "undefined") return false;
@@ -47,14 +60,14 @@ async function loadAtlas(baseUrl, relBase) {
   return { tex, json };
 }
 
-function createBackdrop(bgTex, theme, glowTex) {
+function createBackdrop(bgTex, theme, glowTex, groundY = GROUND_Y) {
   const root = new Container();
   const farLayer = new Container();
   const bg = new Sprite(bgTex);
   bg.anchor.set(0.5);
   bg.position.set(STAGE_W / 2, STAGE_H / 2);
-  bg.width = STAGE_W * 1.18;
-  bg.height = STAGE_H * 1.18;
+  bg.width = STAGE_W * 1.34;
+  bg.height = STAGE_H * 1.34;
   farLayer.addChild(bg);
   root.addChild(farLayer);
 
@@ -75,7 +88,7 @@ function createBackdrop(bgTex, theme, glowTex) {
   }
   for (const g of glows) farLayer.addChild(g);
 
-  const floorGlow = makeGlow(640, GROUND_Y + 6, 260, 0xf5b82e, 0);
+  const floorGlow = makeGlow(640, groundY + 6, 260, 0xf5b82e, 0);
   floorGlow.height = 68;
   root.addChild(floorGlow);
 
@@ -84,7 +97,7 @@ function createBackdrop(bgTex, theme, glowTex) {
     farLayer.x = pan * 0.65;
     const flick = 0.88 + Math.sin(time * 9.2) * 0.08 + Math.cos(time * 15.1) * 0.04;
     for (let i = 0; i < glows.length; i++) glows[i].alpha = (theme === "woods" && i === 0 ? 0.14 : 0.22) * flick;
-    floorGlow.position.set(impactX, GROUND_Y + 6);
+    floorGlow.position.set(impactX, groundY + 6);
     floorGlow.alpha = impactAlpha > 0.02 ? impactAlpha * 0.34 : 0;
   };
   return root;
@@ -116,6 +129,10 @@ export async function createBattleSession(container, config = {}) {
     pathId = "number-wilds"; variantId = "ember";
     duration = GEAR_SHOWCASE_DURATION;
     evaluator = (t) => evalGearShowcase(t, gearId);
+  } else if (mode === "troll-boulder-demo") {
+    pathId = "puzzle-peaks"; gearId = "crystal_staff"; variantId = "crag";
+    duration = TROLL_BOULDER_DEMO_DURATION;
+    evaluator = (t) => evalTrollBoulderDemo(t, reducedMotion);
   } else if (mode === "troll-lineup") {
     pathId = "puzzle-peaks"; gearId = "oak_sword"; variantId = "mountain";
     duration = 0.1;
@@ -131,6 +148,7 @@ export async function createBattleSession(container, config = {}) {
   const pathDef = SKINS.paths[pathId] || SKINS.paths["number-wilds"];
   const familyId = pathDef.family;
   const famDef = SKINS.families[familyId];
+  const enhanced = mode === "troll-boulder-demo" || isEnhancedPath(pathId, Boolean(config.forceEnhanced));
 
   const app = new Application();
   await app.init({
@@ -152,11 +170,13 @@ export async function createBattleSession(container, config = {}) {
   container.innerHTML = "";
   container.appendChild(app.canvas);
 
-  const [bgTex, heroAt, gearAt, enemyAt] = await Promise.all([
+  const prefixUrl = baseUrl ? baseUrl.replace(/\/$/, "") + "/" : "";
+  const [bgTex, heroAt, gearAt, enemyAt, boulderTex] = await Promise.all([
     loadTextureWithFallback(baseUrl, pathDef.bgWebp, pathDef.bgJpg),
     loadAtlas(baseUrl, "assets/atlases/hero-atlas-v2"),
     loadAtlas(baseUrl, "assets/atlases/gear-atlas"),
-    loadAtlas(baseUrl, famDef.atlas)
+    loadAtlas(baseUrl, famDef.atlas),
+    (familyId === "troll" && enhanced) ? Assets.load(prefixUrl + "assets/props/troll-boulder.png").catch(() => null) : Promise.resolve(null)
   ]);
 
   const gearTextures = sliceAtlas(gearAt.tex, gearAt.json);
@@ -165,7 +185,7 @@ export async function createBattleSession(container, config = {}) {
 
   // LINEUP STILL MODE (for Fix e verification: troll-lineup.png)
   if (mode === "troll-lineup") {
-    const bg = createBackdrop(bgTex, "peaks", vfxTex.glow);
+    const bg = createBackdrop(bgTex, "peaks", vfxTex.glow, groundYForPath("puzzle-peaks"));
     bg.updateParallax(0, STAGE_W / 2, 0);
     app.stage.addChild(bg);
 
@@ -226,19 +246,23 @@ export async function createBattleSession(container, config = {}) {
   const world = new Container();
   app.stage.addChild(world);
 
-  const backdrop = createBackdrop(bgTex, pathDef.theme, vfxTex.glow);
-  const heroRig = new HeroRig(heroAt.tex, heroAt.json, gearAt.tex, gearAt.json, 1.3333, gearId);
-  const foxRig = new FoxCompanionRig(gearTextures);
+  const GROUND = enhanced ? groundYForPath(pathId) : GROUND_Y;
+  const GROUND_DY = GROUND - GROUND_Y;
+  const backdrop = createBackdrop(bgTex, pathDef.theme, vfxTex.glow, GROUND);
+  const heroRig = new HeroRig(heroAt.tex, heroAt.json, gearAt.tex, gearAt.json, 1.3333, gearId, { enhanced });
+  const foxRig = new FoxCompanionRig(gearTextures, { enhanced });
   let enemyRig;
   if (familyId === "wraith") enemyRig = new WraithRig(enemyAt.tex, enemyAt.json, vfxTex.glow, 1.24, variantId);
-  else if (familyId === "troll") enemyRig = new TrollRig(enemyAt.tex, enemyAt.json, vfxTex.glow, 1.24, variantId);
-  else enemyRig = new SkeletonRig(enemyAt.tex, enemyAt.json, 1.3333, variantId);
+  else if (familyId === "troll") enemyRig = new TrollRig(enemyAt.tex, enemyAt.json, vfxTex.glow, 1.24, variantId, { enhanced, boulderTex });
+  else enemyRig = new SkeletonRig(enemyAt.tex, enemyAt.json, 1.3333, variantId, { enhanced });
+  const groundCracks = new GroundCrackLayer();
+  const rubbleSys = new RubbleSystem(GROUND);
 
   const heroSlashTrail = new SlashTrail();
   const enemySlashTrail = new SlashTrail();
   const particles = new ParticleSystem(vfxTex);
-  const shatterSys = new BoneShatterSystem(GROUND_Y);
-  const dissolveSys = new WraithDissolveSystem(GROUND_Y);
+  const shatterSys = new BoneShatterSystem(GROUND);
+  const dissolveSys = new WraithDissolveSystem(GROUND);
   const projLayer = new Container();
   const projGfx = new Graphics();
   const projSprites = new Container();
@@ -260,16 +284,18 @@ export async function createBattleSession(container, config = {}) {
   tauntGroup.addChild(tauntBg, tauntText);
   tauntGroup.visible = false;
 
+  // When enhanced, heroRig renders in front of enemyRig so enemy weapons stop cleanly at the hero's shield face!
   world.addChild(
     backdrop,
+    groundCracks.gfx,
     shatterSys.container,
     dissolveSys.container,
     foxRig.container,
-    heroRig.root,
-    enemyRig.container || enemyRig.root,
-    heroSlashTrail.gfx,
-    enemySlashTrail.gfx,
+    ...(enhanced
+      ? [enemyRig.container || enemyRig.root, enemySlashTrail.gfx, heroRig.root, heroSlashTrail.gfx]
+      : [heroRig.root, enemyRig.container || enemyRig.root, heroSlashTrail.gfx, enemySlashTrail.gfx]),
     projLayer,
+    rubbleSys.gfx,
     particles.normalContainer, particles.addContainer,
     calloutText,
     tauntGroup
@@ -315,7 +341,9 @@ export async function createBattleSession(container, config = {}) {
   function drawProjectiles(projs) {
     projGfx.clear();
     for (const ch of projSprites.removeChildren()) ch.destroy();
-    for (const pr of projs || []) {
+    for (const pr0 of projs || []) {
+      // Choreography authors projectile heights against GROUND_Y = 584; shift with the floor.
+      const pr = GROUND_DY ? { ...pr0, y: pr0.y + GROUND_DY } : pr0;
       if (pr.type === "arrow" && gearTextures.hunter_arrow) {
         const sp = new Sprite(gearTextures.hunter_arrow);
         sp.anchor.set(0.5);
@@ -338,9 +366,19 @@ export async function createBattleSession(container, config = {}) {
         projGfx.circle(pr.x, pr.y, pr.r * 0.85).fill({ color: 0x7cebff, alpha: 0.78 * (pr.alpha ?? 1) });
         projGfx.circle(pr.x, pr.y, pr.r * 0.42).fill({ color: 0xffffff, alpha: 0.92 * (pr.alpha ?? 1) });
       } else if (pr.type === "boulder") {
-        projGfx.circle(pr.x, pr.y, pr.r * 1.25).fill({ color: 0xf5b82e, alpha: 0.24 });
-        projGfx.circle(pr.x, pr.y, pr.r).fill({ color: 0xc28a38 }).stroke({ color: 0x243044, width: 3 });
-        projGfx.circle(pr.x - pr.r * 0.22, pr.y - pr.r * 0.22, pr.r * 0.35).fill({ color: 0xffd166, alpha: 0.55 });
+        if (enhanced && boulderTex) {
+          const sp = new Sprite(boulderTex);
+          sp.anchor.set(0.5);
+          const dim = (pr.r || 42) * 2.3;
+          sp.width = dim; sp.height = dim;
+          sp.position.set(pr.x, pr.y);
+          sp.rotation = pr.rot || 0;
+          projSprites.addChild(sp);
+        } else {
+          projGfx.circle(pr.x, pr.y, pr.r * 1.25).fill({ color: 0xf5b82e, alpha: 0.24 });
+          projGfx.circle(pr.x, pr.y, pr.r).fill({ color: 0xc28a38 }).stroke({ color: 0x243044, width: 3 });
+          projGfx.circle(pr.x - pr.r * 0.22, pr.y - pr.r * 0.22, pr.r * 0.35).fill({ color: 0xffd166, alpha: 0.55 });
+        }
       } else if (pr.type === "shockwave") {
         projGfx.ellipse(pr.x, pr.y, pr.w, 18).stroke({ color: 0xf5b82e, width: 6, alpha: pr.alpha ?? 0.85 });
         projGfx.ellipse(pr.x, pr.y, pr.w * 0.65, 11).fill({ color: 0xfff4e5, alpha: (pr.alpha ?? 0.85) * 0.45 });
@@ -355,12 +393,14 @@ export async function createBattleSession(container, config = {}) {
     camera.reset();
     heroRig.resetPhysics();
     if (enemyRig.resetPhysics) enemyRig.resetPhysics();
-    foxRig.reset(310);
+    foxRig.reset(enhanced ? 260 : 310);
     heroSlashTrail.clear();
     enemySlashTrail.clear();
     particles.resetSeed(1337);
     shatterSys.clear();
     dissolveSys.clear();
+    groundCracks.clear();
+    rubbleSys.reset(4242);
   }
 
   function stepTo(realT, dt = 1 / 30) {
@@ -368,27 +408,41 @@ export async function createBattleSession(container, config = {}) {
     const simDt = st.inStop ? 0 : Math.max(0.001, Math.min(0.04, st.simT - lastSimT || dt));
     lastSimT = st.simT;
 
-    heroRig.update(st.hero, GROUND_Y, st.simT, simDt);
-    if (familyId === "skeleton") enemyRig.update(st.enemy, GROUND_Y, st.simT, simDt);
-    else enemyRig.update(st.enemy, GROUND_Y, simDt, st.simT);
-    foxRig.update(st.fox, GROUND_Y, st.simT, simDt);
+    heroRig.update(st.hero, GROUND, st.simT, simDt);
+    if (familyId === "skeleton") enemyRig.update(st.enemy, GROUND, st.simT, simDt);
+    else enemyRig.update(st.enemy, GROUND, simDt, st.simT);
+    if (enhanced) foxRig.sync(realT, evaluator, GROUND);
+    else foxRig.update(st.fox, GROUND, st.simT, simDt);
 
     // Flame blade live ember sparks
     if (gearId === "flame_blade" && !st.inStop && Math.floor(realT * 30) % 2 === 0) {
       particles.emitSparks(heroRig.swordTipWorld.x, heroRig.swordTipWorld.y, 2, 0xff7b29);
     }
 
-    // Slash trails
+    // Slash trails (both hero AND enemy weapon arcs!)
     heroSlashTrail.push(heroRig.swordTipWorld.x, heroRig.swordTipWorld.y, heroRig.swordBaseWorld.x, heroRig.swordBaseWorld.y, Boolean(st.hero.slash), st.hero.slashColor || 0xffe066);
     heroSlashTrail.render();
+    const enemyActiveSlash = enhanced && Boolean(st.enemy.slash || st.enemy.clawSlash);
+    if (enemyRig.weaponTipWorld && enemyRig.weaponBaseWorld) {
+      enemySlashTrail.push(
+        enemyRig.weaponTipWorld.x,
+        enemyRig.weaponTipWorld.y,
+        enemyRig.weaponBaseWorld.x,
+        enemyRig.weaponBaseWorld.y,
+        enemyActiveSlash,
+        st.enemy.slashColor || famDef.variants[variantId]?.slashColor || 0xff7b29
+      );
+    }
     enemySlashTrail.render();
 
     // FX & audio cues
     for (const ev of st.fxEvents || []) {
       const fired = audio.triggerCue(ev.id, ev.sfx, realT, ev.x ?? 640);
       if (fired) {
-        if (ev.sparks) particles.emitSparks(ev.sparks.x, ev.sparks.y, ev.sparks.n || 24, ev.sparks.color || 0xffe066);
-        if (ev.dust) particles.emitDust(ev.dust.x, ev.dust.y, 8, 1.2, 0.7);
+        if (ev.sparks) particles.emitSparks(ev.sparks.x, ev.sparks.y + GROUND_DY, ev.sparks.n || 24, ev.sparks.color || 0xffe066);
+        if (ev.dust) particles.emitDust(ev.dust.x, ev.dust.y + GROUND_DY, 8, 1.2, 0.7);
+        if (ev.groundCrack && enhanced) groundCracks.addCrack(ev.groundCrack.x, ev.groundCrack.y + GROUND_DY, ev.groundCrack.scale || 1.0);
+        if (ev.rubble && enhanced) rubbleSys.emit(ev.rubble.x, ev.rubble.y + GROUND_DY, ev.rubble.n || 16, ev.rubble.spreadVx || 260, ev.rubble.upVy || 360);
       }
     }
 
@@ -396,14 +450,14 @@ export async function createBattleSession(container, config = {}) {
     if (!defeatTriggered) {
       if (st.shatterTrigger && enemyRig.getWorldParts) {
         defeatTriggered = true;
-        const parts = enemyRig.getWorldParts(GROUND_Y);
+        const parts = enemyRig.getWorldParts(GROUND);
         shatterSys.trigger(parts, enemyRig.tex, 0xffffff, particles, "bones");
       } else if (st.dissolveTrigger && enemyRig.getDissolveParts) {
         defeatTriggered = true;
-        dissolveSys.trigger(enemyRig.getDissolveParts(GROUND_Y), particles);
+        dissolveSys.trigger(enemyRig.getDissolveParts(GROUND), particles);
       } else if (st.crumbleTrigger && enemyRig.getCrumbleParts) {
         defeatTriggered = true;
-        const cParts = enemyRig.getCrumbleParts(GROUND_Y);
+        const cParts = enemyRig.getCrumbleParts(GROUND);
         const cTexMap = {};
         for (const p of cParts) cTexMap[p.key] = p.tex;
         shatterSys.trigger(cParts, cTexMap, 0xffffff, particles, st.crumbleMode || "rubble");
@@ -437,6 +491,19 @@ export async function createBattleSession(container, config = {}) {
       tauntBg.roundRect(-bw / 2, -bh / 2, bw, bh, 14).fill({ color: 0x101829, alpha: 0.94 }).stroke({ color: st.taunt.color || 0xf5b82e, width: 3 });
       tauntBg.moveTo(-10, bh / 2).lineTo(0, bh / 2 + 12).lineTo(10, bh / 2).fill({ color: 0x101829, alpha: 0.94 });
       tauntGroup.position.set(Math.min(1060, Math.max(220, st.taunt.x)), st.taunt.y);
+      // P1 guard: never allow speech bubble and callout banner to overlap
+      if (enhanced && calloutText.visible) {
+        const cw = (calloutText.width || 320) * 0.5;
+        const ch = (calloutText.height || 52) * 0.5;
+        const cx = calloutText.position.x, cy = calloutText.position.y;
+        const tx = tauntGroup.position.x, ty = tauntGroup.position.y;
+        const pad = 16;
+        const overlapX = Math.abs(cx - tx) < (cw + bw * 0.5 + pad);
+        const overlapY = Math.abs(cy - ty) < (ch + bh * 0.5 + pad);
+        if (overlapX && overlapY) {
+          tauntGroup.position.y = Math.max(ty, cy + ch + bh * 0.5 + pad);
+        }
+      }
     } else {
       tauntGroup.visible = false;
     }
@@ -444,6 +511,57 @@ export async function createBattleSession(container, config = {}) {
     drawHud(st.heroHp, st.enemyHp, st.subtitle);
     backdrop.updateParallax(st.simT, st.camera.focusX, st.inStop ? 0.55 : 0, (st.hero.x + st.enemy.x) * 0.5, 450);
     camera.apply(world, st.camera, realT);
+    // FOX FRAMING: when the fox trails behind the hero near the left edge (intro walk-in,
+    // hero knockbacks, lose retreat), make room on the left instead of shoving the fox
+    // into the hero: first pan left while the enemy stays in frame, then ease the zoom out.
+    if (enhanced && foxRig.container.visible && foxRig.sim) {
+      const fx = foxRig.sim.x;
+      const heroNow = st.hero.x;
+      if (fx < heroNow + 10) {
+        const M = 90;
+        const enemyRight = st.enemy && !st.enemy.hidden ? st.enemy.x + 150 : -Infinity;
+        let zoom = camera.zoom;
+        let focus = camera.focusX;
+        let half = (STAGE_W / 2) / zoom;
+        const wantLeft = fx - M;
+        if (focus - half > wantLeft) {
+          const enemyLimit = (half0 => {
+            if (!Number.isFinite(enemyRight)) return 300;
+            const lim = enemyRight + 10 - half0;
+            return lim >= focus ? 300 : Math.max(300, lim);
+          })(half);
+          focus = Math.max(Math.min(focus, wantLeft + half), Math.min(focus, enemyLimit));
+          if (focus - half > wantLeft + 0.5) {
+            const rightNeed = Number.isFinite(enemyRight) && enemyRight + 10 > focus + half ? focus + half : (Number.isFinite(enemyRight) ? enemyRight + 10 : focus + half);
+            const span = rightNeed - wantLeft;
+            const zFit = span > 0 ? STAGE_W / span : zoom;
+            zoom = Math.max(1.12, Math.min(zoom, zFit));
+            half = (STAGE_W / 2) / zoom;
+            focus = Math.max(wantLeft + half, Math.min(focus + 0, rightNeed - half));
+          }
+          const sx = world.position.x - STAGE_W / 2;
+          const sy = world.position.y - STAGE_H / 2;
+          world.scale.set(zoom);
+          world.pivot.set(focus, world.pivot.y);
+          world.position.set(STAGE_W / 2 + sx, STAGE_H / 2 + sy);
+          camera.zoom = zoom;
+          camera.focusX = focus;
+        }
+      }
+    }
+    // Fox stays fully inside the visible frame (tail to nose)
+    if (enhanced) {
+      const foxHalfVisW = (STAGE_W / 2) / camera.zoom;
+      foxRig.keepInFrame(camera.focusX - foxHalfVisW, camera.focusX + foxHalfVisW);
+    }
+    // Keep taunt speech bubble fully inside the visible camera viewport (no right-edge clipping)
+    if (enhanced && tauntGroup.visible) {
+      const halfVis = (STAGE_W / 2) / camera.zoom;
+      const tbw = Math.max(220, tauntText.width + 40);
+      const minTX = camera.focusX - halfVis + tbw * 0.5 + 16;
+      const maxTX = camera.focusX + halfVis - tbw * 0.5 - 16;
+      tauntGroup.position.x = Math.max(minTX, Math.min(maxTX, tauntGroup.position.x));
+    }
     app.renderer.render(app.stage);
   }
 
@@ -456,6 +574,36 @@ export async function createBattleSession(container, config = {}) {
     stepTo,
     reset,
     getAudioLog: () => audio.getLog(),
+    getDebugMetrics: () => ({
+      enhanced,
+      groundY: GROUND,
+      heroX: heroRig.root.position.x,
+      heroFrontFoot: heroRig.frontFootWorld || null,
+      heroBackFoot: heroRig.backFootWorld || null,
+      heroSwordTip: heroRig.swordTipWorld || null,
+      heroShield: heroRig.shieldWorld || null,
+      enemyX: (enemyRig.container || enemyRig.root).position.x,
+      enemyFrontFoot: enemyRig.frontFootWorld || null,
+      enemyBackFoot: enemyRig.backFootWorld || null,
+      enemyWeaponTip: enemyRig.weaponTipWorld || null,
+      enemyShield: enemyRig.shieldWorld || null,
+      heroKnee: heroRig.kneeDebug || null,
+      enemyKnee: enemyRig.kneeDebug || null,
+      enemyScreenKnees: enemyRig.getScreenLegCheck ? enemyRig.getScreenLegCheck() : null,
+      heroScreenKnees: heroRig.getScreenLegCheck ? heroRig.getScreenLegCheck() : null,
+      foxVisible: foxRig.container.visible,
+      foxX: foxRig.x,
+      heroPelvisTorsoGapPx: heroRig.pelvisToTorsoGapPx ?? null,
+      enemyPelvisTorsoGapPx: enemyRig.pelvisToTorsoGapPx ?? null,
+      heroCapeAngleDeg: heroRig.capeAngleDeg ?? null,
+      heroScarfMaxAngleDeg: heroRig.scarfMaxAngleDeg ?? null,
+      enemyCapeAngleDeg: enemyRig.capeAngleDeg ?? null,
+      heroSlideMode: heroRig.activeSlideMode ?? null,
+      enemySlideMode: enemyRig.activeSlideMode ?? null,
+      heroStepStats: heroRig.stepper ? heroRig.stepper.getStats() : null,
+      enemyStepStats: enemyRig.stepper ? enemyRig.stepper.getStats() : null
+    }),
+    _foxDebug: () => ({ x: foxRig.sim && foxRig.sim.x, mode: foxRig.sim && foxRig.sim.mode, facing: foxRig.sim && foxRig.sim.facing, heroX: foxRig.sim && foxRig.sim.heroX, vx: foxRig.sim && foxRig.sim.vx, turn: foxRig.sim && !!foxRig.sim.turn }),
     destroy: () => {
       audio.destroy();
       app.destroy(true);
