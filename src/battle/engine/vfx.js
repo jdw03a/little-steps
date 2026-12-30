@@ -53,7 +53,7 @@ export function createVfxTextures() {
  * Smooth glowing weapon slash ribbon trail in world space (additive WebGL Graphics).
  */
 export class SlashTrail {
-  constructor(maxSamples = 11) {
+  constructor(maxSamples = 12) {
     this.maxSamples = maxSamples;
     this.samples = [];
     this.gfx = new Graphics();
@@ -72,15 +72,19 @@ export class SlashTrail {
         const dist = Math.hypot(tipX - prev.tipX, tipY - prev.tipY);
         if (dist > 280) {
           this.samples.length = 0;
-        } else if (dist > 28) {
-          // Subdivide fast swings along a curved arc so slash ribbons are silky smooth, never blocky!
-          const steps = Math.min(4, Math.ceil(dist / 26));
+        } else if (dist < 3) {
+          // Skip stationary duplicates (e.g. during hitstop) so trail never bunches into blocks
+          this.render();
+          return;
+        } else if (dist > 22) {
+          // Subdivide fast swings along a curved arc for a silky continuous crescent
+          const steps = Math.min(5, Math.ceil(dist / 20));
           for (let s = 1; s < steps; s++) {
             const u = s / steps;
             const mx = prev.hiltX + (hiltX - prev.hiltX) * u;
             const my = prev.hiltY + (hiltY - prev.hiltY) * u;
             const a0 = Math.atan2(prev.tipY - prev.hiltY, prev.tipX - prev.hiltX);
-            let a1 = Math.atan2(tipY - hiltY, tipX - hiltX);
+            const a1 = Math.atan2(tipY - hiltY, tipX - hiltX);
             let da = a1 - a0;
             while (da > Math.PI) da -= Math.PI * 2;
             while (da < -Math.PI) da += Math.PI * 2;
@@ -106,31 +110,59 @@ export class SlashTrail {
     this.render();
   }
 
+  _smoothCurve(pts) {
+    if (pts.length <= 2) return pts;
+    const out = [pts[0]];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      // One midpoint via Catmull-Rom for smooth continuous curvature
+      const mx = 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * 0.5 + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * 0.25 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * 0.125);
+      const my = 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * 0.5 + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * 0.25 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * 0.125);
+      out.push({ x: mx, y: my }, p2);
+    }
+    return out;
+  }
+
+  _drawRibbon(g, outerPts, innerPts, color, alpha) {
+    if (outerPts.length < 2) return;
+    const poly = [];
+    for (let i = 0; i < outerPts.length; i++) poly.push(outerPts[i].x, outerPts[i].y);
+    for (let i = innerPts.length - 1; i >= 0; i--) poly.push(innerPts[i].x, innerPts[i].y);
+    g.poly(poly).fill({ color, alpha });
+  }
+
   render() {
     const g = this.gfx;
     g.clear();
-    if (this.samples.length < 2) return;
+    const n = this.samples.length;
+    if (n < 2) return;
 
-    for (let i = 0; i < this.samples.length - 1; i++) {
-      const a = this.samples[i];
-      const b = this.samples[i + 1];
-      const t = 1 - i / this.samples.length;
-      const alpha = t * t * 0.65;
-      if (alpha < 0.02) continue;
+    const color = this.samples[0].color;
+    const tipRaw = [];
+    const innerOuterGlow = [];
+    const innerMid = [];
+    const innerCore = [];
 
-      // Taper the ribbon slightly toward the hilt for a clean crescent blade trail
-      const ahx = a.tipX + (a.hiltX - a.tipX) * (0.65 * t + 0.15);
-      const ahy = a.tipY + (a.hiltY - a.tipY) * (0.65 * t + 0.15);
-      const bhx = b.tipX + (b.hiltX - b.tipX) * (0.65 * t + 0.15);
-      const bhy = b.tipY + (b.hiltY - b.tipY) * (0.65 * t + 0.15);
-
-      g.poly([a.tipX, a.tipY, b.tipX, b.tipY, bhx, bhy, ahx, ahy])
-        .fill({ color: a.color, alpha: alpha * 0.5 });
-
-      g.moveTo(a.tipX, a.tipY)
-        .lineTo(b.tipX, b.tipY)
-        .stroke({ color: 0xffffff, width: 4.5 * t, alpha: alpha * 0.9, cap: "round" });
+    for (let i = 0; i < n; i++) {
+      const s = this.samples[i];
+      const u = i / (n - 1); // 0 at leading edge, 1 at tail
+      // Smooth crescent taper: widest near leading edge, pinches to 0 at tail
+      const taper = Math.pow(1 - u, 1.35);
+      const dx = s.hiltX - s.tipX;
+      const dy = s.hiltY - s.tipY;
+      tipRaw.push({ x: s.tipX, y: s.tipY });
+      innerOuterGlow.push({ x: s.tipX + dx * (0.72 * taper), y: s.tipY + dy * (0.72 * taper) });
+      innerMid.push({ x: s.tipX + dx * (0.46 * taper), y: s.tipY + dy * (0.46 * taper) });
+      innerCore.push({ x: s.tipX + dx * (0.14 * taper), y: s.tipY + dy * (0.14 * taper) });
     }
+
+    const tipSmooth = this._smoothCurve(tipRaw);
+    this._drawRibbon(g, tipSmooth, this._smoothCurve(innerOuterGlow), color, 0.22);
+    this._drawRibbon(g, tipSmooth, this._smoothCurve(innerMid), color, 0.42);
+    this._drawRibbon(g, tipSmooth, this._smoothCurve(innerCore), 0xffffff, 0.72);
   }
 }
 
@@ -477,6 +509,142 @@ export class WraithDissolveSystem {
         it.sp.alpha = it.alpha;
         it.sp.scale.x *= (1 + dt * 0.25);
       }
+    }
+  }
+}
+
+
+/**
+ * Jagged ground fissure decal drawn on the stone floor when the Troll rips a boulder out of the earth.
+ */
+export class GroundCrackLayer {
+  constructor() {
+    this.gfx = new Graphics();
+    this.cracks = [];
+  }
+  clear() {
+    this.cracks.length = 0;
+    this.gfx.clear();
+  }
+  addCrack(x, y, scale = 1.0) {
+    this.cracks.push({ x, y, scale, age: 0, maxAge: 3.6 });
+  }
+  update(dt) {
+    this.gfx.clear();
+    for (let i = this.cracks.length - 1; i >= 0; i--) {
+      const c = this.cracks[i];
+      c.age += dt;
+      if (c.age >= c.maxAge) {
+        this.cracks.splice(i, 1);
+        continue;
+      }
+      const grow = Math.min(1, c.age / 0.16);
+      const fade = c.age > c.maxAge - 0.8 ? Math.max(0, (c.maxAge - c.age) / 0.8) : 1;
+      const s = c.scale * grow;
+      const x = c.x, y = c.y;
+      // Crater shadow pit
+      this.gfx.ellipse(x, y + 2, 54 * s, 14 * s).fill({ color: 0x090c14, alpha: 0.72 * fade });
+      this.gfx.ellipse(x, y + 1, 44 * s, 9 * s).fill({ color: 0x161b26, alpha: 0.65 * fade });
+      // Jagged radial fracture lines
+      const rays = [
+        [[-8, 0], [-36, -6], [-64, -2]],
+        [[8, 0], [38, -5], [68, 2]],
+        [[-4, 3], [-24, 12], [-48, 16]],
+        [[6, 3], [28, 11], [52, 15]],
+        [[0, -2], [-12, -12], [-26, -15]],
+        [[4, -2], [18, -11], [34, -14]]
+      ];
+      for (const ray of rays) {
+        this.gfx.moveTo(x + ray[0][0] * s, y + ray[0][1] * s);
+        for (let j = 1; j < ray.length; j++) {
+          this.gfx.lineTo(x + ray[j][0] * s, y + ray[j][1] * s);
+        }
+        this.gfx.stroke({ color: 0x0b0f18, width: 3.2 * fade, alpha: 0.88 * fade });
+      }
+      // Subtle warm rim chips around crater
+      this.gfx.ellipse(x - 30 * s, y + 6 * s, 6 * s, 3 * s).fill({ color: 0x7c7365, alpha: 0.8 * fade });
+      this.gfx.ellipse(x + 28 * s, y + 5 * s, 7 * s, 3.5 * s).fill({ color: 0x6b6358, alpha: 0.8 * fade });
+      this.gfx.ellipse(x + 4 * s, y + 11 * s, 5 * s, 2.5 * s).fill({ color: 0x4f7d32, alpha: 0.75 * fade });
+    }
+  }
+}
+
+/**
+ * Deterministic angular rock & moss rubble chunks with gravity and ground bounce.
+ */
+export class RubbleSystem {
+  constructor(groundY) {
+    this.groundY = groundY;
+    this.gfx = new Graphics();
+    this.chunks = [];
+    this.seed = 4242;
+  }
+  reset(seed = 4242) {
+    this.chunks.length = 0;
+    this.gfx.clear();
+    this.seed = seed >>> 0;
+  }
+  _rand() {
+    this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0;
+    return this.seed / 4294967296;
+  }
+  emit(x, y, count = 14, spreadVx = 260, upVy = 360) {
+    const colors = [0x8b7e6d, 0x6e6457, 0x544d44, 0x5f8f38, 0xa39582];
+    for (let i = 0; i < count; i++) {
+      const sz = 4 + this._rand() * 8;
+      this.chunks.push({
+        x: x + (this._rand() - 0.5) * 34,
+        y: y + (this._rand() - 0.5) * 14,
+        vx: (this._rand() - 0.5) * spreadVx * 2,
+        vy: -(upVy * (0.45 + this._rand() * 0.75)),
+        rot: this._rand() * Math.PI * 2,
+        vRot: (this._rand() - 0.5) * 14,
+        sz,
+        color: colors[Math.floor(this._rand() * colors.length)],
+        life: 0,
+        maxLife: 0.85 + this._rand() * 0.55
+      });
+    }
+  }
+  update(dt) {
+    this.gfx.clear();
+    for (let i = this.chunks.length - 1; i >= 0; i--) {
+      const c = this.chunks[i];
+      c.life += dt;
+      if (c.life >= c.maxLife) {
+        this.chunks.splice(i, 1);
+        continue;
+      }
+      c.vy += 1280 * dt;
+      c.x += c.vx * dt;
+      c.y += c.vy * dt;
+      c.rot += c.vRot * dt;
+      const floorY = this.groundY + 4;
+      if (c.y > floorY) {
+        c.y = floorY;
+        if (Math.abs(c.vy) > 90) {
+          c.vy = -c.vy * 0.36;
+          c.vx *= 0.65;
+          c.vRot *= 0.6;
+        } else {
+          c.vy = 0; c.vx *= 0.8; c.vRot *= 0.7;
+        }
+      }
+      const alpha = c.life > c.maxLife - 0.3 ? Math.max(0, (c.maxLife - c.life) / 0.3) : 1;
+      // Draw jagged 4-corner rock polygon
+      const r = c.sz;
+      const ca = Math.cos(c.rot), sa = Math.sin(c.rot);
+      const pts = [
+        [-r, -r * 0.7],
+        [r * 0.9, -r * 0.85],
+        [r * 1.1, r * 0.65],
+        [-r * 0.8, r * 0.8]
+      ];
+      this.gfx.moveTo(c.x + pts[0][0] * ca - pts[0][1] * sa, c.y + pts[0][0] * sa + pts[0][1] * ca);
+      for (let j = 1; j < pts.length; j++) {
+        this.gfx.lineTo(c.x + pts[j][0] * ca - pts[j][1] * sa, c.y + pts[j][0] * sa + pts[j][1] * ca);
+      }
+      this.gfx.closePath().fill({ color: c.color, alpha }).stroke({ color: 0x243044, width: 1.5, alpha });
     }
   }
 }

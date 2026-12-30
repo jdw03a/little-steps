@@ -131,32 +131,56 @@
   "enemyMoves": {
     "skeleton": [
       {
-        "id": "blade_clash",
-        "kind": "clash",
-        "label": "CLANG!",
-        "dur": 2.6,
+        "id": "overhead_chop",
+        "kind": "skel_overhead_chop",
+        "label": "BLOCK!",
+        "dur": 2.25,
         "hitsHero": false,
+        "heroDefense": "block",
         "sfxWind": "whoosh_heavy",
+        "sfxHit": "metal_clang"
+      },
+      {
+        "id": "horizontal_sweep",
+        "kind": "skel_horizontal_sweep",
+        "label": "DODGE!",
+        "dur": 2.25,
+        "hitsHero": false,
+        "heroDefense": "dodge",
+        "sfxWind": "whoosh_light",
         "sfxHit": "parry_ping"
       },
       {
-        "id": "bone_lunge",
-        "kind": "enemy_hit",
+        "id": "lunge_stab",
+        "kind": "skel_lunge_stab",
         "label": "HIT!",
-        "dur": 2.5,
+        "dur": 2.25,
         "hitsHero": true,
-        "dmg": 0.24,
+        "dmg": 0.22,
         "sfxWind": "bone_rattle",
         "sfxHit": "hero_hit"
       },
       {
-        "id": "overhead_cleave",
-        "kind": "clash",
-        "label": "PARRY!",
-        "dur": 2.6,
+        "id": "shield_bash",
+        "kind": "skel_shield_bash",
+        "label": "CLANG!",
+        "dur": 2.3,
         "hitsHero": false,
+        "heroDefense": "block",
+        "variantOnly": "ember",
         "sfxWind": "whoosh_heavy",
         "sfxHit": "metal_clang"
+      },
+      {
+        "id": "heavy_combo",
+        "kind": "skel_heavy_combo",
+        "label": "CRUSH!",
+        "dur": 2.65,
+        "hitsHero": true,
+        "dmg": 0.26,
+        "variantOnly": "brute",
+        "sfxWind": "whoosh_heavy",
+        "sfxHit": "hero_hit"
       }
     ],
     "wraith": [

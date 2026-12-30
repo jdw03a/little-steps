@@ -1,10 +1,12 @@
 import { MeshPlane,  Container, Sprite, Graphics, MeshRope, Point, ColorMatrixFilter  } from "pixi.js"; 
-import { Skeleton,  solveTwoBoneIK, VerletChain  } from "./skeleton.js";
+import { Skeleton,  solveTwoBoneIK, VerletChain, FootStepper } from "./skeleton.js";
 import { D, applyWhiteFlash, getAtlasRects, sliceAtlas, sizeByHeight, makeDeformingLimb, bendLimbMesh, limbEndLeft } from "./meshRig.js";
 import SKINS from "./data/skins.json";
 
 export class TrollRig {
-  constructor(trollTex, trollAtlas, glowTex, stageScale = 1.3333, initialVariant = "crag") {
+  constructor(trollTex, trollAtlas, glowTex, stageScale = 1.3333, initialVariant = "crag", options = {}) {
+    this.enhanced = Boolean(options.enhanced);
+    this.customBoulderTex = options.boulderTex || null;
     this.baseS = 0.66 * stageScale;
     this.S = this.baseS;
     this.P = getAtlasRects(trollAtlas);
@@ -60,7 +62,7 @@ export class TrollRig {
     this.boulderGlow.tint = 0xffb84d;
     this.boulderGlow.blendMode = "add";
     this.boulderGlow.visible = false;
-    this.boulderSprite = new Sprite(this.tex.boulder);
+    this.boulderSprite = new Sprite(this.customBoulderTex || this.tex.boulder);
     this.boulderSprite.anchor.set(0.5);
     this.boulderSprite.visible = false;
 
@@ -101,6 +103,9 @@ export class TrollRig {
     );
 
     this.fistWorld = { x: 0, y: 0 };
+    this.weaponTipWorld = { x: 0, y: 0 };
+    this.weaponBaseWorld = { x: 0, y: 0 };
+    this.stepper = new FootStepper({ facing: -1 });
     this.boulderHandWorld = { x: 0, y: 0 };
     this.lastX = null;
 
@@ -184,12 +189,31 @@ export class TrollRig {
       this.clubSprite.visible = false;
     }
 
+    this.stepper.configure({
+      frontRest: -30 * S * (v.shoulderSpread || 1),
+      backRest: 26 * S * (v.shoulderSpread || 1),
+      strideTrigger: 26 * S,
+      stepHeight: 20 * S,
+      minStepDur: 0.10,
+      maxStepDur: 0.17,
+      maxReachX: 50 * S,
+      settleErr: 10 * S,
+      facing: -1
+    });
+    this.frontFootWorld = { x: 0, y: 0, planted: true };
+    this.backFootWorld = { x: 0, y: 0, planted: true };
+    this.stepper.reset();
     this.resetCloth();
   }
 
   resetCloth() {
     for (const c of this.vineChains) c.initialized = false;
     this.lastX = null;
+  }
+
+  resetPhysics() {
+    this.resetCloth();
+    this.stepper.reset();
   }
 
   update(state, stageGroundY, dt, time) {
@@ -207,7 +231,12 @@ export class TrollRig {
     // Ground shadow
     this.shadow.clear();
     const sScale = Math.max(0.55, 1 - lift / 220);
-    this.shadow.ellipse(0, 8, 86 * S * sScale, 18 * S * sScale).fill({ color: 0x070a12, alpha: 0.62 });
+    if (this.enhanced) {
+      this.shadow.ellipse(0, 4, 72 * S * sScale, 12 * S * sScale).fill({ color: 0x04060c, alpha: 0.66 });
+      this.shadow.ellipse(0, 3, 46 * S * sScale, 7 * S * sScale).fill({ color: 0x010204, alpha: 0.6 });
+    } else {
+      this.shadow.ellipse(0, 8, 86 * S * sScale, 18 * S * sScale).fill({ color: 0x070a12, alpha: 0.62 });
+    }
 
     const rawVx = this.lastX === null ? 0 : (state.x - this.lastX) / Math.max(0.016, dt);
     const velX = Math.max(-240, Math.min(240, rawVx));
@@ -246,13 +275,28 @@ export class TrollRig {
       footSp.rotation = Math.max(-0.25, Math.min(0.25, (footTy < -6 * S ? -0.18 : 0)));
     };
 
-    const farFootX = (-32 + (p.farFootX || 0)) * S;
-    const farFootY = Math.min(0, -(p.farFootLift || 0) * S);
-    const nearFootX = (28 + (p.nearFootX || 0)) * S;
-    const nearFootY = Math.min(0, -(p.nearFootLift || 0) * S);
+    let farFootX, farFootY, nearFootX, nearFootY;
+    let fPlanted = true, bPlanted = true;
+    if (this.enhanced) {
+      const lungeBias = Math.max(-10, Math.min(14, ((p.torsoLean ?? 14) - 14) * 0.32)) * S;
+      const step = this.stepper.update(state.x, lift, dt, -lungeBias, lungeBias * 0.5);
+      farFootX = step.front.localX;
+      farFootY = -step.front.liftY;
+      nearFootX = step.back.localX;
+      nearFootY = -step.back.liftY;
+      fPlanted = step.front.planted && lift < 6;
+      bPlanted = step.back.planted && lift < 6;
+    } else {
+      farFootX = (-32 + (p.farFootX || 0)) * S;
+      farFootY = Math.min(0, -(p.farFootLift || 0) * S);
+      nearFootX = (28 + (p.nearFootX || 0)) * S;
+      nearFootY = Math.min(0, -(p.nearFootLift || 0) * S);
+    }
 
     solveLeg(-22 * S * sp, farFootX, farFootY, this.farThigh, this.farShin, this.farFoot);
     solveLeg(20 * S * sp, nearFootX, nearFootY, this.nearThigh, this.nearShin, this.nearFoot);
+    this.frontFootWorld = { x: state.x + this.farFoot.x, y: stageGroundY - lift + this.farFoot.y, planted: fPlanted };
+    this.backFootWorld = { x: state.x + this.nearFoot.x, y: stageGroundY - lift + this.nearFoot.y, planted: bPlanted };
 
     // Massive Far Arm (holds boulder during boulder throw!)
     const fShX = shX - 36 * S * sp;
@@ -270,16 +314,30 @@ export class TrollRig {
       this.farPauldron.rotation = -leanRad * 0.4;
     }
 
-    // Boulder in hand (clearly readable with warm amber rim glow!)
+    // Boulder in hand (supports ground-pull emergence + heavy overhead heft strain when enhanced!)
     const holding = Boolean(state.holdingBoulder);
     this.boulderSprite.visible = holding;
-    this.boulderGlow.visible = holding;
-    this.boulderHandWorld.x = state.x + fHdX - 8 * S;
-    this.boulderHandWorld.y = stageGroundY - lift + fHdY - 12 * S;
+    this.boulderGlow.visible = holding && !this.enhanced;
+    const strainX = this.enhanced && state.boulderStrain ? Math.sin(time * 52) * 3.2 * S * state.boulderStrain : 0;
+    const strainY = this.enhanced && state.boulderStrain ? Math.cos(time * 47) * 2.2 * S * state.boulderStrain : 0;
+    // When ripping out of the ground, blend boulder from floor crack up into both fists
+    const pullFrac = state.boulderPullFrac ?? 1;
+    const bx = this.enhanced ? (fHdX - 10 * S + strainX) : (fHdX - 8 * S);
+    const groundYLocal = -14 * S;
+    const handYLocal = fHdY - 16 * S + strainY;
+    const by = this.enhanced ? (groundYLocal + (handYLocal - groundYLocal) * pullFrac) : (fHdY - 12 * S);
+    this.boulderHandWorld.x = state.x + bx;
+    this.boulderHandWorld.y = stageGroundY - lift + by;
     if (holding) {
-      this.boulderSprite.position.set(fHdX - 8 * S, fHdY - 12 * S);
-      this.boulderSprite.rotation = time * 1.4;
-      this.boulderGlow.position.set(fHdX - 8 * S, fHdY - 12 * S);
+      this.boulderSprite.position.set(bx, by);
+      if (this.enhanced) {
+        const bScale = (state.boulderScale ?? 1.0) * 1.18;
+        const bDim = 76 * S * bScale;
+        this.boulderSprite.width = bDim;
+        this.boulderSprite.height = bDim;
+      }
+      this.boulderSprite.rotation = this.enhanced ? (state.boulderRot ?? (1 - pullFrac) * -0.5) : time * 1.4;
+      this.boulderGlow.position.set(bx, by);
       this.boulderGlow.width = 112 * S;
       this.boulderGlow.height = 112 * S;
       this.boulderGlow.alpha = 0.52 + Math.sin(time * 10) * 0.1;
@@ -307,6 +365,19 @@ export class TrollRig {
 
     this.fistWorld.x = state.x + nHdX;
     this.fistWorld.y = stageGroundY - lift + nHdY;
+    if (this.clubSprite.visible) {
+      const cRot = this.clubSprite.rotation;
+      const cLen = 108 * S;
+      this.weaponTipWorld.x = state.x + nHdX + Math.sin(cRot) * cLen;
+      this.weaponTipWorld.y = stageGroundY - lift + nHdY - Math.cos(cRot) * cLen;
+      this.weaponBaseWorld.x = state.x + nHdX;
+      this.weaponBaseWorld.y = stageGroundY - lift + nHdY;
+    } else {
+      this.weaponTipWorld.x = state.x + nHdX - Math.sin(nFaRot) * 28 * S;
+      this.weaponTipWorld.y = stageGroundY - lift + nHdY + Math.cos(nFaRot) * 28 * S;
+      this.weaponBaseWorld.x = state.x + nElX;
+      this.weaponBaseWorld.y = stageGroundY - lift + nElY;
+    }
 
     // Verlet hanging moss/vines (strictly clamped downward, zero spinning!)
     const dragX = Math.max(-36, Math.min(36, -velX * 0.12));

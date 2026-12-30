@@ -91,7 +91,8 @@
         isLastUnitBeforeBoss: qs.get("final") === "1",
         gear: qs.get("gear") || "oak_sword",
         outcome: qs.get("outcome") || "win",
-        reducedMotion: qs.get("rm") === "1"
+        reducedMotion: qs.get("rm") === "1",
+        forceEnhanced: qs.get("enhanced") === "1"
       };
       launch(cfg);
     }

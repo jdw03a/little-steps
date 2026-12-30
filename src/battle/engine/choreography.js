@@ -1,6 +1,9 @@
 // Unified Choreography: Fixed Preview Fights (Fixes a-e), Gear Showcase, and Deterministic Fight Generator
 import SKINS from "./data/skins.json";
 import MOVE_POOLS from "./data/movePools.json";
+import { isEnhancedPath } from "./enhanced.js";
+import { generateEnhancedSkeletonFight, TROLL_BOULDER_DEMO_DURATION, evalTrollBoulderDemo } from "./enhancedChoreography.js";
+export { TROLL_BOULDER_DEMO_DURATION, evalTrollBoulderDemo };
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -716,6 +719,9 @@ export function generateFight(config = {}) {
   const pathId = config.path || "number-wilds";
   const pathDef = SKINS.paths[pathId] || SKINS.paths["number-wilds"];
   const familyId = pathDef.family;
+  if (isEnhancedPath(pathId, Boolean(config.forceEnhanced)) && familyId === "skeleton") {
+    return generateEnhancedSkeletonFight(config);
+  }
   const unitIndex = config.unitIndex ?? 0;
   const unitCount = config.unitCount ?? 3;
   const isLastUnitBeforeBoss = Boolean(config.isLastUnitBeforeBoss);
